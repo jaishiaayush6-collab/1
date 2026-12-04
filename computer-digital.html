@@ -1,52 +1,984 @@
-<!DOCTYPE html>
-<html lang="ne"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="कम्प्युटर तथा डिजिटल सीप सम्बन्धी नेपाली पाठ, उदाहरण र अभ्यास परीक्षण।">
-<title>कम्प्युटर तथा डिजिटल सीप | ज्ञान संसार</title><style>
-:root{--bg:#f4f7fc;--surface:#fff;--ink:#172b49;--muted:#60718a;--line:#dfe7f1;--primary:#2059b8;--accent:#13a88a;--shadow:0 10px 28px rgba(20,45,82,.08)}
-[data-theme=dark]{--bg:#101a2b;--surface:#1a2940;--ink:#edf4ff;--muted:#b5c4d8;--line:#30435f;--primary:#9bb7ff;--accent:#5ad7b6;--shadow:0 10px 28px #0004}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,'Noto Sans Devanagari',sans-serif;line-height:1.85}
-header{background:linear-gradient(120deg,#071b39,#1557a8 65%,#08a68b);color:#fff;padding:26px max(5vw,18px) 36px}
-.head{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;gap:12px;align-items:center}.logo{width:52px;height:52px;border-radius:16px;background:#fff;color:#164d9c;display:grid;place-items:center;font-size:25px;font-weight:900}.brand small{display:block;opacity:.82}.actions{display:flex;gap:8px}.actions button{background:#ffffff20;color:#fff;border:1px solid #ffffff66;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
-.hero{max-width:1120px;margin:30px auto 0}.hero h1{font-size:clamp(28px,5vw,43px);margin:0;line-height:1.3}.hero p{margin:8px 0 0;color:#e2edff}
-main{max-width:1120px;margin:26px auto;padding:0 18px}.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:18px}.search{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);padding:13px 15px;font:inherit}.count{color:var(--muted);font-size:14px}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}.side,.intro,.lesson,.quiz{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.side{padding:17px;height:max-content;position:sticky;top:12px}.side h3{margin:0 0 10px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--ink);text-align:left;padding:8px;border-radius:9px;font:inherit;cursor:pointer}.nav button:hover{background:#2059b818;color:var(--primary)}
-.intro{padding:20px;margin-bottom:15px}.intro h2{margin:0 0 5px}.intro p{margin:0;color:var(--muted)}.lesson{padding:21px;margin-bottom:14px;scroll-margin-top:15px}.lesson h2{margin:0 0 7px;font-size:22px}.lesson h3{margin:15px 0 4px;color:var(--primary);font-size:16px}.lesson p{margin:0}.example{margin-top:6px;padding:12px 14px;border-left:4px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
-.quiz{padding:21px;margin-top:18px}.quiz h2{margin:0 0 5px}.question{padding:13px 0;border-bottom:1px solid var(--line)}.question label{display:block;margin:5px 0;cursor:pointer}.primary{border:0;background:var(--primary);color:white;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;margin-top:14px}.result{color:var(--accent);font-weight:750;margin-top:12px}footer{text-align:center;color:var(--muted);padding:28px 15px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.head{align-items:flex-start}.actions{flex-wrap:wrap}.lesson{padding:17px}}
-@media print{.side,.toolbar,.actions,.quiz button{display:none!important}.layout{display:block}.lesson,.intro{box-shadow:none;break-inside:avoid}}
 
-.top-logo{display:flex;justify-content:center;align-items:center;padding:18px 12px 0}.top-logo img{display:block;width:clamp(118px,18vw,190px);height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:50%;border:4px solid #f6c64b;box-shadow:0 8px 24px #0005;background:#fff}.head{justify-content:center}.brand{display:none}
-@media(max-width:600px){.top-logo{padding-top:14px}.top-logo img{width:132px}}
-</style></head>
-<body><header><div class="top-logo"><img src="logo.webp" alt="ज्ञान संसार लोगो"></div><div class="head"><div class="brand"><div class="logo">ज्ञा</div><div><strong>ज्ञान संसार</strong><small>पढौँ • सिकौँ • अघि बढौँ</small></div></div>
-<div class="actions"><button id="theme">थिम परिवर्तन</button><button onclick="window.print()">प्रिन्ट / PDF</button></div></div>
-<div class="hero"><h1>कम्प्युटर तथा डिजिटल सीप</h1><p>डिजिटल ज्ञान, सुरक्षा र सिर्जना — सरल र स्पष्ट नेपाली भाषामा अध्ययन सामग्री</p></div></header>
-<main><div class="toolbar"><input class="search" id="search" type="search" placeholder="यस पेजभित्र पाठ खोज्नुहोस्..." aria-label="पाठ खोज्नुहोस्"><span class="count">8 पाठ</span></div>
-<div class="layout"><aside class="side"><h3>📚 पाठ सूची</h3><nav class="nav" id="nav"></nav></aside><section><div class="intro"><h2>यस विषयमा स्वागत छ</h2><p>यस पृष्ठमा <b>कम्प्युटर तथा डिजिटल सीप</b> सम्बन्धी विषयहरू परिचय, विस्तृत व्याख्या र उदाहरणसहित राखिएका छन्। प्रत्येक पाठ ध्यानपूर्वक अध्ययन गर्नुहोस् र अन्त्यमा आफ्नो ज्ञान जाँच्नुहोस्।</p></div>
-<div id="lessons"></div><section class="quiz"><h2>📝 अभ्यास परीक्षण</h2><p>सही उत्तर छानेर आफ्नो सिकाइ जाँच्नुहोस्।</p><div id="questions"></div><button class="primary" id="check">नतिजा हेर्नुहोस्</button><div class="result" id="result" aria-live="polite"></div></section></section></div></main>
-<footer><b>ज्ञान संसार</b><br>Developer &amp; Founder: <b>आयुष जैसी</b><br>सही ज्ञान, सही दिशा, उज्ज्वल भविष्य।</footer>
-<script>
-const DATA={"topics": [{"title": "कम्प्युटर परिचय", "body": "कम्प्युटर एउटा विद्युतीय प्रणाली हो जसले तथ्याङ्क इनपुटका रूपमा लिन्छ, निर्देशनअनुसार प्रशोधन गर्छ, नतिजा आउटपुट दिन्छ र आवश्यक परे भण्डारण गर्छ। डेस्कटप, ल्यापटप, ट्याब्लेट र सर्भर यसका विभिन्न रूप हुन्।", "example": "विद्यार्थीले किबोर्डबाट निबन्ध टाइप गर्छ, कम्प्युटरले पाठ प्रशोधन गर्छ र स्क्रिनमा देखाउँछ।"}, {"title": "हार्डवेयर र सफ्टवेयर", "body": "हार्डवेयर कम्प्युटरका छुन सकिने भौतिक भाग हुन्, जस्तै मनिटर, किबोर्ड, माउस, CPU, RAM र भण्डारण उपकरण। सफ्टवेयर निर्देशन तथा प्रोग्रामहरूको समूह हो। अपरेटिङ सिस्टमले हार्डवेयर र एप्लिकेसनबीच समन्वय गर्छ।", "example": "किबोर्ड हार्डवेयर हो भने त्यसबाट लेख्न प्रयोग गरिने पाठ सम्पादक सफ्टवेयर हो।"}, {"title": "इन्टरनेट र वेब", "body": "इन्टरनेट विश्वभरका कम्प्युटर तथा नेटवर्क जोड्ने प्रणाली हो। वेब इन्टरनेटमार्फत ब्राउजरमा हेर्न सकिने परस्पर जोडिएका वेबपेजहरूको सेवा हो। वेबसाइट, डोमेन, URL, ब्राउजर र खोज इन्जिन फरक अवधारणा हुन्।", "example": "ब्राउजरमा वेबसाइटको ठेगाना लेखेर पृष्ठ खोलिन्छ। खोज इन्जिनमा मुख्य शब्द लेख्दा सम्बन्धित पृष्ठहरूको सूची आउँछ।"}, {"title": "प्रोग्रामिङको आधार", "body": "प्रोग्रामिङ भनेको कम्प्युटरलाई कुनै काम कसरी गर्ने भनेर निर्देशन लेख्ने प्रक्रिया हो। एल्गोरिदम समस्या समाधानका चरणहरूको स्पष्ट योजना हो। चल, तथ्याङ्क प्रकार, सर्त, दोहोरिने प्रक्रिया र कार्य आधारभूत अवधारणा हुन्।", "example": "दुई सङ्ख्या जोड्ने क्रम: पहिलो सङ्ख्या पढ्ने, दोस्रो पढ्ने, दुवै जोड्ने र परिणाम देखाउने।"}, {"title": "HTML, CSS र JavaScript", "body": "HTML ले वेबपेजको संरचना बनाउँछ, CSS ले रङ, आकार र सजावट निर्धारण गर्छ, JavaScript ले अन्तरक्रियात्मक व्यवहार थप्छ। यी प्रविधि मिलेर वेबसाइटको आधार तयार गर्छन्।", "example": "HTML बाट शीर्षक बनाइन्छ, CSS बाट शीर्षक निलो बनाइन्छ र JavaScript बाट बटन थिच्दा सन्देश देखाइन्छ।"}, {"title": "साइबर सुरक्षा", "body": "साइबर सुरक्षाले उपकरण, नेटवर्क, खाता र तथ्याङ्कलाई अनधिकृत पहुँच वा डिजिटल जोखिमबाट जोगाउँछ। बलियो फरक पासवर्ड, दुई-चरण प्रमाणीकरण, सफ्टवेयर अद्यावधिक, ब्याकअप र शंकास्पद लिङ्कबाट सावधानी महत्त्वपूर्ण छन्।", "example": "एउटै पासवर्ड सबै खातामा नराख्ने र उपलब्ध भए दुई-चरण प्रमाणीकरण सक्रिय गर्ने।"}, {"title": "डिजिटल नागरिकता", "body": "डिजिटल नागरिकता भनेको अनलाइन संसारमा सुरक्षित, सम्मानजनक, जिम्मेवार र कानुनी रूपमा सहभागी हुने व्यवहार हो। अरूको गोपनीयता सम्मान गर्ने, गलत सूचना नफैलाउने, स्रोत उल्लेख गर्ने र सभ्य भाषा प्रयोग गर्ने यसको अङ्ग हुन्।", "example": "समाचार साझा गर्नुअघि विश्वसनीय स्रोतमा पुष्टि गर्नु र अरूको फोटो अनुमति बिना पोस्ट नगर्नु।"}, {"title": "क्लाउड र तथ्याङ्क व्यवस्थापन", "body": "क्लाउड सेवाले इन्टरनेटमार्फत फाइल, एप वा कम्प्युटिङ स्रोत प्रयोग गर्न दिन्छ। फोल्डर संरचना, स्पष्ट फाइल नाम, नियमित ब्याकअप र पहुँच अनुमति व्यवस्थापनले तथ्याङ्क व्यवस्थित राख्छ।", "example": "विद्यालयको परियोजना फाइल विषय र मितिअनुसार फोल्डरमा राखेर आवश्यक शिक्षकलाई मात्र हेर्ने अनुमति दिन सकिन्छ।"}], "quiz": [{"q": "कम्प्युटरको इनपुट उपकरण कुन हो?", "answers": ["मनिटर", "किबोर्ड", "प्रिन्टर"], "correct": 1}, {"q": "वेबपेजको संरचना बनाउन कुन भाषा प्रयोग हुन्छ?", "answers": ["HTML", "CSS", "चित्र"], "correct": 0}, {"q": "OTP कस्तो जानकारी हो?", "answers": ["सार्वजनिक पोस्ट", "गोप्य प्रमाणीकरण कोड", "वेबसाइटको नाम"], "correct": 1}]};
-const lessons=document.getElementById('lessons'),nav=document.getElementById('nav');
-function showLessons(items=DATA.topics){
- lessons.innerHTML=items.map(t=>`<article class="lesson"><h2>${t.title}</h2><h3>परिचय तथा विस्तृत व्याख्या</h3><p>${t.body}</p><h3>उदाहरण</h3><div class="example">${t.example}</div><h3>अभ्यासका लागि</h3><p>यस पाठका मुख्य शब्द र अवधारणा आफ्नै शब्दमा लेख्नुहोस्। दैनिक जीवनमा यसको प्रयोग कहाँ हुन्छ भनेर सोच्नुहोस्।</p></article>`).join('')||'<p>मिल्दो पाठ भेटिएन।</p>';
- nav.innerHTML=DATA.topics.map((t,i)=>`<button type="button" data-i="${i}">${i+1}. ${t.title}</button>`).join('');
- nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  const all=document.querySelectorAll('.lesson');all[+b.dataset.i]?.scrollIntoView({behavior:'smooth',block:'start'});
- }));
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ज्ञान संसारमा कम्प्युटर तथा डिजिटल सीपका विस्तृत नेपाली पाठ, उदाहरण, अभ्यास र परीक्षा।">
+<title>कम्प्युटर तथा डिजिटल सीप | ज्ञान संसार</title>
+
+<style>
+:root{
+--bg:#f4f7fc;
+--surface:#ffffff;
+--ink:#172b49;
+--muted:#60718a;
+--line:#dfe7f1;
+--primary:#2059b8;
+--accent:#13a88a;
+--shadow:0 10px 28px rgba(20,45,82,.08);
 }
-showLessons();
-document.getElementById('search').addEventListener('input',e=>{
- const q=e.target.value.trim().toLocaleLowerCase('ne');
- showLessons(DATA.topics.filter(t=>(t.title+t.body+t.example).toLocaleLowerCase('ne').includes(q)));
+[data-theme="dark"]{
+--bg:#101a2b;
+--surface:#1a2940;
+--ink:#edf4ff;
+--muted:#b5c4d8;
+--line:#30435f;
+--primary:#9bb7ff;
+--accent:#5ad7b6;
+--shadow:0 10px 28px #0004;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:system-ui,"Noto Sans Devanagari",sans-serif;
+line-height:1.9;
+}
+header{
+background:linear-gradient(120deg,#071b39,#1557a8 65%,#08a68b);
+color:white;
+padding:20px 18px 35px;
+}
+.top-logo{
+display:flex;
+justify-content:center;
+padding:10px 0 20px;
+}
+.top-logo img{
+width:clamp(125px,18vw,190px);
+aspect-ratio:1;
+object-fit:contain;
+border-radius:50%;
+border:4px solid #f6c64b;
+background:white;
+box-shadow:0 8px 24px #0005;
+}
+.head{
+max-width:1120px;
+margin:auto;
+display:flex;
+justify-content:flex-end;
+align-items:center;
+gap:12px;
+}
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+.actions button{
+background:#ffffff20;
+color:white;
+border:1px solid #ffffff66;
+border-radius:10px;
+padding:9px 14px;
+font:inherit;
+cursor:pointer;
+}
+.hero{
+max-width:1120px;
+margin:28px auto 0;
+text-align:center;
+}
+.hero h1{
+font-size:clamp(27px,5vw,43px);
+margin:0;
+line-height:1.4;
+}
+.hero p{color:#e2edff}
+main{
+max-width:1200px;
+margin:28px auto;
+padding:0 18px;
+}
+.toolbar{
+display:flex;
+gap:12px;
+align-items:center;
+margin-bottom:20px;
+}
+.search{
+flex:1;
+min-width:0;
+border:1px solid var(--line);
+border-radius:13px;
+background:var(--surface);
+color:var(--ink);
+padding:13px;
+font:inherit;
+}
+.count{color:var(--muted);font-size:14px}
+.layout{
+display:grid;
+grid-template-columns:250px minmax(0,1fr);
+gap:18px;
+}
+.side,.intro,.lesson,.quiz,.info-card{
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:16px;
+box-shadow:var(--shadow);
+}
+.side{
+padding:17px;
+height:max-content;
+position:sticky;
+top:12px;
+}
+.side h3{margin:0 0 12px}
+.nav{display:grid;gap:5px}
+.nav button{
+border:0;
+background:transparent;
+color:var(--ink);
+text-align:left;
+padding:9px;
+border-radius:9px;
+font:inherit;
+cursor:pointer;
+}
+.nav button:hover,.nav button.active{
+background:#2059b818;
+color:var(--primary);
+}
+.intro{
+padding:22px;
+margin-bottom:16px;
+}
+.intro h2{margin:0 0 8px}
+.intro p{color:var(--muted);margin:0}
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:12px;
+margin:18px 0;
+}
+.info-card{padding:15px}
+.info-card strong{display:block;color:var(--primary)}
+.lesson{
+padding:23px;
+margin-bottom:15px;
+scroll-margin-top:15px;
+}
+.lesson h2{
+margin:0 0 12px;
+font-size:23px;
+color:var(--primary);
+}
+.lesson h3{
+margin:20px 0 5px;
+color:var(--primary);
+font-size:17px;
+}
+.lesson p{margin:5px 0}
+.lesson ul,.lesson ol{padding-left:25px}
+.example{
+margin:12px 0;
+padding:14px;
+border-left:4px solid var(--accent);
+border-radius:8px;
+background:color-mix(in srgb,var(--accent) 10%,var(--surface));
+}
+.definition{
+padding:13px;
+background:color-mix(in srgb,var(--primary) 9%,var(--surface));
+border-radius:9px;
+margin:10px 0;
+}
+.highlight{
+background:color-mix(in srgb,#f3bb35 15%,var(--surface));
+padding:13px;
+border-radius:9px;
+margin:12px 0;
+}
+table{
+width:100%;
+border-collapse:collapse;
+margin:14px 0;
+}
+th,td{
+border:1px solid var(--line);
+padding:10px;
+text-align:left;
+}
+th{
+background:color-mix(in srgb,var(--primary) 12%,var(--surface));
+}
+pre{
+background:#101d32;
+color:#e6f1ff;
+padding:15px;
+border-radius:10px;
+overflow-x:auto;
+font-size:13px;
+}
+.quiz{
+padding:22px;
+margin-top:20px;
+}
+.question{
+padding:15px 0;
+border-bottom:1px solid var(--line);
+}
+.question label{
+display:block;
+padding:5px;
+cursor:pointer;
+}
+.question input{margin-right:8px}
+.primary{
+border:0;
+background:var(--primary);
+color:white;
+border-radius:10px;
+padding:11px 17px;
+font:inherit;
+cursor:pointer;
+margin-top:15px;
+}
+.secondary{background:#52647b}
+.result{
+padding:16px;
+border-radius:12px;
+margin-top:15px;
+background:color-mix(in srgb,var(--accent) 12%,var(--surface));
+}
+.result h2{color:var(--accent)}
+.progress{
+height:13px;
+background:var(--line);
+border-radius:20px;
+overflow:hidden;
+}
+.progress div{
+height:100%;
+background:var(--accent);
+width:0;
+}
+footer{
+text-align:center;
+color:var(--muted);
+padding:30px 15px;
+}
+@media(max-width:760px){
+.layout{grid-template-columns:1fr}
+.side{position:static}
+.nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.toolbar{flex-wrap:wrap}
+.lesson{padding:17px}
+}
+@media print{
+.side,.toolbar,.actions,.quiz button{display:none!important}
+.layout{display:block}
+.lesson,.intro{box-shadow:none;break-inside:avoid}
+body{background:white;color:black}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="top-logo">
+<img src="logo.webp" alt="ज्ञान संसार लोगो">
+</div>
+
+<div class="head">
+<div class="actions">
+<button id="theme">🌙 Dark Mode</button>
+<button onclick="window.print()">🖨️ प्रिन्ट / PDF</button>
+</div>
+</div>
+
+<div class="hero">
+<h1>💻 कम्प्युटर तथा डिजिटल सीप</h1>
+<p>डिजिटल ज्ञान, सुरक्षा र सिर्जना — सरल र स्पष्ट नेपाली भाषामा अध्ययन सामग्री</p>
+<p>📚 पढौँ • बुझौँ • अभ्यास गरौँ • सफल बनौँ</p>
+</div>
+
+</header>
+
+<main>
+
+<div class="toolbar">
+<input class="search" id="search" type="search"
+placeholder="🔍 यस पेजभित्र पाठ खोज्नुहोस्...">
+<span class="count" id="count">८ पाठ</span>
+</div>
+
+<div class="layout">
+
+<aside class="side">
+<h3>📚 पाठ सूची</h3>
+<nav class="nav" id="nav"></nav>
+<hr>
+<h3>🎯 अध्ययन सहायता</h3>
+<p>प्रत्येक पाठ पढ्नुहोस् र उदाहरण अभ्यास गर्नुहोस्।</p>
+<button class="primary" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+📝 परीक्षा दिनुहोस्
+</button>
+</aside>
+
+<section>
+
+<div class="intro">
+<h2>🎓 कम्प्युटर तथा डिजिटल सीपमा स्वागत छ</h2>
+<p>
+आजको आधुनिक युगमा कम्प्युटर र डिजिटल प्रविधि शिक्षा,
+स्वास्थ्य, सञ्चार, व्यापार, विज्ञान तथा दैनिक जीवनका
+महत्त्वपूर्ण आधार बनेका छन्। यस पाठ्यक्रमले विद्यार्थीलाई
+कम्प्युटरको आधारभूत ज्ञानदेखि वेबसाइट निर्माण, प्रोग्रामिङ,
+साइबर सुरक्षा र डिजिटल नागरिकतासम्मको ज्ञान प्रदान गर्नेछ।
+</p>
+</div>
+
+<div class="info-grid">
+<div class="info-card">
+<strong>📖 ८ वटा मुख्य पाठ</strong>
+<small>विस्तृत अध्ययन सामग्री</small>
+</div>
+<div class="info-card">
+<strong>💡 व्यावहारिक उदाहरण</strong>
+<small>दैनिक जीवनमा प्रयोग</small>
+</div>
+<div class="info-card">
+<strong>💻 कोड अभ्यास</strong>
+<small>HTML, CSS र JavaScript</small>
+</div>
+<div class="info-card">
+<strong>📝 परीक्षा प्रणाली</strong>
+<small>१५ वटा बहुविकल्पीय प्रश्न</small>
+</div>
+</div>
+
+<div id="lessons"></div>
+
+<section class="quiz" id="quiz">
+<h2>📝 अन्तिम अभ्यास परीक्षा</h2>
+<p>आफूले अध्ययन गरेका पाठका आधारमा सही उत्तर छान्नुहोस्।</p>
+
+<div id="questions"></div>
+
+<button class="primary" id="check">नतिजा हेर्नुहोस्</button>
+<button class="primary secondary" id="reset">पुनः परीक्षा दिनुहोस्</button>
+
+<div id="result" aria-live="polite"></div>
+</section>
+
+</section>
+</div>
+</main>
+
+<footer>
+<h2>🌍 ज्ञान संसार</h2>
+<p>सही ज्ञान • सही दिशा • उज्ज्वल भविष्य</p>
+<p>Developer &amp; Founder: <b>आयुष जैसी</b></p>
+<p>© 2026 ज्ञान संसार | सर्वाधिकार सुरक्षित</p>
+</footer>
+
+<script>
+
+/* ===================================
+   विस्तृत कम्प्युटर पाठ्यक्रम
+=================================== */
+
+const DATA={
+
+topics:[
+
+{
+title:"कम्प्युटर परिचय",
+icon:"🖥️",
+intro:"कम्प्युटर आधुनिक विज्ञान र प्रविधिको महत्वपूर्ण आविष्कार हो। यसले तथ्याङ्क ग्रहण, प्रशोधन, भण्डारण र नतिजा प्रस्तुत गर्ने काम गर्छ।",
+definition:"कम्प्युटर एउटा विद्युतीय उपकरण हो जसले दिइएका निर्देशनअनुसार तथ्याङ्क प्रशोधन गरी उपयोगी सूचना प्रदान गर्छ।",
+objectives:[
+"कम्प्युटरको अर्थ र महत्व बुझ्ने।",
+"कम्प्युटरका मुख्य भाग पहिचान गर्ने।",
+"कम्प्युटरका प्रकारबारे जानकारी प्राप्त गर्ने।",
+"कम्प्युटरको दैनिक प्रयोग बुझ्ने।"
+],
+sections:[
+["कम्प्युटरको परिचय",
+"कम्प्युटरले इनपुट लिन्छ, निर्देशनअनुसार प्रशोधन गर्छ र आउटपुट दिन्छ। यसले ठूलो परिमाणको तथ्याङ्क व्यवस्थित गर्न र गणना गर्न सहयोग गर्छ।",
+"विद्यार्थीले किबोर्डबाट गणितको हिसाब लेख्छ। कम्प्युटरले निर्देशनअनुसार हिसाब गरेर स्क्रिनमा उत्तर देखाउँछ।"],
+["कम्प्युटरका मुख्य कार्य",
+"कम्प्युटरका चार आधारभूत कार्य इनपुट, प्रशोधन, आउटपुट र भण्डारण हुन्। इनपुटबाट तथ्याङ्क प्रवेश गर्छ, प्रशोधनबाट त्यसमा काम हुन्छ, आउटपुटबाट परिणाम प्राप्त हुन्छ र भण्डारणबाट भविष्यका लागि सुरक्षित राखिन्छ।",
+"किबोर्डबाट नाम लेख्नु इनपुट, नाम व्यवस्थित गर्नु प्रशोधन, स्क्रिनमा देखिनु आउटपुट र फाइलमा सुरक्षित गर्नु भण्डारण हो।"],
+["कम्प्युटरका प्रकार",
+"आकार, क्षमता र प्रयोगका आधारमा कम्प्युटरलाई विभिन्न प्रकारमा वर्गीकरण गरिन्छ। व्यक्तिगत कम्प्युटर, ल्यापटप, ट्याब्लेट, सर्भर र सुपर कम्प्युटर यसका उदाहरण हुन्।",
+"घरमा डेस्कटप, विद्यालयमा ल्यापटप र ठूलो अनुसन्धानमा उच्च क्षमताको कम्प्युटर प्रयोग हुन सक्छ।"],
+["कम्प्युटरका विशेषता",
+"कम्प्युटरले छिटो गणना गर्न, ठूलो तथ्याङ्क भण्डारण गर्न, एउटै काम निरन्तर गर्न र विभिन्न प्रकारका कार्य गर्न सक्छ। यसको परिणाम भने दिइएको तथ्याङ्क र निर्देशनको गुणस्तरमा निर्भर हुन्छ।",
+"विद्यालयको विद्यार्थी विवरण व्यवस्थित राख्न कम्प्युटर प्रयोग गर्न सकिन्छ।"],
+["कम्प्युटरको प्रयोग",
+"शिक्षा, बैंकिङ, अस्पताल, सञ्चार, यातायात, अनुसन्धान, उद्योग र मनोरञ्जनमा कम्प्युटरको प्रयोग हुन्छ।",
+"अनलाइन कक्षा, डिजिटल पुस्तकालय, अस्पतालको अभिलेख र टिकट बुकिङ कम्प्युटरका प्रयोग हुन्।"]
+],
+benefits:["छिटो गणना गर्न सकिन्छ।","धेरै तथ्याङ्क भण्डारण गर्न सकिन्छ।","समय र श्रम बचत हुन्छ।","सञ्चार तथा शिक्षा सहज हुन्छ।"],
+challenges:["विद्युत् र उपकरणमा निर्भरता।","गलत निर्देशन दिए गलत परिणाम आउन सक्छ।","गोपनीयता र सुरक्षा जोखिम।","उपकरण मर्मत तथा अद्यावधिक आवश्यक।"],
+activity:"आफ्नो घर वा विद्यालयमा प्रयोग भएका पाँचवटा कम्प्युटर उपकरणको नाम लेख्नुहोस्। तीमध्ये कुन इनपुट र कुन आउटपुट उपकरण हो छुट्याउनुहोस्।",
+key:"कम्प्युटरले इनपुट, प्रशोधन, आउटपुट र भण्डारणका आधारमा काम गर्छ।"
+},
+
+{
+title:"हार्डवेयर र सफ्टवेयर",
+icon:"⚙️",
+intro:"कम्प्युटर सञ्चालन हुन भौतिक उपकरण र निर्देशन दुवै आवश्यक हुन्छन्। भौतिक भागलाई हार्डवेयर र निर्देशन वा प्रोग्रामलाई सफ्टवेयर भनिन्छ।",
+definition:"कम्प्युटरका छुन सकिने भौतिक भाग हार्डवेयर हुन् भने कम्प्युटरलाई काम गर्न निर्देशन दिने प्रोग्रामहरूको समूह सफ्टवेयर हो।",
+objectives:[
+"हार्डवेयर र सफ्टवेयरबीच फरक छुट्याउने।",
+"इनपुट र आउटपुट उपकरण पहिचान गर्ने।",
+"CPU, RAM र Storage बुझ्ने।",
+"अपरेटिङ सिस्टमको महत्व जान्ने।"
+],
+sections:[
+["हार्डवेयरको परिचय",
+"हार्डवेयर कम्प्युटरका भौतिक भाग हुन्। यी भागलाई देख्न र छुन सकिन्छ। कम्प्युटरको कार्य सञ्चालनमा प्रत्येक उपकरणको अलग भूमिका हुन्छ।",
+"मनिटर, माउस, किबोर्ड, CPU, प्रिन्टर र हार्ड डिस्क हार्डवेयर हुन्।"],
+["इनपुट उपकरण",
+"कम्प्युटरमा तथ्याङ्क वा निर्देशन प्रवेश गराउने उपकरणलाई इनपुट उपकरण भनिन्छ।",
+"किबोर्डबाट अक्षर लेखिन्छ, माउसबाट विकल्प छानिन्छ र माइक्रोफोनबाट आवाज प्रवेश गराइन्छ।"],
+["आउटपुट उपकरण",
+"कम्प्युटरले प्रशोधन गरेको नतिजा प्रयोगकर्तासम्म पुर्‍याउने उपकरण आउटपुट उपकरण हुन्।",
+"मनिटरले दृश्य देखाउँछ, प्रिन्टरले कागजमा छाप्छ र स्पिकरले आवाज निकाल्छ।"],
+["CPU को परिचय",
+"CPU अर्थात् Central Processing Unit लाई कम्प्युटरको मुख्य प्रशोधन एकाइ भनिन्छ। यसले निर्देशन कार्यान्वयन र गणना तथा नियन्त्रणसम्बन्धी काम गर्छ।",
+"क्याल्कुलेटरमा गणना गर्दा प्रोसेसरले आवश्यक निर्देशन कार्यान्वयन गर्छ।"],
+["RAM र Storage",
+"RAM अस्थायी कार्यशील मेमोरी हो। उपकरण बन्द हुँदा सामान्यतः RAM मा रहेका असुरक्षित तथ्याङ्क हराउँछन्। Storage ले फाइल र प्रोग्राम लामो समयसम्म राख्छ।",
+"RAM मा चलिरहेको प्रोग्रामको काम हुन्छ भने SSD वा HDD मा फाइल सुरक्षित राखिन्छ।"],
+["सफ्टवेयरका प्रकार",
+"सफ्टवेयरलाई मुख्यतः सिस्टम सफ्टवेयर र एप्लिकेसन सफ्टवेयरमा बुझ्न सकिन्छ। अपरेटिङ सिस्टमले कम्प्युटरका स्रोत व्यवस्थापन गर्छ भने एप्लिकेसनले प्रयोगकर्ताका विशिष्ट काम गर्छ।",
+"Windows वा Linux सिस्टम सफ्टवेयर हुन्। लेखनका लागि प्रयोग गरिने पाठ सम्पादक एप्लिकेसन सफ्टवेयर हो।"]
+],
+benefits:["उपकरण र प्रोग्रामबीच समन्वय हुन्छ।","काम व्यवस्थित हुन्छ।","विभिन्न प्रकारका डिजिटल काम गर्न सकिन्छ।"],
+challenges:["हार्डवेयर बिग्रन सक्छ।","सफ्टवेयर अद्यावधिक गर्नुपर्छ।","अनुकूलता समस्या आउन सक्छ।"],
+activity:"तपाईंको कम्प्युटर वा मोबाइलमा रहेका पाँचवटा हार्डवेयर र पाँचवटा सफ्टवेयरको नाम लेख्नुहोस्।",
+key:"हार्डवेयर भौतिक भाग हुन् र सफ्टवेयर निर्देशन तथा प्रोग्राम हुन्।"
+},
+
+{
+title:"इन्टरनेट र वेब",
+icon:"🌐",
+intro:"इन्टरनेट विश्वभरका कम्प्युटर तथा नेटवर्कलाई जोड्ने विशाल सञ्जाल हो। यसले सूचना आदानप्रदान, सञ्चार, अध्ययन र डिजिटल सेवाहरू उपलब्ध गराउँछ।",
+definition:"इन्टरनेट विश्वव्यापी नेटवर्क हो। वेब भने इन्टरनेटमार्फत पहुँच गर्न सकिने वेबपेज तथा वेबसाइटहरूको प्रणाली हो।",
+objectives:[
+"इन्टरनेट र वेबबीच फरक बुझ्ने।",
+"वेबसाइट, URL र ब्राउजर पहिचान गर्ने।",
+"खोज इन्जिन प्रयोग गर्न सिक्ने।",
+"अनलाइन सञ्चार र शिक्षाको महत्व बुझ्ने।"
+],
+sections:[
+["इन्टरनेटको परिचय",
+"इन्टरनेट विभिन्न कम्प्युटर र नेटवर्कलाई जोड्ने विश्वव्यापी प्रणाली हो। यसबाट सूचना पठाउन, प्राप्त गर्न र विभिन्न अनलाइन सेवा प्रयोग गर्न सकिन्छ।",
+"विद्यार्थीले घरबाटै अनलाइन कक्षामा सहभागी हुनु इन्टरनेटको प्रयोग हो।"],
+["वेबसाइट र वेबपेज",
+"वेबसाइट सम्बन्धित वेबपेजहरूको समूह हो। वेबपेजमा पाठ, चित्र, भिडियो र अन्य सामग्री हुन सक्छन्।",
+"विद्यालयको वेबसाइटमा गृहपृष्ठ, हाम्रो बारेमा, सम्पर्क र सूचना पृष्ठ हुन सक्छन्।"],
+["वेब ब्राउजर",
+"वेब ब्राउजर वेबसाइट खोल्न र वेब सामग्री हेर्न प्रयोग गरिने सफ्टवेयर हो।",
+"Chrome, Firefox, Edge र Safari ब्राउजरका उदाहरण हुन्।"],
+["URL र डोमेन",
+"URL कुनै वेब स्रोतको ठेगाना हो। डोमेन नाम वेबसाइट पहिचान गर्न प्रयोग हुने नाम हो।",
+"उदाहरण: https://example.com मा example.com डोमेन नाम हो।"],
+["खोज इन्जिन",
+"खोज इन्जिनले प्रयोगकर्ताले लेखेका शब्दका आधारमा वेबमा उपलब्ध सम्बन्धित सामग्री खोज्न मद्दत गर्छ।",
+"पढाइसम्बन्धी जानकारी खोज्न खोज इन्जिनमा 'नेपालको इतिहास' लेख्न सकिन्छ।"],
+["इमेल र अनलाइन सञ्चार",
+"इमेल इन्टरनेटमार्फत सन्देश तथा फाइल पठाउने सेवा हो। भिडियो कल र सन्देश सेवाले पनि सञ्चार सहज बनाउँछन्।",
+"शिक्षकलाई परियोजनाको फाइल इमेलमार्फत पठाउन सकिन्छ।"]
+],
+benefits:["विश्वव्यापी सूचना प्राप्त हुन्छ।","दूरशिक्षा सम्भव हुन्छ।","सञ्चार छिटो हुन्छ।","अनलाइन सेवा प्रयोग गर्न सकिन्छ।"],
+challenges:["गलत सूचना फैलिन सक्छ।","अनलाइन ठगी हुन सक्छ।","गोपनीयता जोखिम हुन सक्छ।","अत्यधिक प्रयोगले समय व्यवस्थापन प्रभावित हुन सक्छ।"],
+activity:"एउटा शैक्षिक वेबसाइट खोल्नुहोस्। त्यसको URL, वेबसाइटको नाम र त्यसमा भएका तीनवटा वेबपेजको नाम टिप्नुहोस्।",
+key:"इन्टरनेट नेटवर्क हो, वेब इन्टरनेटमार्फत उपलब्ध वेबपेजहरूको प्रणाली हो।"
+},
+
+{
+title:"प्रोग्रामिङको आधार",
+icon:"👨‍💻",
+intro:"प्रोग्रामिङ कम्प्युटरलाई कुनै काम कसरी गर्ने भनेर निर्देशन लेख्ने प्रक्रिया हो। यसले समस्या समाधान, गणना, वेबसाइट, मोबाइल एप र सफ्टवेयर निर्माणमा सहयोग गर्छ।",
+definition:"कम्प्युटरले कार्यान्वयन गर्न सक्ने निर्देशनहरूलाई व्यवस्थित रूपमा लेख्ने प्रक्रियालाई प्रोग्रामिङ भनिन्छ।",
+objectives:[
+"प्रोग्रामिङको अर्थ बुझ्ने।",
+"एल्गोरिदम र फ्लोचार्ट बुझ्ने।",
+"चल र तथ्याङ्क प्रकार पहिचान गर्ने।",
+"सर्त र दोहोरिने प्रक्रिया बुझ्ने।",
+"साधारण प्रोग्रामको तर्क विकास गर्ने।"
+],
+sections:[
+["एल्गोरिदम",
+"कुनै समस्या समाधान गर्न आवश्यक चरणहरूलाई स्पष्ट र क्रमबद्ध रूपमा लेखिएको योजनालाई एल्गोरिदम भनिन्छ।",
+"दुई संख्या जोड्ने: पहिलो संख्या लिने, दोस्रो संख्या लिने, दुवै जोड्ने र परिणाम देखाउने।"],
+["फ्लोचार्ट",
+"कार्यप्रक्रियालाई विभिन्न संकेत र तीर प्रयोग गरेर चित्रात्मक रूपमा प्रस्तुत गर्ने विधि फ्लोचार्ट हो।",
+"सुरु → संख्या लिने → जोड्ने → परिणाम देखाउने → अन्त्य।"],
+["प्रोग्रामिङ भाषा",
+"कम्प्युटरलाई निर्देशन दिन प्रयोग गरिने औपचारिक भाषालाई प्रोग्रामिङ भाषा भनिन्छ।",
+"Python, JavaScript, Java र C प्रोग्रामिङ भाषाका उदाहरण हुन्।"],
+["चल (Variable)",
+"प्रोग्राम सञ्चालनको क्रममा मान राख्न प्रयोग गरिने नामयुक्त स्थानलाई चल भनिन्छ।",
+"उदाहरण: age = 15 मा age एउटा चल हो र 15 त्यसमा राखिएको मान हो।"],
+["सर्त (Condition)",
+"कुनै अवस्था सत्य वा असत्य भएअनुसार फरक काम गराउने प्रक्रियालाई सर्त भनिन्छ।",
+"यदि अंक ४० वा बढी भए उत्तीर्ण, नभए पुनः अध्ययन गर्नुपर्ने सूचना देखाउने।"],
+["Loop",
+"कुनै कामलाई आवश्यक संख्यामा वा निश्चित अवस्था पूरा नभएसम्म दोहोर्‍याउने प्रक्रियालाई Loop भनिन्छ।",
+"१ देखि १० सम्मका संख्या देखाउन दोहोरिने प्रक्रिया प्रयोग गर्न सकिन्छ।"],
+["Function",
+"विशिष्ट काम गर्न तयार गरिएको पुनः प्रयोग गर्न सकिने कोडको समूहलाई Function भनिन्छ।",
+"जोड गर्ने एउटा Function बनाएर फरक-फरक संख्यामा प्रयोग गर्न सकिन्छ।"]
+],
+benefits:["समस्या समाधान गर्ने क्षमता बढ्छ।","स्वचालित काम बनाउन सकिन्छ।","सफ्टवेयर र एप बनाउन सकिन्छ।"],
+challenges:["तर्क र अभ्यास आवश्यक हुन्छ।","त्रुटि पत्ता लगाउन समय लाग्न सक्छ।","सुरुमा अवधारणा बुझ्न कठिन हुन सक्छ।"],
+activity:"दुई संख्याको औसत निकाल्ने एल्गोरिदम आफ्नै शब्दमा पाँच चरणमा लेख्नुहोस्।",
+key:"प्रोग्रामिङमा एल्गोरिदम, चल, सर्त, Loop र Function महत्वपूर्ण अवधारणा हुन्।"
+},
+
+{
+title:"HTML, CSS र JavaScript",
+icon:"🌐",
+intro:"वेबसाइट निर्माणका लागि HTML, CSS र JavaScript अत्यन्त महत्वपूर्ण वेब प्रविधि हुन्। HTML ले संरचना, CSS ले डिजाइन र JavaScript ले अन्तरक्रियात्मक व्यवहार प्रदान गर्छ।",
+definition:"HTML वेबपेजको संरचना बनाउने मार्कअप भाषा हो। CSS सजावट र शैली निर्धारण गर्ने भाषा हो। JavaScript वेबपेजमा अन्तरक्रिया थप्ने प्रोग्रामिङ भाषा हो।",
+objectives:[
+"HTML को संरचना बुझ्ने।",
+"CSS प्रयोग गरेर डिजाइन बनाउन सक्ने।",
+"JavaScript बाट बटन र अन्तरक्रिया बनाउन सक्ने।",
+"साधारण वेबसाइट निर्माण गर्न सक्ने।"
+],
+sections:[
+["HTML को परिचय",
+"HTML को पूरा रूप HyperText Markup Language हो। यसले शीर्षक, अनुच्छेद, सूची, चित्र, लिङ्क र अन्य सामग्रीको संरचना बनाउँछ।",
+"वेबसाइटको मुख्य शीर्षक र त्यसको परिचय HTML बाट राख्न सकिन्छ।"],
+["HTML को आधारभूत संरचना",
+"HTML दस्तावेजमा सामान्यतः DOCTYPE, html, head र body तत्वहरू हुन्छन्। Head मा शीर्षक र मेटाडाटा राखिन्छ भने body मा देखिने सामग्री राखिन्छ।",
+"तलको नमुना एउटा आधारभूत HTML संरचना हो।"],
+["CSS को परिचय",
+"CSS को पूरा रूप Cascading Style Sheets हो। यसले रङ, फन्ट, दूरी, पृष्ठभूमि, आकार र Layout निर्धारण गर्छ।",
+"HTML बाट बनाइएको शीर्षकलाई CSS बाट निलो र ठूलो बनाउन सकिन्छ।"],
+["JavaScript को परिचय",
+"JavaScript ले वेबसाइटलाई अन्तरक्रियात्मक बनाउँछ। बटन क्लिक, गणना, सामग्री परिवर्तन र फारम जाँचजस्ता काम गर्न सकिन्छ।",
+"बटन थिच्दा स्वागत सन्देश देखाउने सुविधा JavaScript बाट बनाउन सकिन्छ।"],
+["Responsive Design",
+"Responsive Design भनेको वेबसाइटलाई मोबाइल, ट्याब्लेट र कम्प्युटरका विभिन्न स्क्रिनमा उपयुक्त रूपमा देखिने बनाउने डिजाइन विधि हो।",
+"सानो स्क्रिनमा तीनवटा कार्डलाई एकै स्तम्भमा देखाउन CSS Media Query प्रयोग गर्न सकिन्छ।"],
+["वेबसाइट निर्माण प्रक्रिया",
+"पहिले विषय र सामग्री तयार गर्ने, त्यसपछि HTML संरचना बनाउने, CSS डिजाइन थप्ने र JavaScript बाट आवश्यक अन्तरक्रिया थप्ने गरिन्छ।",
+"विद्यालयको वेबसाइटमा गृहपृष्ठ, विषय सूची, सम्पर्क र अध्ययन सामग्री राख्न सकिन्छ।"]
+],
+benefits:["आफ्नै वेबसाइट बनाउन सकिन्छ।","डिजिटल सिर्जना गर्न सकिन्छ।","प्रोग्रामिङ सिक्न आधार तयार हुन्छ।"],
+challenges:["कोडमा त्रुटि आउन सक्छ।","मोबाइल र कम्प्युटरमा परीक्षण गर्नुपर्छ।","नियमित अद्यावधिक आवश्यक हुन्छ।"],
+activity:"एउटा HTML फाइल बनाएर आफ्नो नाम, शीर्षक, अनुच्छेद र एउटा बटन राख्नुहोस्।",
+key:"HTML = संरचना, CSS = डिजाइन र JavaScript = अन्तरक्रिया।",
+code:`<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<title>मेरो पहिलो वेबसाइट</title>
+<style>
+body{
+ font-family:Arial,sans-serif;
+ text-align:center;
+ background:#eef5ff;
+ padding:30px;
+}
+h1{color:#2059b8}
+button{
+ background:#2059b8;
+ color:white;
+ padding:12px 20px;
+ border:0;
+ border-radius:8px;
+ cursor:pointer;
+}
+</style>
+</head>
+<body>
+<h1>मेरो पहिलो वेबसाइट</h1>
+<p>ज्ञान संसारमा स्वागत छ।</p>
+<button onclick="alert('नमस्कार!')">
+थिच्नुहोस्
+</button>
+</body>
+</html>`
+},
+
+{
+title:"साइबर सुरक्षा",
+icon:"🔐",
+intro:"साइबर सुरक्षा डिजिटल उपकरण, नेटवर्क, खाता र तथ्याङ्कलाई अनधिकृत पहुँच, क्षति र डिजिटल जोखिमबाट जोगाउने अभ्यास हो।",
+definition:"कम्प्युटर प्रणाली, नेटवर्क, एप्लिकेसन र डिजिटल तथ्याङ्कको सुरक्षा गर्ने प्रक्रिया साइबर सुरक्षा हो।",
+objectives:[
+"साइबर सुरक्षाको महत्व बुझ्ने।",
+"बलियो पासवर्डको महत्व जान्ने।",
+"फिसिङ र अनलाइन ठगी पहिचान गर्ने।",
+"गोपनीयता र व्यक्तिगत तथ्याङ्क सुरक्षित राख्ने।",
+"सुरक्षित डिजिटल व्यवहार अपनाउने।"
+],
+sections:[
+["बलियो पासवर्ड",
+"पासवर्ड डिजिटल खातामा प्रवेश गर्न प्रयोग हुने गोप्य प्रमाण हो। बलियो पासवर्ड लामो, अनुमान गर्न कठिन र प्रत्येक खाताका लागि फरक हुनुपर्छ।",
+"एउटै पासवर्ड सबै सामाजिक सञ्जालमा प्रयोग नगर्नुहोस्। पासवर्ड व्यवस्थापकको सुरक्षित प्रयोग गर्न सकिन्छ।"],
+["दुई चरण प्रमाणीकरण",
+"दुई चरण प्रमाणीकरणले पासवर्डका अतिरिक्त अर्को प्रमाणीकरण चरण प्रयोग गर्छ।",
+"खातामा पासवर्ड राखेपछि प्रमाणित एप वा अन्य स्वीकृत माध्यमबाट दोस्रो प्रमाणीकरण गर्नुपर्ने हुन सक्छ।"],
+["फिसिङ",
+"फिसिङ भनेको नक्कली सन्देश, वेबसाइट वा इमेल प्रयोग गरेर गोप्य जानकारी प्राप्त गर्ने ठगीको प्रयास हो।",
+"पुरस्कार जितेको दाबी गर्दै अपरिचित वेबसाइटमा पासवर्ड माग्ने सन्देश शंकास्पद हुन सक्छ।"],
+["मालवेयर",
+"मालवेयर भनेको उपकरण वा तथ्याङ्कलाई हानि पुर्‍याउन वा अनधिकृत काम गर्न बनाइएको हानिकारक सफ्टवेयर हो।",
+"अपरिचित स्रोतबाट आएको फाइल डाउनलोड नगर्ने र विश्वसनीय सुरक्षा प्रणाली प्रयोग गर्ने।"],
+["सफ्टवेयर अद्यावधिक",
+"सफ्टवेयर अद्यावधिकले नयाँ सुविधा थप्नुका साथै पहिचान भएका सुरक्षा कमजोरी सुधार गर्न सक्छ।",
+"मोबाइल र कम्प्युटरमा उपलब्ध आधिकारिक सुरक्षा अद्यावधिक समयमै स्थापना गर्नुहोस्।"],
+["डाटा ब्याकअप",
+"महत्वपूर्ण फाइलको अर्को सुरक्षित प्रतिलिपि राख्ने प्रक्रियालाई ब्याकअप भनिन्छ।",
+"विद्यालयको परियोजना फाइल सुरक्षित क्लाउड वा बाह्य भण्डारणमा प्रतिलिपि राख्न सकिन्छ।"]
+],
+benefits:["व्यक्तिगत तथ्याङ्क सुरक्षित हुन्छ।","अनलाइन ठगीको जोखिम घट्छ।","डिजिटल खाताको सुरक्षा बलियो हुन्छ।"],
+challenges:["नयाँ साइबर जोखिम देखा पर्न सक्छन्।","कमजोर पासवर्ड जोखिमपूर्ण हुन्छ।","प्रयोगकर्ताको असावधानीले समस्या आउन सक्छ।"],
+activity:"अनलाइन सुरक्षा सम्बन्धी पाँचवटा सावधानी लेख्नुहोस्।",
+key:"बलियो पासवर्ड, दुई चरण प्रमाणीकरण, अद्यावधिक र ब्याकअप साइबर सुरक्षाका महत्वपूर्ण उपाय हुन्।"
+},
+
+{
+title:"डिजिटल नागरिकता",
+icon:"🤝",
+intro:"डिजिटल नागरिकता भनेको इन्टरनेट र डिजिटल माध्यम प्रयोग गर्दा सुरक्षित, जिम्मेवार, सम्मानजनक र कानुनी व्यवहार गर्नु हो।",
+definition:"अनलाइन वातावरणमा आफ्नो र अरूको अधिकार, गोपनीयता र जिम्मेवारीको सम्मान गर्दै सहभागी हुने व्यवहार डिजिटल नागरिकता हो।",
+objectives:[
+"जिम्मेवार अनलाइन व्यवहार सिक्ने।",
+"अरूको गोपनीयता सम्मान गर्ने।",
+"गलत सूचना पहिचान गर्ने।",
+"डिजिटल शिष्टाचार अपनाउने।",
+"प्रतिलिपि अधिकारको महत्व बुझ्ने।"
+],
+sections:[
+["डिजिटल नागरिकताको परिचय",
+"डिजिटल नागरिकले अनलाइन सेवाहरू प्रयोग गर्दा आफ्नो जिम्मेवारी बुझ्छ र अरूलाई सम्मान गर्छ।",
+"सामाजिक सञ्जालमा सभ्य भाषा प्रयोग गर्नु डिजिटल नागरिकताको उदाहरण हो।"],
+["अनलाइन शिष्टाचार",
+"अनलाइन सञ्चार गर्दा सम्मानजनक भाषा, स्पष्ट सन्देश र सभ्य व्यवहार अपनाउनु आवश्यक हुन्छ।",
+"कसैको विचारसँग असहमत हुँदा पनि अपमानजनक टिप्पणी नगर्नु।"],
+["गोपनीयता",
+"व्यक्तिगत जानकारी कसलाई र कति साझा गर्ने भन्ने विषयमा सावधानी अपनाउनु गोपनीयता संरक्षण हो।",
+"घरको ठेगाना, पासवर्ड वा व्यक्तिगत विवरण सार्वजनिक रूपमा साझा नगर्नु।"],
+["गलत सूचना",
+"प्रमाणित नभएको वा भ्रामक सामग्रीलाई तथ्यका रूपमा फैलाउनु हानिकारक हुन सक्छ।",
+"कुनै समाचार साझा गर्नुअघि विश्वसनीय स्रोतमा जाँच गर्नु।"],
+["प्रतिलिपि अधिकार",
+"कुनै व्यक्तिले सिर्जना गरेको मौलिक सामग्रीमा लागू हुने कानुनी अधिकारलाई प्रतिलिपि अधिकार भनिन्छ।",
+"अरूको लेख वा चित्र प्रयोग गर्दा आवश्यक अनुमति र स्रोत उल्लेख गर्नु।"],
+["डिजिटल पदचिह्न",
+"इन्टरनेटमा गरिएका पोस्ट, टिप्पणी, साझा सामग्री र अन्य गतिविधिले डिजिटल पदचिह्न बनाउन सक्छन्।",
+"सामाजिक सञ्जालमा पोस्ट गर्नुअघि त्यसको सम्भावित प्रभावबारे सोच्नु।"]
+],
+benefits:["सम्मानजनक डिजिटल समाज बन्छ।","गोपनीयता सुरक्षित हुन्छ।","सही सूचना प्रयोग गर्ने बानी विकास हुन्छ।"],
+challenges:["गलत सूचना फैलन सक्छ।","अनलाइन दुर्व्यवहार हुन सक्छ।","व्यक्तिगत जानकारी दुरुपयोग हुन सक्छ।"],
+activity:"असल डिजिटल नागरिकले पालना गर्नुपर्ने १० नियम तयार गर्नुहोस्।",
+key:"डिजिटल नागरिकतामा सम्मान, सुरक्षा, गोपनीयता र जिम्मेवारी महत्वपूर्ण हुन्छन्।"
+},
+
+{
+title:"क्लाउड र तथ्याङ्क व्यवस्थापन",
+icon:"☁️",
+intro:"क्लाउड कम्प्युटिङले इन्टरनेटमार्फत फाइल, एप्लिकेसन र कम्प्युटिङ स्रोत प्रयोग गर्न सुविधा दिन्छ। तथ्याङ्क व्यवस्थापनले डिजिटल सामग्री व्यवस्थित र सुरक्षित राख्न सहयोग गर्छ।",
+definition:"इन्टरनेटमार्फत उपलब्ध गराइने कम्प्युटिङ सेवा क्लाउड कम्प्युटिङ हो। तथ्याङ्कलाई व्यवस्थित राख्ने, प्रयोग गर्ने र सुरक्षित गर्ने प्रक्रिया तथ्याङ्क व्यवस्थापन हो।",
+objectives:[
+"क्लाउड कम्प्युटिङ बुझ्ने।",
+"फाइल र फोल्डर व्यवस्थापन सिक्ने।",
+"ब्याकअपको महत्व बुझ्ने।",
+"डाटा गोपनीयता र पहुँच नियन्त्रण जान्ने।",
+"डिजिटल अभिलेख व्यवस्थित गर्न सक्ने।"
+],
+sections:[
+["क्लाउड कम्प्युटिङ",
+"क्लाउड सेवाबाट इन्टरनेटमार्फत फाइल भण्डारण, सफ्टवेयर र अन्य कम्प्युटिङ स्रोत प्रयोग गर्न सकिन्छ।",
+"विद्यालयको परियोजना फाइल क्लाउड भण्डारणमा सुरक्षित राख्न सकिन्छ।"],
+["क्लाउडका प्रकार",
+"क्लाउड सेवामा सार्वजनिक, निजी र मिश्रित क्लाउडका अवधारणा पाइन्छन्। सेवा प्रयोगकर्ताको आवश्यकता र संस्थाको व्यवस्थाअनुसार छनोट गरिन्छ।",
+"व्यक्तिगत फाइलका लागि सार्वजनिक सेवा र संस्थागत संवेदनशील प्रणालीका लागि नियन्त्रित निजी सेवा प्रयोग हुन सक्छ।"],
+["फाइल व्यवस्थापन",
+"फाइललाई स्पष्ट नाम, उपयुक्त प्रकार र व्यवस्थित फोल्डरमा राख्ने काम फाइल व्यवस्थापन हो।",
+"विद्यालय/कक्षा/विषय/परियोजना जस्ता फोल्डर बनाएर सामग्री राख्न सकिन्छ।"],
+["ब्याकअप",
+"मूल फाइल हराए वा बिग्रिएमा प्रयोग गर्न सकिने प्रतिलिपि राख्नु ब्याकअप हो।",
+"महत्वपूर्ण फोटो र परियोजनाको अर्को प्रतिलिपि सुरक्षित स्थानमा राख्नु।"],
+["पहुँच नियन्त्रण",
+"फाइल वा सेवामा कसले हेर्न, सम्पादन गर्न वा साझा गर्न पाउने भन्ने अनुमति निर्धारण गर्नु पहुँच नियन्त्रण हो।",
+"शिक्षकलाई सम्पादन अनुमति र अन्य विद्यार्थीलाई हेर्ने अनुमति मात्र दिन सकिन्छ।"],
+["डाटा गोपनीयता",
+"डिजिटल तथ्याङ्क सङ्कलन, भण्डारण र साझा गर्दा अनुमति, उद्देश्य र सुरक्षामा ध्यान दिनुपर्छ।",
+"विद्यार्थीको व्यक्तिगत विवरण सार्वजनिक फोल्डरमा नराख्नु।"]
+],
+benefits:["जहाँबाट पनि फाइल पहुँच गर्न सकिन्छ।","सहकार्य सहज हुन्छ।","ब्याकअप व्यवस्थापन गर्न सकिन्छ।"],
+challenges:["इन्टरनेट आवश्यक पर्न सक्छ।","खाता सुरक्षा महत्वपूर्ण हुन्छ।","भण्डारण सीमा वा शुल्क हुन सक्छ।"],
+activity:"आफ्नो अध्ययन सामग्रीका लागि व्यवस्थित फोल्डर संरचना तयार गर्नुहोस्।",
+key:"क्लाउड सेवा, फाइल व्यवस्थापन, ब्याकअप र पहुँच नियन्त्रण तथ्याङ्क व्यवस्थापनका आधार हुन्।"
+}
+
+],
+
+quiz:[
+
+{q:"कम्प्युटरले प्राप्त गर्ने तथ्याङ्कलाई के भनिन्छ?",a:["आउटपुट","इनपुट","भण्डारण"],c:1},
+{q:"कम्प्युटरको मुख्य प्रशोधन एकाइ कुन हो?",a:["CPU","Mouse","Monitor"],c:0},
+{q:"किबोर्ड कस्तो उपकरण हो?",a:["आउटपुट","इनपुट","भण्डारण"],c:1},
+{q:"वेबपेजको संरचना बनाउन कुन प्रयोग हुन्छ?",a:["HTML","CSS","JavaScript"],c:0},
+{q:"CSS को मुख्य काम के हो?",a:["डाटा मेटाउने","वेबसाइट सजाउने","कम्प्युटर बन्द गर्ने"],c:1},
+{q:"JavaScript ले के गर्छ?",a:["अन्तरक्रिया थप्छ","मनिटर बनाउँछ","किबोर्ड चलाउँछ"],c:0},
+{q:"Python के हो?",a:["हार्डवेयर","प्रोग्रामिङ भाषा","इन्टरनेट केबल"],c:1},
+{q:"RAM कस्तो मेमोरी हो?",a:["कार्यशील अस्थायी मेमोरी","स्थायी कागज","आउटपुट"],c:0},
+{q:"फिसिङको मुख्य उद्देश्य के हुन सक्छ?",a:["चित्र बनाउने","गोप्य जानकारी ठगीपूर्वक प्राप्त गर्ने","कम्प्युटर सफा गर्ने"],c:1},
+{q:"OTP को पूरा अर्थ के हो?",a:["One Time Password","Open Text Program","Online Transfer Page"],c:0},
+{q:"डिजिटल नागरिकतामा कुन व्यवहार उचित हुन्छ?",a:["अपमान गर्ने","गलत सूचना फैलाउने","गोपनीयता सम्मान गर्ने"],c:2},
+{q:"क्लाउड कम्प्युटिङमा के प्रयोग गरिन्छ?",a:["इन्टरनेटमार्फत कम्प्युटिङ सेवा","कागजी फाइल मात्र","रेडियो मात्र"],c:0},
+{q:"ब्याकअप किन आवश्यक हुन्छ?",a:["फाइल हराउन दिन","प्रतिलिपि सुरक्षित राख्न","पासवर्ड हटाउन"],c:1},
+{q:"वेबसाइट खोल्न कुन सफ्टवेयर प्रयोग हुन्छ?",a:["ब्राउजर","क्याल्कुलेटर","पेन्ट"],c:0},
+{q:"HTML को पूरा रूप कुन हो?",a:["HyperText Markup Language","High Text Machine Language","Home Tool Markup Link"],c:0}
+
+]
+
+};
+
+/* ===================================
+   पाठ प्रदर्शन प्रणाली
+=================================== */
+
+const lessons=document.getElementById("lessons");
+const nav=document.getElementById("nav");
+
+function renderLessons(items=DATA.topics){
+
+lessons.innerHTML=items.map((t,index)=>{
+
+let originalIndex=DATA.topics.indexOf(t);
+
+return `
+<article class="lesson" id="lesson-${originalIndex}">
+
+<h2>${t.icon} ${t.title}</h2>
+
+<div class="definition">
+<strong>📖 परिचय:</strong>
+<p>${t.intro}</p>
+</div>
+
+<h3>📘 परिभाषा</h3>
+<p>${t.definition}</p>
+
+<h3>🎯 अध्ययनका उद्देश्य</h3>
+<ul>${t.objectives.map(x=>`<li>${x}</li>`).join("")}</ul>
+
+<h3>📚 विस्तृत पाठहरू</h3>
+
+${t.sections.map((s,i)=>`
+<h3>${i+1}. ${s[0]}</h3>
+<p>${s[1]}</p>
+<div class="example">
+<strong>💡 उदाहरण:</strong>
+<p>${s[2]}</p>
+</div>
+`).join("")}
+
+${t.code?`
+<h3>💻 नमुना कोड</h3>
+<p>तलको कोड एउटा सरल उदाहरण हो। यसलाई HTML फाइलमा राखेर परीक्षण गर्न सकिन्छ।</p>
+<pre><code>${escapeHTML(t.code)}</code></pre>
+`:``}
+
+<h3>✅ यसका फाइदाहरू</h3>
+<ul>${t.benefits.map(x=>`<li>${x}</li>`).join("")}</ul>
+
+<h3>⚠️ चुनौती तथा सावधानी</h3>
+<ul>${t.challenges.map(x=>`<li>${x}</li>`).join("")}</ul>
+
+<h3>📝 व्यावहारिक अभ्यास</h3>
+<div class="highlight">${t.activity}</div>
+
+<h3>⭐ मुख्य सिकाइ</h3>
+<div class="definition">${t.key}</div>
+
+</article>`;
+
+}).join("")||"<p>मिल्दो पाठ भेटिएन।</p>";
+
+nav.innerHTML=DATA.topics.map((t,i)=>`
+<button type="button" data-i="${i}">
+${t.icon} ${i+1}. ${t.title}
+</button>`).join("");
+
+nav.querySelectorAll("button").forEach(button=>{
+button.addEventListener("click",()=>{
+document.getElementById("lesson-"+button.dataset.i)
+?.scrollIntoView({behavior:"smooth",block:"start"});
 });
-const root=document.documentElement,theme=document.getElementById('theme');
-root.dataset.theme=localStorage.getItem('gyan-theme')||'light';
-theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('gyan-theme',root.dataset.theme);});
-document.getElementById('questions').innerHTML=DATA.quiz.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.answers.map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join('')}</div>`).join('');
-document.getElementById('check').addEventListener('click',()=>{
- let score=0,answered=0;
- DATA.quiz.forEach((q,i)=>{const chosen=document.querySelector(`input[name="q${i}"]:checked`);if(chosen){answered++;if(+chosen.value===q.correct)score++;}});
- document.getElementById('result').textContent=`तपाईंको नतिजा: ${score} / ${DATA.quiz.length} सही। ${answered<DATA.quiz.length?'सबै प्रश्नको उत्तर दिनुहोस्।':score===DATA.quiz.length?'उत्कृष्ट! सबै उत्तर सही छन्।':'पाठ फेरि अध्ययन गरेर प्रयास गर्नुहोस्।'}`;
 });
-</script></body></html>
+
+document.getElementById("count").textContent=items.length+" पाठ";
+
+}
+
+function escapeHTML(str){
+return str.replace(/[&<>"']/g,m=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[m]));
+}
+
+renderLessons();
+
+/* ===================================
+   पाठ खोज प्रणाली
+=================================== */
+
+document.getElementById("search").addEventListener("input",e=>{
+
+let query=e.target.value.trim().toLocaleLowerCase("ne");
+
+let filtered=DATA.topics.filter(t=>
+JSON.stringify(t).toLocaleLowerCase("ne").includes(query)
+);
+
+renderLessons(filtered);
+
+});
+
+/* ===================================
+   Light / Dark Theme
+=================================== */
+
+const root=document.documentElement;
+const theme=document.getElementById("theme");
+
+let savedTheme="light";
+
+try{
+savedTheme=localStorage.getItem("gyan-theme")||"light";
+}catch(e){}
+
+root.dataset.theme=savedTheme;
+
+function updateThemeButton(){
+theme.textContent=root.dataset.theme==="dark"
+?"☀️ Light Mode":"🌙 Dark Mode";
+}
+
+updateThemeButton();
+
+theme.addEventListener("click",()=>{
+root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+
+try{
+localStorage.setItem("gyan-theme",root.dataset.theme);
+}catch(e){}
+
+updateThemeButton();
+});
+
+/* ===================================
+   परीक्षा प्रणाली
+=================================== */
+
+const questions=document.getElementById("questions");
+
+function loadQuiz(){
+
+questions.innerHTML=DATA.quiz.map((q,i)=>`
+
+<div class="question">
+<strong>${i+1}. ${q.q}</strong>
+
+${q.a.map((answer,j)=>`
+<label>
+<input type="radio" name="q${i}" value="${j}">
+${String.fromCharCode(65+j)}. ${answer}
+</label>
+`).join("")}
+
+</div>
+
+`).join("");
+
+document.getElementById("result").innerHTML="";
+
+}
+
+loadQuiz();
+
+document.getElementById("check").addEventListener("click",()=>{
+
+let score=0;
+let answered=0;
+let details="";
+
+DATA.quiz.forEach((q,i)=>{
+
+let selected=document.querySelector(
+`input[name="q${i}"]:checked`
+);
+
+if(selected){
+answered++;
+
+if(Number(selected.value)===q.c){
+score++;
+details+=`<p>प्रश्न ${i+1}: ✅ सही उत्तर</p>`;
+}else{
+details+=`<p>प्रश्न ${i+1}: ❌ गलत। सही उत्तर: ${q.a[q.c]}</p>`;
+}
+
+}else{
+details+=`<p>प्रश्न ${i+1}: ⚠️ उत्तर नदिएको। सही उत्तर: ${q.a[q.c]}</p>`;
+}
+
+});
+
+let percentage=Math.round(score/DATA.quiz.length*100);
+
+document.getElementById("result").innerHTML=`
+
+<div class="result">
+
+<h2>🎉 तपाईंको परीक्षा नतिजा</h2>
+
+<h2>${score} / ${DATA.quiz.length}</h2>
+
+<p><b>प्राप्त प्रतिशत:</b> ${percentage}%</p>
+
+<p><b>उत्तर दिएका प्रश्न:</b> ${answered}/${DATA.quiz.length}</p>
+
+<div class="progress">
+<div style="width:${percentage}%"></div>
+</div>
+
+<h3>📋 उत्तर विश्लेषण</h3>
+
+${details}
+
+<h3>
+${percentage>=80
+?"🏆 उत्कृष्ट! तपाईंको सिकाइ राम्रो छ।"
+:percentage>=50
+?"👏 राम्रो प्रयास! अझ अभ्यास गर्नुहोस्।"
+:"📚 पाठहरू पुनः अध्ययन गरेर फेरि प्रयास गर्नुहोस्।"}
+</h3>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("reset").addEventListener("click",loadQuiz);
+
+</script>
+</body>
+</html>
