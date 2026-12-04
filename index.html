@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ज्ञान संसार | Gyan Sansar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --primary:#0878d1;
+ --secondary:#064a91;
+ --bg:#f2f7ff;
+ --card:#ffffff;
+ --text:#102d55;
+ --navy:#001a35;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:'Noto Sans Devanagari',sans-serif;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ transition:.3s;
+}
+
+header{
+ background:#00162e;
+ color:white;
+ padding:12px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+ border-bottom:3px solid #00c9ff;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:27px;
+ font-weight:800;
+}
+
+.logo-icon{
+ width:58px;
+ height:58px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#008cff,#001b4b);
+ border:3px solid #ffd43b;
+ display:grid;
+ place-items:center;
+ font-size:30px;
+}
+
+.logo span{
+ color:#ffca28;
+}
+
+nav{
+ display:flex;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+ transition:.3s;
+}
+
+nav a:hover{
+ color:#00d9ff;
+}
+
+.controls{
+ display:flex;
+ gap:8px;
+}
+
+button,select{
+ cursor:pointer;
+ border:none;
+ border-radius:20px;
+ padding:9px 13px;
+}
+
+.hero{
+ min-height:365px;
+ background:
+ linear-gradient(90deg,rgba(0,25,65,.65),rgba(0,65,130,.35)),
+ url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600')
+ center/cover;
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:40px 15px;
+ border-bottom:8px solid transparent;
+ border-image:linear-gradient(90deg,#00baff,#8a2be2,#00e5ff) 1;
+}
+
+.hero-content{
+ max-width:800px;
+}
+
+.hero-logo{
+ width:125px;
+ height:125px;
+ border-radius:50%;
+ border:5px solid #ffcc33;
+ background:#002d60;
+ display:grid;
+ place-items:center;
+ font-size:65px;
+ margin:auto auto 15px;
+}
+
+.hero h1{
+ font-size:55px;
+ font-weight:800;
+ text-shadow:2px 3px 5px black;
+}
+
+.hero h1 span{
+ color:#ffcf30;
+}
+
+.hero h2{
+ font-size:32px;
+ margin:10px 0;
+}
+
+.hero p{
+ font-size:20px;
+ margin:15px 0;
+}
+
+.hero-btn{
+ display:inline-block;
+ padding:12px 30px;
+ border:2px solid #ffce35;
+ border-radius:30px;
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+ background:#003b77;
+}
+
+.hero-btn:hover{
+ background:#ffb900;
+ color:#001a35;
+}
+
+.section{
+ padding:35px 4%;
+}
+
+.section-title{
+ text-align:center;
+ margin-bottom:28px;
+}
+
+.section-title h2{
+ font-size:34px;
+ color:#064b94;
+}
+
+.section-title p{
+ margin-top:10px;
+ color:#54708e;
+}
+
+.search-box{
+ max-width:450px;
+ margin:20px auto;
+ display:flex;
+}
+
+.search-box input{
+ width:100%;
+ padding:13px;
+ border:1px solid #b9d1ed;
+ border-radius:25px;
+ outline:none;
+ font-size:15px;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.card{
+ min-height:190px;
+ border-radius:12px;
+ padding:25px;
+ color:white;
+ display:flex;
+ align-items:center;
+ gap:18px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 5px 12px #0002;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 10px 20px #0003;
+}
+
+.card-icon{
+ font-size:55px;
+}
+
+.card h3{
+ font-size:21px;
+ margin-bottom:12px;
+}
+
+.card p{
+ font-size:14px;
+ line-height:1.8;
+}
+
+.card a{
+ display:inline-block;
+ margin-top:12px;
+ padding:7px 18px;
+ color:white;
+ border:1px solid white;
+ border-radius:20px;
+ text-decoration:none;
+ font-size:14px;
+}
+
+.card1{background:linear-gradient(120deg,#0068c8,#009fe3);}
+.card2{background:linear-gradient(120deg,#4710bd,#a33bea);}
+.card3{background:linear-gradient(120deg,#008b69,#00c99b);}
+.card4{background:linear-gradient(120deg,#f07800,#ffad26);}
+.card5{background:linear-gradient(120deg,#d60038,#ff365d);}
+.card6{background:linear-gradient(120deg,#0636aa,#087cff);}
+
+footer{
+ background:#00172f;
+ color:white;
+ padding:35px 5% 15px;
+ margin-top:30px;
+ border-top:5px solid #087bce;
+}
+
+.footer-content{
+ display:grid;
+ grid-template-columns:1fr 1fr 1fr;
+ gap:25px;
+}
+
+footer h2{
+ color:#ffcc32;
+ margin-bottom:12px;
+}
+
+footer p{
+ font-size:14px;
+ line-height:2;
+}
+
+.copyright{
+ text-align:center;
+ border-top:1px solid #45617e;
+ margin-top:25px;
+ padding-top:15px;
+ font-size:13px;
+}
+
+.top-btn{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ background:#008de9;
+ color:white;
+ font-size:22px;
+}
+
+body.dark{
+ --bg:#08192c;
+ --card:#102943;
+ --text:#ffffff;
+}
+
+body.dark .section-title h2{
+ color:#65caff;
+}
+
+body.dark .section-title p{
+ color:#b5c9e0;
+}
+
+body.dark .search-box input{
+ background:#132d47;
+ color:white;
+}
+
+@media(max-width:850px){
+ .cards{
+  grid-template-columns:repeat(2,1fr);
+ }
+ header{
+  justify-content:center;
+ }
+}
+
+@media(max-width:550px){
+ .cards{
+  grid-template-columns:1fr;
+ }
+ .hero h1{
+  font-size:38px;
+ }
+ .hero h2{
+  font-size:24px;
+ }
+ nav{
+  justify-content:center;
+ }
+ .footer-content{
+  grid-template-columns:1fr;
+ }
+ .card{
+  min-height:170px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+ <div class="logo-icon">📚</div>
+ <div>ज्ञान <span>संसार</span></div>
+</div>
+
+<nav>
+ <a href="index.html">🏠 गृहपृष्ठ</a>
+ <a href="about.html">👥 हाम्रो बारेमा</a>
+ <a href="contact.html">✉ सम्पर्क</a>
+ <a href="#themes">🎨 थिम</a>
+</nav>
+
+<div class="controls">
+ <button onclick="toggleDark()">🌙</button>
+
+ <select onchange="changeTheme(this.value)">
+  <option value="default">Default</option>
+  <option value="blue">Blue</option>
+  <option value="green">Green</option>
+  <option value="pink">Pink</option>
+  <option value="purple">Purple</option>
+  <option value="orange">Orange</option>
+  <option value="red">Red</option>
+  <option value="ocean">Ocean</option>
+  <option value="forest">Forest</option>
+  <option value="gold">Gold</option>
+ </select>
+</div>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="hero-logo">📖🇳🇵</div>
+
+<h1>ज्ञान <span>संसार</span></h1>
+
+<h2>स्वागत छ!</h2>
+
+<p>पढौँ, सिकौँ र अगाडि बढौँ</p>
+
+<a href="#subjects" class="hero-btn">
+ 📖 सिकाइ सुरु गर्नुहोस् →
+</a>
+
+</div>
+
+</section>
+
+<!-- SUBJECT SECTION -->
+
+<section class="section" id="subjects">
+
+<div class="section-title">
+
+<h2>📚 मुख्य विषयवस्तुहरू</h2>
+
+<p>
+तपाईंको उज्ज्वल भविष्यका लागि आवश्यक सम्पूर्ण ज्ञान एउटै ठाउँमा
+</p>
+
+</div>
+
+<div class="search-box">
+<input type="text" id="search"
+placeholder="🔍 विषय खोज्नुहोस्..."
+onkeyup="searchCards()">
+</div>
+
+<div class="cards" id="cardContainer">
+
+<!-- CARD 1 -->
+
+<div class="card card1">
+
+<div class="card-icon">🏫</div>
+
+<div>
+<h3>विद्यालय तथा आधारभूत ज्ञान</h3>
+
+<p>
+विद्यालय स्तरका पाठ्यक्रम, आधारभूत ज्ञान,
+पाठ्यसामग्री र शैक्षिक सहयोग।
+</p>
+
+<a href="school.html">पढ्नुहोस् →</a>
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="card card2">
+
+<div class="card-icon">🔬</div>
+
+<div>
+<h3>विज्ञान तथा प्रविधि</h3>
+
+<p>
+विज्ञान, प्रविधि, आविष्कार, नयाँ खोज
+र आधुनिक प्रविधिको जानकारी।
+</p>
+
+<a href="science.html">पढ्नुहोस् →</a>
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="card card3">
+
+<div class="card-icon">💻</div>
+
+<div>
+<h3>कम्प्युटर तथा डिजिटल सीप</h3>
+
+<p>
+कम्प्युटर बेसिक्स, प्रोग्रामिङ, इन्टरनेट,
+डिजिटल उपकरण र आधुनिक सीपहरू।
+</p>
+
+<a href="computer.html">पढ्नुहोस् →</a>
+</div>
+
+</div>
+
+<!-- CARD 4 -->
+
+<div class="card card4">
+
+<div class="card-icon">🌍</div>
+
+<div>
+<h3>सामान्य ज्ञान तथा समाज</h3>
+
+<p>
+इतिहास, भूगोल, राजनीति, वर्तमान घटनाक्रम,
+समाज र विश्वका महत्वपूर्ण जानकारी।
+</p>
+
+<a href="general-knowledge.html">पढ्नुहोस् →</a>
+</div>
+
+</div>
+
+<!-- CARD 5 -->
+
+<div class="card card5">
+
+<div class="card-icon">⚙️</div>
+
+<div>
+<h3>जीवनोपयोगी सीप</h3>
+
+<p>
+व्यक्तित्व विकास, सञ्चार कला, समय व्यवस्थापन,
+स्वास्थ्य र आत्मनिर्भरता।
+</p>
+
+<a href="life-skills.html">पढ्नुहोस् →</a>
+</div>
+
+</div>
+
+<!-- CARD 6 -->
+
+<div class="card card6">
+
+<div class="card-icon">📈</div>
+
+<div>
+<h3>व्यापार तथा आर्थिक ज्ञान</h3>
+
+<p>
+व्यापार, लगानी, बजेट, बचत, आम्दानी,
+उद्यमशीलता र आर्थिक व्यवस्थापन।
+</p>
+
+<a href="business.html">पढ्नुहोस् →</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-content">
+
+<div>
+<h2>📚 ज्ञान संसार</h2>
+<p>पढौँ • सिकौँ • अगाडि बढौँ</p>
+<p>ज्ञान नै सफलताको आधार हो।</p>
+</div>
+
+<div>
+<h2>हाम्रो उद्देश्य</h2>
+<p>सही ज्ञान, सही दिशा, उज्ज्वल भविष्य।</p>
+<p>हरेक व्यक्तिसम्म ज्ञानको पहुँच पुर्‍याउनु।</p>
+</div>
+
+<div>
+<h2>सम्पर्क</h2>
+<p>📧 Email: info@gyansansar.com</p>
+<p>🌐 Gyan Sansar</p>
+<p>🇳🇵 Made in Nepal</p>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 ज्ञान संसार। सर्वाधिकार सुरक्षित।<br>
+Designed with ❤️ for a better tomorrow.
+</div>
+
+</footer>
+
+<button class="top-btn"
+onclick="window.scrollTo({top:0,behavior:'smooth'})">
+↑
+</button>
+
+<script>
+
+// DARK MODE
+
+function toggleDark(){
+ document.body.classList.toggle("dark");
+}
+
+// THEME SYSTEM
+
+function changeTheme(theme){
+
+const themes={
+ default:["#0878d1","#f2f7ff"],
+ blue:["#0066cc","#eaf4ff"],
+ green:["#008b69","#eafff5"],
+ pink:["#e83e8c","#fff0f7"],
+ purple:["#7535bd","#f5edff"],
+ orange:["#ed7900","#fff4e6"],
+ red:["#d60038","#fff0f0"],
+ ocean:["#008caa","#e5faff"],
+ forest:["#26733a","#efffed"],
+ gold:["#a77b00","#fff9df"]
+};
+
+let t=themes[theme];
+
+document.documentElement.style.setProperty("--primary",t[0]);
+document.documentElement.style.setProperty("--bg",t[1]);
+
+}
+
+// SEARCH SYSTEM
+
+function searchCards(){
+
+let input=document.getElementById("search")
+.value.toLowerCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let text=card.innerText.toLowerCase();
+
+card.style.display=
+text.includes(input)?"flex":"none";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
