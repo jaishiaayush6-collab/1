@@ -1,52 +1,597 @@
-<!DOCTYPE html>
-<html lang="ne"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="व्यापार तथा वित्तीय ज्ञान सम्बन्धी नेपाली पाठ, उदाहरण र अभ्यास परीक्षण।">
-<title>व्यापार तथा वित्तीय ज्ञान | ज्ञान संसार</title><style>
-:root{--bg:#f4f7fc;--surface:#fff;--ink:#172b49;--muted:#60718a;--line:#dfe7f1;--primary:#2059b8;--accent:#13a88a;--shadow:0 10px 28px rgba(20,45,82,.08)}
-[data-theme=dark]{--bg:#101a2b;--surface:#1a2940;--ink:#edf4ff;--muted:#b5c4d8;--line:#30435f;--primary:#9bb7ff;--accent:#5ad7b6;--shadow:0 10px 28px #0004}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,'Noto Sans Devanagari',sans-serif;line-height:1.85}
-header{background:linear-gradient(120deg,#071b39,#1557a8 65%,#08a68b);color:#fff;padding:26px max(5vw,18px) 36px}
-.head{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;gap:12px;align-items:center}.logo{width:52px;height:52px;border-radius:16px;background:#fff;color:#164d9c;display:grid;place-items:center;font-size:25px;font-weight:900}.brand small{display:block;opacity:.82}.actions{display:flex;gap:8px}.actions button{background:#ffffff20;color:#fff;border:1px solid #ffffff66;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
-.hero{max-width:1120px;margin:30px auto 0}.hero h1{font-size:clamp(28px,5vw,43px);margin:0;line-height:1.3}.hero p{margin:8px 0 0;color:#e2edff}
-main{max-width:1120px;margin:26px auto;padding:0 18px}.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:18px}.search{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);padding:13px 15px;font:inherit}.count{color:var(--muted);font-size:14px}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}.side,.intro,.lesson,.quiz{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.side{padding:17px;height:max-content;position:sticky;top:12px}.side h3{margin:0 0 10px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--ink);text-align:left;padding:8px;border-radius:9px;font:inherit;cursor:pointer}.nav button:hover{background:#2059b818;color:var(--primary)}
-.intro{padding:20px;margin-bottom:15px}.intro h2{margin:0 0 5px}.intro p{margin:0;color:var(--muted)}.lesson{padding:21px;margin-bottom:14px;scroll-margin-top:15px}.lesson h2{margin:0 0 7px;font-size:22px}.lesson h3{margin:15px 0 4px;color:var(--primary);font-size:16px}.lesson p{margin:0}.example{margin-top:6px;padding:12px 14px;border-left:4px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
-.quiz{padding:21px;margin-top:18px}.quiz h2{margin:0 0 5px}.question{padding:13px 0;border-bottom:1px solid var(--line)}.question label{display:block;margin:5px 0;cursor:pointer}.primary{border:0;background:var(--primary);color:white;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;margin-top:14px}.result{color:var(--accent);font-weight:750;margin-top:12px}footer{text-align:center;color:var(--muted);padding:28px 15px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.head{align-items:flex-start}.actions{flex-wrap:wrap}.lesson{padding:17px}}
-@media print{.side,.toolbar,.actions,.quiz button{display:none!important}.layout{display:block}.lesson,.intro{box-shadow:none;break-inside:avoid}}
 
-.top-logo{display:flex;justify-content:center;align-items:center;padding:18px 12px 0}.top-logo img{display:block;width:clamp(118px,18vw,190px);height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:50%;border:4px solid #f6c64b;box-shadow:0 8px 24px #0005;background:#fff}.head{justify-content:center}.brand{display:none}
-@media(max-width:600px){.top-logo{padding-top:14px}.top-logo img{width:132px}}
-</style></head>
-<body><header><div class="top-logo"><img src="logo.webp" alt="ज्ञान संसार लोगो"></div><div class="head"><div class="brand"><div class="logo">ज्ञा</div><div><strong>ज्ञान संसार</strong><small>पढौँ • सिकौँ • अघि बढौँ</small></div></div>
-<div class="actions"><button id="theme">थिम परिवर्तन</button><button onclick="window.print()">प्रिन्ट / PDF</button></div></div>
-<div class="hero"><h1>व्यापार तथा वित्तीय ज्ञान</h1><p>बचत, बजेट र पैसाको जिम्मेवार व्यवस्थापन — सरल र स्पष्ट नेपाली भाषामा अध्ययन सामग्री</p></div></header>
-<main><div class="toolbar"><input class="search" id="search" type="search" placeholder="यस पेजभित्र पाठ खोज्नुहोस्..." aria-label="पाठ खोज्नुहोस्"><span class="count">8 पाठ</span></div>
-<div class="layout"><aside class="side"><h3>📚 पाठ सूची</h3><nav class="nav" id="nav"></nav></aside><section><div class="intro"><h2>यस विषयमा स्वागत छ</h2><p>यस पृष्ठमा <b>व्यापार तथा वित्तीय ज्ञान</b> सम्बन्धी विषयहरू परिचय, विस्तृत व्याख्या र उदाहरणसहित राखिएका छन्। प्रत्येक पाठ ध्यानपूर्वक अध्ययन गर्नुहोस् र अन्त्यमा आफ्नो ज्ञान जाँच्नुहोस्।</p></div>
-<div id="lessons"></div><section class="quiz"><h2>📝 अभ्यास परीक्षण</h2><p>सही उत्तर छानेर आफ्नो सिकाइ जाँच्नुहोस्।</p><div id="questions"></div><button class="primary" id="check">नतिजा हेर्नुहोस्</button><div class="result" id="result" aria-live="polite"></div></section></section></div></main>
-<footer><b>ज्ञान संसार</b><br>Developer &amp; Founder: <b>आयुष जैसी</b><br>सही ज्ञान, सही दिशा, उज्ज्वल भविष्य।</footer>
-<script>
-const DATA={"topics": [{"title": "वित्तीय साक्षरता परिचय", "body": "वित्तीय साक्षरता भनेको पैसा, आम्दानी, खर्च, बचत, जोखिम र वित्तीय सेवाबारे बुझेर जिम्मेवार निर्णय गर्न सक्ने क्षमता हो। यसले आवश्यकता र चाहना छुट्याउन, योजना बनाउन र भविष्यका लक्ष्यका लागि तयारी गर्न मद्दत गर्छ।", "example": "विद्यार्थीले पाउने पाकेट खर्चमध्ये केही रकम आवश्यक सामग्रीका लागि छुट्याएर बाँकीमध्ये निश्चित भाग बचत गर्न सक्छ।"}, {"title": "बजेट बनाउने तरिका", "body": "बजेट भनेको निश्चित अवधिको अनुमानित आम्दानी र खर्चको योजना हो। बजेट बनाउँदा आम्दानी लेख्ने, आवश्यक खर्च छुट्याउने, बचतको लक्ष्य राख्ने र वास्तविक खर्चसँग तुलना गर्ने गरिन्छ।", "example": "मासिक आम्दानी १०,००० रुपैयाँ भए आवश्यक खर्च ६,०००, बचत २,००० र अन्य योजनाबद्ध खर्च २,००० छुट्याउन सकिन्छ। यो नमुना बजेट हो।"}, {"title": "बचत र लक्ष्य", "body": "बचत भनेको तत्काल खर्च नगरी भविष्यका आवश्यकता वा लक्ष्यका लागि रकम छुट्याउनु हो। लक्ष्य स्पष्ट, मापनयोग्य र समयसीमासहित भए बचत योजना बनाउन सजिलो हुन्छ।", "example": "तीन महिनापछि चाहिने शैक्षिक सामग्रीका लागि आवश्यक रकम अनुमान गरी हरेक हप्ता निश्चित रकम छुट्याउने।"}, {"title": "बैंक तथा वित्तीय संस्था", "body": "बैंक तथा वित्तीय संस्थाले निक्षेप, भुक्तानी, कर्जा र अन्य वित्तीय सेवा उपलब्ध गराउँछन्। खाता खोल्दा सेवा शुल्क, ब्याजदर, न्यूनतम मौज्दात, सर्त र सुरक्षा प्रक्रिया बुझ्नुपर्छ।", "example": "बचत खाता खोल्नुअघि बैंकका शुल्क, ब्याज गणना र डिजिटल सेवा सम्बन्धी आधिकारिक जानकारी पढ्नु।"}, {"title": "ब्याज र चक्रवृद्धि", "body": "ब्याज भनेको रकम प्रयोग गरेबापत प्राप्त वा तिर्नुपर्ने अतिरिक्त रकम हो। साधारण ब्याज मूलधनमा मात्र गणना हुन्छ; चक्रवृद्धि ब्याजमा पहिले जोडिएको ब्याजसमेत अर्को अवधिमा गणनाको आधार बन्न सक्छ।", "example": "१,००० रुपैयाँमा वार्षिक ५ प्रतिशत साधारण ब्याज एक वर्षका लागि ५० रुपैयाँ हुन्छ। यो शैक्षिक उदाहरण हो।"}, {"title": "आवश्यकता, चाहना र उपभोक्ता निर्णय", "body": "आवश्यकता जीवन वा अध्ययनका लागि चाहिने वस्तु वा सेवा हो भने चाहना अतिरिक्त रुचि वा सुविधा हुन सक्छ। खरिद गर्नुअघि मूल्य, गुणस्तर, टिकाउपन, वारेन्टी र वास्तविक उपयोग तुलना गर्नुपर्छ।", "example": "नयाँ मोबाइल किन्नुअघि पुरानो उपकरणले आवश्यक काम गरिरहेको छ कि छैन र बजेटले धान्छ कि धान्दैन जाँच्नु।"}, {"title": "डिजिटल भुक्तानी र सुरक्षा", "body": "डिजिटल भुक्तानीले मोबाइल वा इन्टरनेटमार्फत रकम पठाउन वा तिर्न सहयोग गर्छ। गोप्य सङ्केत, एकपटक प्रयोग हुने सङ्केत र पासवर्ड कसैलाई दिनु हुँदैन। भुक्तानी गर्नुअघि प्राप्तकर्ता, रकम र कारोबार विवरण जाँच्नुपर्छ।", "example": "QR स्क्यान गरेपछि भुक्तानी पुष्टि गर्नुअघि व्यापारीको नाम र रकम सही छ कि छैन जाँच्नु। गोप्य सङ्केत अरूलाई नबताउनु।"}, {"title": "कर्जा, जोखिम र जिम्मेवारी", "body": "कर्जा भविष्यमा फिर्ता गर्ने सर्तमा लिइने रकम हो। कर्जा लिनुअघि ब्याजदर, शुल्क, किस्ता, अवधि, ढिलो भुक्तानीको परिणाम र कुल फिर्ता रकम बुझ्नुपर्छ।", "example": "कर्जाको प्रस्ताव हेर्दा मासिक किस्ता मात्र होइन, सम्पूर्ण अवधिमा तिर्नुपर्ने कुल रकम र सबै शुल्क जाँच्नु।"}], "quiz": [{"q": "बजेट भनेको के हो?", "answers": ["आम्दानी र खर्चको योजना", "बैंकको भवन", "मुद्राको रङ"], "correct": 0}, {"q": "बचतको अर्थ के हो?", "answers": ["सबै रकम तुरुन्त खर्च गर्नु", "भविष्यका लागि रकम छुट्याउनु", "ऋण बढाउनु"], "correct": 1}, {"q": "कर्जा लिनुअघि के बुझ्नुपर्छ?", "answers": ["ब्याज, शुल्क र कुल फिर्ता रकम", "विज्ञापनको रङ", "केवल संस्थाको नाम"], "correct": 0}]};
-const lessons=document.getElementById('lessons'),nav=document.getElementById('nav');
-function showLessons(items=DATA.topics){
- lessons.innerHTML=items.map(t=>`<article class="lesson"><h2>${t.title}</h2><h3>परिचय तथा विस्तृत व्याख्या</h3><p>${t.body}</p><h3>उदाहरण</h3><div class="example">${t.example}</div><h3>अभ्यासका लागि</h3><p>यस पाठका मुख्य शब्द र अवधारणा आफ्नै शब्दमा लेख्नुहोस्। दैनिक जीवनमा यसको प्रयोग कहाँ हुन्छ भनेर सोच्नुहोस्।</p></article>`).join('')||'<p>मिल्दो पाठ भेटिएन।</p>';
- nav.innerHTML=DATA.topics.map((t,i)=>`<button type="button" data-i="${i}">${i+1}. ${t.title}</button>`).join('');
- nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  const all=document.querySelectorAll('.lesson');all[+b.dataset.i]?.scrollIntoView({behavior:'smooth',block:'start'});
- }));
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="व्यापार तथा वित्तीय ज्ञानका विस्तृत नेपाली पाठ, उदाहरण र अभ्यास।">
+<title>व्यापार तथा वित्तीय ज्ञान | ज्ञान संसार</title>
+
+<style>
+:root{
+--bg:#f4f7fc;
+--surface:#fff;
+--ink:#172b49;
+--muted:#60718a;
+--line:#dfe7f1;
+--primary:#2059b8;
+--accent:#13a88a;
+--shadow:0 10px 28px rgba(20,45,82,.08)
 }
+[data-theme=dark]{
+--bg:#101a2b;
+--surface:#1a2940;
+--ink:#edf4ff;
+--muted:#b5c4d8;
+--line:#30435f;
+--primary:#9bb7ff;
+--accent:#5ad7b6;
+--shadow:0 10px 28px #0004
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:system-ui,'Noto Sans Devanagari',sans-serif;
+line-height:1.9
+}
+header{
+background:linear-gradient(120deg,#071b39,#1557a8 65%,#08a68b);
+color:white;
+padding:20px 18px 35px
+}
+.top-logo{
+display:flex;
+justify-content:center;
+padding:10px
+}
+.top-logo img{
+width:170px;
+height:170px;
+object-fit:contain;
+border-radius:50%;
+border:4px solid #f6c64b;
+background:white;
+box-shadow:0 8px 24px #0005
+}
+.head{
+max-width:1120px;
+margin:auto;
+display:flex;
+justify-content:center
+}
+.actions{
+display:flex;
+gap:9px;
+flex-wrap:wrap
+}
+.actions button{
+background:#ffffff20;
+color:white;
+border:1px solid #ffffff66;
+border-radius:10px;
+padding:9px 14px;
+font:inherit;
+cursor:pointer
+}
+.hero{
+max-width:1120px;
+margin:25px auto 0
+}
+.hero h1{
+font-size:clamp(27px,5vw,43px);
+margin:0;
+line-height:1.4
+}
+.hero p{color:#e2edff}
+main{
+max-width:1150px;
+margin:25px auto;
+padding:0 18px
+}
+.toolbar{
+display:flex;
+gap:12px;
+margin-bottom:18px
+}
+.search{
+flex:1;
+min-width:0;
+padding:13px;
+border:1px solid var(--line);
+border-radius:12px;
+background:var(--surface);
+color:var(--ink);
+font:inherit
+}
+.layout{
+display:grid;
+grid-template-columns:255px minmax(0,1fr);
+gap:18px
+}
+.side,.intro,.lesson,.quiz{
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:16px;
+box-shadow:var(--shadow)
+}
+.side{
+padding:17px;
+height:max-content;
+position:sticky;
+top:12px
+}
+.nav{display:grid;gap:5px}
+.nav button{
+border:0;
+background:transparent;
+color:var(--ink);
+text-align:left;
+padding:9px;
+border-radius:9px;
+font:inherit;
+cursor:pointer
+}
+.nav button:hover{
+background:#2059b818;
+color:var(--primary)
+}
+.intro{
+padding:22px;
+margin-bottom:16px
+}
+.intro h2{margin:0 0 8px}
+.lesson{
+padding:23px;
+margin-bottom:16px;
+scroll-margin-top:15px
+}
+.lesson h2{
+margin:0 0 12px;
+font-size:23px;
+color:var(--primary)
+}
+.lesson h3{
+margin:20px 0 5px;
+font-size:17px;
+color:var(--accent)
+}
+.lesson p{margin:5px 0}
+.example,.activity,.definition,.objective{
+padding:14px;
+margin:10px 0;
+border-radius:10px;
+background:color-mix(in srgb,var(--accent) 9%,var(--surface));
+border-left:4px solid var(--accent)
+}
+.definition{
+border-left-color:var(--primary)
+}
+.objective{
+border-left-color:#d89a20
+}
+.lesson ul{padding-left:25px}
+.lesson li{margin:5px 0}
+.quiz{
+padding:22px;
+margin-top:20px
+}
+.question{
+padding:15px 0;
+border-bottom:1px solid var(--line)
+}
+.question label{
+display:block;
+margin:7px 0;
+cursor:pointer
+}
+.primary{
+border:0;
+background:var(--primary);
+color:white;
+border-radius:10px;
+padding:11px 18px;
+font:inherit;
+cursor:pointer;
+margin-top:15px
+}
+.result{
+margin-top:15px;
+font-weight:bold;
+color:var(--accent)
+}
+.progress{
+height:9px;
+background:var(--line);
+border-radius:20px;
+overflow:hidden;
+margin:10px 0
+}
+.progress div{
+height:100%;
+background:var(--accent);
+width:0;
+transition:.3s
+}
+footer{
+text-align:center;
+color:var(--muted);
+padding:30px 15px
+}
+@media(max-width:760px){
+.layout{grid-template-columns:1fr}
+.side{position:static}
+.nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lesson{padding:17px}
+.top-logo img{width:135px;height:135px}
+}
+@media print{
+.side,.toolbar,.actions,.quiz button{display:none!important}
+.layout{display:block}
+.lesson,.intro{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="top-logo">
+<img src="logo.png" alt="ज्ञान संसार लोगो">
+</div>
+
+<div class="head">
+<div class="actions">
+<button id="theme">🌙 थिम परिवर्तन</button>
+<button onclick="window.print()">🖨️ प्रिन्ट / PDF</button>
+</div>
+</div>
+
+<div class="hero">
+<h1>💰 व्यापार तथा वित्तीय ज्ञान</h1>
+<p>
+आर्थिक शिक्षा • व्यापार • बचत • बजेट • बैंकिङ • डिजिटल भुक्तानी
+</p>
+<p>ज्ञान संसारमा स्वागत छ — सिकौँ, बुझौँ र आर्थिक रूपमा सचेत बनौँ।</p>
+</div>
+
+</header>
+
+<main>
+
+<div class="toolbar">
+<input class="search" id="search" type="search"
+placeholder="🔍 पाठ खोज्नुहोस्...">
+</div>
+
+<div class="layout">
+
+<aside class="side">
+<h3>📚 अध्ययन पाठ सूची</h3>
+<nav class="nav" id="nav"></nav>
+<hr>
+<h3>🎯 अध्ययन सुझाव</h3>
+<p>प्रत्येक पाठ पढेपछि उदाहरण बुझ्नुहोस् र अभ्यास गर्नुहोस्।</p>
+</aside>
+
+<section>
+
+<div class="intro">
+<h2>📖 विषयको सामान्य परिचय</h2>
+<p>
+व्यापार तथा वित्तीय ज्ञान मानिसको दैनिक जीवनमा आवश्यक पर्ने
+महत्त्वपूर्ण शिक्षा हो। यस विषयले पैसा कसरी कमाउने,
+कसरी बचत गर्ने, कसरी खर्च व्यवस्थापन गर्ने, व्यापार कसरी सञ्चालन
+हुन्छ र आर्थिक निर्णय कसरी लिने भन्ने विषयमा जानकारी दिन्छ।
+</p>
+<p>
+वित्तीय ज्ञान भएको व्यक्तिले आफ्नो आम्दानी र खर्चको योजना
+बनाउन, अनावश्यक खर्च पहिचान गर्न, बचत गर्न र उपलब्ध
+वित्तीय सेवाहरू बुझ्न सक्छ।
+</p>
+<div class="objective">
+<b>यस विषयका मुख्य उद्देश्य:</b>
+<ul>
+<li>पैसाको सही व्यवस्थापन गर्न सिक्नु।</li>
+<li>बचत र बजेटको महत्त्व बुझ्नु।</li>
+<li>बैंक तथा वित्तीय संस्थाको काम बुझ्नु।</li>
+<li>व्यापार र उद्यमशीलताको आधार सिक्नु।</li>
+<li>डिजिटल कारोबार सुरक्षित रूपमा बुझ्नु।</li>
+<li>जिम्मेवार आर्थिक निर्णय लिन सक्नु।</li>
+</ul>
+</div>
+</div>
+
+<div id="lessons"></div>
+
+<section class="quiz">
+<h2>📝 आफ्नो ज्ञान जाँचौँ</h2>
+<p>तलका १० प्रश्नको उत्तर छानेर आफ्नो ज्ञान परीक्षण गर्नुहोस्।</p>
+<div class="progress"><div id="bar"></div></div>
+<div id="questions"></div>
+<button class="primary" id="check">नतिजा हेर्नुहोस्</button>
+<button class="primary" id="reset">पुनः परीक्षण गर्नुहोस्</button>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+
+</section>
+</div>
+</main>
+
+<footer>
+<b>🌍 ज्ञान संसार</b><br>
+Developer &amp; Founder: <b>आयुष जैसी</b><br>
+सही ज्ञान, सही दिशा, उज्ज्वल भविष्य।
+</footer>
+
+<script>
+
+const DATA={
+
+topics:[
+
+{
+title:"१. वित्तीय साक्षरता परिचय",
+intro:"वित्तीय साक्षरता भनेको पैसा, आम्दानी, खर्च, बचत, लगानी र जोखिमबारे बुझेर जिम्मेवार आर्थिक निर्णय गर्न सक्ने ज्ञान तथा क्षमता हो।",
+body:"वित्तीय साक्षरताले मानिसलाई आफ्नो आर्थिक अवस्था बुझ्न सहयोग गर्छ। यसमा आम्दानी र खर्चको हिसाब राख्ने, आवश्यकताअनुसार बजेट बनाउने, बचत गर्ने, बैंकिङ सेवा बुझ्ने र आर्थिक जोखिमबारे सचेत हुने कुरा पर्दछन्। वित्तीय ज्ञान बालबालिका, विद्यार्थी, कर्मचारी, किसान, व्यवसायी तथा सबै नागरिकका लागि उपयोगी हुन्छ।",
+details:[
+"आम्दानी: काम, सेवा वा व्यवसायबाट प्राप्त हुने रकम।",
+"खर्च: वस्तु वा सेवा प्राप्त गर्न तिरिने रकम।",
+"बचत: तत्काल खर्च नगरी भविष्यका लागि छुट्याइएको रकम।",
+"बजेट: आम्दानी र खर्चको योजनाबद्ध विवरण।",
+"वित्तीय लक्ष्य: भविष्यमा पूरा गर्न चाहेको आर्थिक उद्देश्य।"
+],
+example:"एउटा विद्यार्थीले महिनामा १,००० रुपैयाँ पाउँछ। उसले ६०० रुपैयाँ आवश्यक सामग्रीमा खर्च गर्छ, २०० रुपैयाँ बचत गर्छ र बाँकी रकम अन्य योजनाबद्ध कामका लागि राख्छ। यसरी उसले आर्थिक व्यवस्थापन सिकिरहेको हुन्छ।",
+activity:"आफ्नो दैनिक जीवनमा हुने पाँचवटा आम्दानी वा खर्चका उदाहरण लेख्नुहोस्।",
+outcome:"वित्तीय साक्षरताको अर्थ र यसको महत्त्व बुझ्न सक्ने।"
+},
+
+{
+title:"२. बजेट बनाउने तरिका",
+intro:"बजेट भनेको निश्चित समयभित्र प्राप्त हुने आम्दानी र गर्नुपर्ने खर्चको योजनाबद्ध विवरण हो।",
+body:"बजेटले उपलब्ध रकम कहाँ र कसरी प्रयोग गर्ने भन्ने कुरा स्पष्ट पार्छ। बजेट बनाउँदा पहिले आम्दानीको विवरण तयार गर्नुपर्छ। त्यसपछि आवश्यक खर्च, बचत र अन्य खर्चका लागि रकम छुट्याउनुपर्छ। वास्तविक खर्चलाई बजेटसँग तुलना गर्दा अनावश्यक खर्च नियन्त्रण गर्न सकिन्छ।",
+details:[
+"पहिलो चरण: कुल आम्दानीको हिसाब राख्ने।",
+"दोस्रो चरण: आवश्यक खर्च पहिचान गर्ने।",
+"तेस्रो चरण: बचतको लक्ष्य निर्धारण गर्ने।",
+"चौथो चरण: अन्य खर्चका लागि सीमा बनाउने।",
+"पाँचौँ चरण: प्रत्येक खर्चको अभिलेख राख्ने।"
+],
+example:"नमुना मासिक बजेट: आम्दानी १०,००० रुपैयाँ। आवश्यक खर्च ६,००० रुपैयाँ, बचत २,००० रुपैयाँ र अन्य योजनाबद्ध खर्च २,००० रुपैयाँ। कुल खर्च तथा बचत १०,००० रुपैयाँ हुन्छ।",
+activity:"१०,००० रुपैयाँ आम्दानी भएको काल्पनिक व्यक्तिका लागि आफ्नै बजेट तयार गर्नुहोस्।",
+outcome:"आम्दानी र खर्च छुट्याएर सरल बजेट बनाउन सक्ने।"
+},
+
+{
+title:"३. बचत र आर्थिक लक्ष्य",
+intro:"बचत भनेको भविष्यको आवश्यकता वा उद्देश्यका लागि अहिलेको आम्दानीबाट केही रकम छुट्याएर राख्नु हो।",
+body:"बचतले भविष्यमा आवश्यक पर्ने शैक्षिक सामग्री, आकस्मिक आवश्यकता वा अन्य लक्ष्य पूरा गर्न सहयोग गर्छ। बचत गर्दा लक्ष्य, समय र उपलब्ध आम्दानी विचार गर्नुपर्छ। नियमित रूपमा सानो रकम बचत गर्ने बानी पनि उपयोगी हुन सक्छ।",
+details:[
+"छोटो अवधिको लक्ष्य: केही हप्ताभित्र पूरा गर्ने लक्ष्य।",
+"मध्यम अवधिको लक्ष्य: केही महिनाभित्र पूरा गर्ने लक्ष्य।",
+"दीर्घकालीन लक्ष्य: लामो समय लगाएर पूरा गर्ने लक्ष्य।",
+"नियमित बचत: निश्चित समयमा रकम छुट्याउने अभ्यास।",
+"बचत अभिलेख: कति रकम जम्मा भयो भन्ने विवरण।"
+],
+example:"एउटा विद्यार्थीलाई तीन महिनापछि १,२०० रुपैयाँ पर्ने शैक्षिक सामग्री चाहिन्छ। उसले हरेक महिना ४०० रुपैयाँ छुट्याउने योजना बनाउन सक्छ।",
+activity:"आफ्नो एउटा शैक्षिक लक्ष्य लेखेर त्यसका लागि आवश्यक बचत योजना बनाउनुहोस्।",
+outcome:"लक्ष्यअनुसार बचत योजना बनाउन सक्ने।"
+},
+
+{
+title:"४. बैंक तथा वित्तीय संस्था",
+intro:"बैंक तथा वित्तीय संस्था मानिस र व्यवसायलाई विभिन्न आर्थिक सेवा प्रदान गर्ने संस्थाहरू हुन्।",
+body:"बैंकले निक्षेप स्वीकार गर्ने, भुक्तानी सेवा उपलब्ध गराउने, कर्जा प्रदान गर्ने र अन्य वित्तीय कारोबार सञ्चालन गर्ने काम गर्छ। वित्तीय संस्थाहरूले पनि आफ्ना कानुनी अनुमति र कार्यक्षेत्रअनुसार विभिन्न सेवा दिन्छन्। कुनै सेवा प्रयोग गर्नुअघि त्यसका सर्त र शुल्क बुझ्नु महत्त्वपूर्ण हुन्छ।",
+details:[
+"बचत खाता: रकम जम्मा गरेर राख्न प्रयोग गरिने खाता।",
+"निक्षेप: बैंक वा वित्तीय संस्थामा जम्मा गरिएको रकम।",
+"कर्जा: सर्तअनुसार पछि फिर्ता गर्नुपर्ने रकम।",
+"बैंक विवरण: खातासम्बन्धी कारोबारको अभिलेख।",
+"ATM: कार्ड प्रयोग गरेर नगद झिक्न वा उपलब्ध सेवा प्रयोग गर्न सकिने उपकरण।"
+],
+example:"विद्यार्थीको परिवारले बैंकमा बचत खाता सञ्चालन गर्छ। खातामा रकम जम्मा गर्दा बैंकले कारोबारको अभिलेख राख्छ।",
+activity:"बैंकबाट प्राप्त गर्न सकिने पाँचवटा सेवाको नाम लेख्नुहोस्।",
+outcome:"बैंक र वित्तीय संस्थाका आधारभूत कामहरू बुझ्न सक्ने।"
+},
+
+{
+title:"५. ब्याज र चक्रवृद्धि",
+intro:"ब्याज भनेको कुनै रकम प्रयोग गरेबापत प्राप्त हुने वा तिर्नुपर्ने अतिरिक्त रकम हो।",
+body:"साधारण ब्याज मूलधनमा मात्र गणना गरिन्छ। चक्रवृद्धि ब्याजमा पहिले जोडिएको ब्याजसमेत अर्को अवधिमा ब्याज गणनाको आधार बन्न सक्छ। ब्याजदर सामान्यतया प्रतिशतमा व्यक्त गरिन्छ। वित्तीय सेवा बुझ्दा ब्याजदर मात्र नभई शुल्क र अन्य सर्तसमेत अध्ययन गर्नुपर्छ।",
+details:[
+"मूलधन: सुरुमा राखिएको वा लिइएको रकम।",
+"ब्याजदर: निश्चित अवधिमा लाग्ने ब्याजको प्रतिशत।",
+"समय: ब्याज गणना गरिने अवधि।",
+"साधारण ब्याज: मूलधनमा मात्र गणना हुने ब्याज।",
+"चक्रवृद्धि ब्याज: मूलधन र पहिले जोडिएको ब्याजमा गणना हुने ब्याज।"
+],
+example:"१,००० रुपैयाँमा वार्षिक ५ प्रतिशत साधारण ब्याजदर भए एक वर्षको ब्याज ५० रुपैयाँ हुन्छ। सूत्र: साधारण ब्याज = (मूलधन × ब्याजदर × समय) / १००।",
+activity:"२,००० रुपैयाँको ५ प्रतिशत वार्षिक साधारण ब्याज एक वर्षका लागि कति हुन्छ गणना गर्नुहोस्।",
+outcome:"ब्याजका आधारभूत प्रकार र साधारण ब्याजको गणना बुझ्न सक्ने।"
+},
+
+{
+title:"६. व्यापार र उद्यमशीलता",
+intro:"व्यापार भनेको वस्तु वा सेवा उत्पादन, खरिद, बिक्री वा वितरणमार्फत ग्राहकको आवश्यकता पूरा गर्ने आर्थिक गतिविधि हो।",
+body:"व्यापार सञ्चालन गर्न ग्राहकको आवश्यकता, बजार, लागत, मूल्य, गुणस्तर र सेवा बुझ्नुपर्छ। उद्यमशीलता भनेको नयाँ विचार पहिचान गरी त्यसलाई उपयोगी वस्तु वा सेवामा रूपान्तरण गर्ने क्षमता हो। सानो व्यवसाय सुरु गर्नुअघि योजना र सम्भावित जोखिमको अध्ययन गर्नुपर्छ।",
+details:[
+"उत्पादन: वस्तु वा सेवा तयार गर्ने प्रक्रिया।",
+"बजार: खरिदकर्ता र बिक्रीकर्ताबीचको आर्थिक क्षेत्र।",
+"ग्राहक: वस्तु वा सेवा प्रयोग गर्ने व्यक्ति।",
+"लागत: उत्पादन वा सेवा सञ्चालनमा लाग्ने खर्च।",
+"नाफा: कुल आम्दानीबाट कुल लागत घटाउँदा बाँकी रहने रकम।",
+"घाटा: कुल लागत आम्दानीभन्दा बढी हुँदा हुने अवस्था।"
+],
+example:"कुनै व्यक्तिले ५० रुपैयाँमा सामान किनेर ७० रुपैयाँमा बिक्री गर्‍यो भने अन्य खर्च नभएको अवस्थामा बिक्री मूल्य र खरिद मूल्यबीच २० रुपैयाँको अन्तर हुन्छ।",
+activity:"आफ्नो समुदायमा सञ्चालन गर्न सकिने एउटा सानो व्यवसायको विचार लेख्नुहोस्। त्यसका ग्राहक र सम्भावित लागत पहिचान गर्नुहोस्।",
+outcome:"व्यापार, नाफा, लागत र उद्यमशीलताको अर्थ बुझ्न सक्ने।"
+},
+
+{
+title:"७. डिजिटल भुक्तानी र वित्तीय सुरक्षा",
+intro:"डिजिटल भुक्तानी भनेको इलेक्ट्रोनिक माध्यमबाट रकम पठाउने वा वस्तु तथा सेवाको भुक्तानी गर्ने प्रक्रिया हो।",
+body:"मोबाइल बैंकिङ, QR भुक्तानी, डिजिटल वालेट र इन्टरनेट बैंकिङ डिजिटल वित्तीय सेवाका उदाहरण हुन्। डिजिटल कारोबार छिटो र सुविधाजनक हुन सक्छ। तर प्रयोगकर्ताले आफ्नो पासवर्ड, PIN र OTP गोप्य राख्नुपर्छ। कारोबार गर्नुअघि प्राप्तकर्ताको नाम र रकम जाँच्नुपर्छ।",
+details:[
+"QR कोड: स्क्यान गरेर भुक्तानी विवरण प्राप्त गर्न प्रयोग हुने कोड।",
+"OTP: प्रमाणीकरणका लागि पठाइने एकपटक प्रयोग हुने कोड।",
+"PIN: व्यक्तिगत पहिचानका लागि प्रयोग हुने गोप्य सङ्ख्या।",
+"मोबाइल बैंकिङ: मोबाइलबाट बैंकिङ सेवा प्रयोग गर्ने माध्यम।",
+"कारोबार अभिलेख: भुक्तानीको विवरण र प्रमाण।"
+],
+example:"कुनै पसलमा QR भुक्तानी गर्दा स्क्यानपछि देखिएको प्राप्तकर्ताको नाम र रकम जाँचेर मात्र कारोबार पुष्टि गर्नुपर्छ।",
+activity:"डिजिटल कारोबार गर्दा अपनाउनुपर्ने पाँचवटा सुरक्षा सावधानी लेख्नुहोस्।",
+outcome:"डिजिटल भुक्तानीका माध्यम र आधारभूत सुरक्षा उपाय बुझ्न सक्ने।"
+},
+
+{
+title:"८. कर्जा, जोखिम र जिम्मेवारी",
+intro:"कर्जा भनेको निश्चित सर्तमा लिइने र सम्झौताअनुसार फिर्ता गर्नुपर्ने रकम हो।",
+body:"कर्जा लिँदा ब्याजदर, सेवा शुल्क, किस्ता, अवधि र कुल फिर्ता रकम बुझ्नुपर्छ। आर्थिक जोखिम भनेको अपेक्षित आर्थिक परिणाम प्राप्त नहुन सक्ने सम्भावना हो। कुनै वित्तीय निर्णय गर्नुअघि आफ्नो आवश्यकता, क्षमता र उपलब्ध विकल्पको तुलना गर्नुपर्छ।",
+details:[
+"कर्जा अवधि: रकम फिर्ता गर्ने निर्धारित समय।",
+"किस्ता: निश्चित अवधिमा भुक्तानी गरिने रकम।",
+"सेवा शुल्क: वित्तीय सेवाका लागि लाग्ने शुल्क।",
+"जोखिम: आर्थिक नोक्सानी वा अनिश्चितताको सम्भावना।",
+"जिम्मेवार निर्णय: जानकारी र क्षमताका आधारमा लिइएको निर्णय।"
+],
+example:"कर्जाको प्रस्ताव हेर्दा मासिक किस्ता मात्र होइन, ब्याज, शुल्क र सम्पूर्ण अवधिमा तिर्नुपर्ने कुल रकम पनि बुझ्नुपर्छ।",
+activity:"कर्जा लिनुअघि जाँच्नुपर्ने छवटा विषयको सूची बनाउनुहोस्।",
+outcome:"कर्जा र वित्तीय जोखिमबारे सचेत भएर जानकारी मूल्याङ्कन गर्न सक्ने।"
+}
+
+],
+
+quiz:[
+{q:"वित्तीय साक्षरता भनेको के हो?",a:["पैसा व्यवस्थापनसम्बन्धी ज्ञान","खेलकुदको ज्ञान","भाषाको ज्ञान"],c:0},
+{q:"बजेट के हो?",a:["बैंकको भवन","आम्दानी र खर्चको योजना","व्यापारको विज्ञापन"],c:1},
+{q:"बचत किन गरिन्छ?",a:["भविष्यको आवश्यकताका लागि","सबै रकम खर्च गर्न","ऋण बढाउन"],c:0},
+{q:"बैंकमा जम्मा गरिएको रकमलाई के भनिन्छ?",a:["नाफा","निक्षेप","घाटा"],c:1},
+{q:"साधारण ब्याज कुन रकममा गणना गरिन्छ?",a:["मूलधनमा","विज्ञापनमा","करमा मात्र"],c:0},
+{q:"नाफा कसरी पत्ता लगाइन्छ?",a:["लागतबाट आम्दानी घटाएर","आम्दानीबाट लागत घटाएर","दुवै जोडेर"],c:1},
+{q:"OTP कस्तो जानकारी हो?",a:["सार्वजनिक जानकारी","गोप्य प्रमाणीकरण कोड","व्यापारको नाम"],c:1},
+{q:"QR कोडको प्रयोग केका लागि हुन सक्छ?",a:["डिजिटल भुक्तानी","किताब छाप्न","बत्ती बाल्न"],c:0},
+{q:"कर्जा लिनुअघि के बुझ्नुपर्छ?",a:["ब्याज र कुल फिर्ता रकम","केवल विज्ञापन","केवल कार्यालयको रङ"],c:0},
+{q:"उद्यमशीलता भनेको के हो?",a:["नयाँ व्यवसायिक विचारलाई व्यवहारमा उतार्ने क्षमता","पैसा लुकाउने काम","खर्च मात्र गर्ने बानी"],c:0}
+]
+
+};
+
+const lessons=document.getElementById("lessons");
+const nav=document.getElementById("nav");
+
+function showLessons(items=DATA.topics){
+lessons.innerHTML=items.map((t,i)=>`
+<article class="lesson" id="lesson-${DATA.topics.indexOf(t)}">
+<h2>${t.title}</h2>
+
+<h3>📖 परिचय</h3>
+<p>${t.intro}</p>
+
+<h3>📚 विस्तृत व्याख्या</h3>
+<p>${t.body}</p>
+
+<h3>🔑 मुख्य शब्दावली</h3>
+<ul>${t.details.map(x=>`<li>${x}</li>`).join("")}</ul>
+
+<h3>💡 व्यावहारिक उदाहरण</h3>
+<div class="example">${t.example}</div>
+
+<h3>✍️ विद्यार्थी अभ्यास</h3>
+<div class="activity">${t.activity}</div>
+
+<h3>🎯 सिकाइ उपलब्धि</h3>
+<div class="objective">${t.outcome}</div>
+</article>
+`).join("")||"<p>मिल्दो पाठ भेटिएन।</p>";
+
+nav.innerHTML=DATA.topics.map((t,i)=>`
+<button onclick="document.getElementById('lesson-${i}')?.scrollIntoView({behavior:'smooth'})">
+${t.title}
+</button>
+`).join("");
+}
+
 showLessons();
-document.getElementById('search').addEventListener('input',e=>{
- const q=e.target.value.trim().toLocaleLowerCase('ne');
- showLessons(DATA.topics.filter(t=>(t.title+t.body+t.example).toLocaleLowerCase('ne').includes(q)));
+
+document.getElementById("search").addEventListener("input",e=>{
+const q=e.target.value.trim().toLocaleLowerCase("ne");
+showLessons(DATA.topics.filter(t=>
+JSON.stringify(t).toLocaleLowerCase("ne").includes(q)
+));
 });
-const root=document.documentElement,theme=document.getElementById('theme');
-root.dataset.theme=localStorage.getItem('gyan-theme')||'light';
-theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('gyan-theme',root.dataset.theme);});
-document.getElementById('questions').innerHTML=DATA.quiz.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.answers.map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join('')}</div>`).join('');
-document.getElementById('check').addEventListener('click',()=>{
- let score=0,answered=0;
- DATA.quiz.forEach((q,i)=>{const chosen=document.querySelector(`input[name="q${i}"]:checked`);if(chosen){answered++;if(+chosen.value===q.correct)score++;}});
- document.getElementById('result').textContent=`तपाईंको नतिजा: ${score} / ${DATA.quiz.length} सही। ${answered<DATA.quiz.length?'सबै प्रश्नको उत्तर दिनुहोस्।':score===DATA.quiz.length?'उत्कृष्ट! सबै उत्तर सही छन्।':'पाठ फेरि अध्ययन गरेर प्रयास गर्नुहोस्।'}`;
+
+const root=document.documentElement;
+const theme=document.getElementById("theme");
+
+root.dataset.theme=localStorage.getItem("gyan-theme")||"light";
+
+function updateThemeButton(){
+theme.textContent=root.dataset.theme==="dark"?"☀️ लाइट थिम":"🌙 डार्क थिम";
+}
+updateThemeButton();
+
+theme.addEventListener("click",()=>{
+root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+localStorage.setItem("gyan-theme",root.dataset.theme);
+updateThemeButton();
 });
-</script></body></html>
+
+const questions=document.getElementById("questions");
+
+function renderQuiz(){
+questions.innerHTML=DATA.quiz.map((q,i)=>`
+<div class="question">
+<b>${i+1}. ${q.q}</b>
+${q.a.map((a,j)=>`
+<label>
+<input type="radio" name="q${i}" value="${j}">
+${a}
+</label>
+`).join("")}
+</div>
+`).join("");
+}
+renderQuiz();
+
+document.getElementById("check").addEventListener("click",()=>{
+let score=0,answered=0;
+
+DATA.quiz.forEach((q,i)=>{
+const selected=document.querySelector(`input[name="q${i}"]:checked`);
+if(selected){
+answered++;
+if(Number(selected.value)===q.c)score++;
+}
+});
+
+document.getElementById("bar").style.width=
+(score/DATA.quiz.length*100)+"%";
+
+const result=document.getElementById("result");
+
+if(answered<DATA.quiz.length){
+result.textContent=`कृपया सबै प्रश्नको उत्तर दिनुहोस्। (${answered}/${DATA.quiz.length} उत्तर दिइयो)`;
+return;
+}
+
+let percent=score/DATA.quiz.length*100;
+
+result.textContent=
+`तपाईंको नतिजा: ${score}/${DATA.quiz.length} (${percent}%)। `+
+(score===10?"उत्कृष्ट! सबै उत्तर सही छन्।":
+score>=7?"धेरै राम्रो!":
+score>=5?"राम्रो प्रयास! अझ अध्ययन गर्नुहोस्।":
+"पाठ पुनः अध्ययन गरेर फेरि प्रयास गर्नुहोस्।");
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+renderQuiz();
+document.getElementById("result").textContent="";
+document.getElementById("bar").style.width="0%";
+});
+
+</script>
+</body>
+</html>
