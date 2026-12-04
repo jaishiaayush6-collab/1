@@ -1,52 +1,464 @@
-<!DOCTYPE html>
-<html lang="ne"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="जीवनोपयोगी सीप सम्बन्धी नेपाली पाठ, उदाहरण र अभ्यास परीक्षण।">
-<title>जीवनोपयोगी सीप | ज्ञान संसार</title><style>
-:root{--bg:#f4f7fc;--surface:#fff;--ink:#172b49;--muted:#60718a;--line:#dfe7f1;--primary:#2059b8;--accent:#13a88a;--shadow:0 10px 28px rgba(20,45,82,.08)}
-[data-theme=dark]{--bg:#101a2b;--surface:#1a2940;--ink:#edf4ff;--muted:#b5c4d8;--line:#30435f;--primary:#9bb7ff;--accent:#5ad7b6;--shadow:0 10px 28px #0004}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,'Noto Sans Devanagari',sans-serif;line-height:1.85}
-header{background:linear-gradient(120deg,#071b39,#1557a8 65%,#08a68b);color:#fff;padding:26px max(5vw,18px) 36px}
-.head{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;gap:12px;align-items:center}.logo{width:52px;height:52px;border-radius:16px;background:#fff;color:#164d9c;display:grid;place-items:center;font-size:25px;font-weight:900}.brand small{display:block;opacity:.82}.actions{display:flex;gap:8px}.actions button{background:#ffffff20;color:#fff;border:1px solid #ffffff66;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
-.hero{max-width:1120px;margin:30px auto 0}.hero h1{font-size:clamp(28px,5vw,43px);margin:0;line-height:1.3}.hero p{margin:8px 0 0;color:#e2edff}
-main{max-width:1120px;margin:26px auto;padding:0 18px}.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:18px}.search{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);padding:13px 15px;font:inherit}.count{color:var(--muted);font-size:14px}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}.side,.intro,.lesson,.quiz{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.side{padding:17px;height:max-content;position:sticky;top:12px}.side h3{margin:0 0 10px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--ink);text-align:left;padding:8px;border-radius:9px;font:inherit;cursor:pointer}.nav button:hover{background:#2059b818;color:var(--primary)}
-.intro{padding:20px;margin-bottom:15px}.intro h2{margin:0 0 5px}.intro p{margin:0;color:var(--muted)}.lesson{padding:21px;margin-bottom:14px;scroll-margin-top:15px}.lesson h2{margin:0 0 7px;font-size:22px}.lesson h3{margin:15px 0 4px;color:var(--primary);font-size:16px}.lesson p{margin:0}.example{margin-top:6px;padding:12px 14px;border-left:4px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
-.quiz{padding:21px;margin-top:18px}.quiz h2{margin:0 0 5px}.question{padding:13px 0;border-bottom:1px solid var(--line)}.question label{display:block;margin:5px 0;cursor:pointer}.primary{border:0;background:var(--primary);color:white;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;margin-top:14px}.result{color:var(--accent);font-weight:750;margin-top:12px}footer{text-align:center;color:var(--muted);padding:28px 15px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.head{align-items:flex-start}.actions{flex-wrap:wrap}.lesson{padding:17px}}
-@media print{.side,.toolbar,.actions,.quiz button{display:none!important}.layout{display:block}.lesson,.intro{box-shadow:none;break-inside:avoid}}
 
-.top-logo{display:flex;justify-content:center;align-items:center;padding:18px 12px 0}.top-logo img{display:block;width:clamp(118px,18vw,190px);height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:50%;border:4px solid #f6c64b;box-shadow:0 8px 24px #0005;background:#fff}.head{justify-content:center}.brand{display:none}
-@media(max-width:600px){.top-logo{padding-top:14px}.top-logo img{width:132px}}
-</style></head>
-<body><header><div class="top-logo"><img src="logo.webp" alt="ज्ञान संसार लोगो"></div><div class="head"><div class="brand"><div class="logo">ज्ञा</div><div><strong>ज्ञान संसार</strong><small>पढौँ • सिकौँ • अघि बढौँ</small></div></div>
-<div class="actions"><button id="theme">थिम परिवर्तन</button><button onclick="window.print()">प्रिन्ट / PDF</button></div></div>
-<div class="hero"><h1>जीवनोपयोगी सीप</h1><p>आत्मविश्वास, सम्बन्ध र समस्या समाधान — सरल र स्पष्ट नेपाली भाषामा अध्ययन सामग्री</p></div></header>
-<main><div class="toolbar"><input class="search" id="search" type="search" placeholder="यस पेजभित्र पाठ खोज्नुहोस्..." aria-label="पाठ खोज्नुहोस्"><span class="count">8 पाठ</span></div>
-<div class="layout"><aside class="side"><h3>📚 पाठ सूची</h3><nav class="nav" id="nav"></nav></aside><section><div class="intro"><h2>यस विषयमा स्वागत छ</h2><p>यस पृष्ठमा <b>जीवनोपयोगी सीप</b> सम्बन्धी विषयहरू परिचय, विस्तृत व्याख्या र उदाहरणसहित राखिएका छन्। प्रत्येक पाठ ध्यानपूर्वक अध्ययन गर्नुहोस् र अन्त्यमा आफ्नो ज्ञान जाँच्नुहोस्।</p></div>
-<div id="lessons"></div><section class="quiz"><h2>📝 अभ्यास परीक्षण</h2><p>सही उत्तर छानेर आफ्नो सिकाइ जाँच्नुहोस्।</p><div id="questions"></div><button class="primary" id="check">नतिजा हेर्नुहोस्</button><div class="result" id="result" aria-live="polite"></div></section></section></div></main>
-<footer><b>ज्ञान संसार</b><br>Developer &amp; Founder: <b>आयुष जैसी</b><br>सही ज्ञान, सही दिशा, उज्ज्वल भविष्य।</footer>
-<script>
-const DATA={"topics": [{"title": "आत्म-व्यवस्थापन", "body": "आत्म-व्यवस्थापन भनेको आफ्ना समय, भावना, व्यवहार र जिम्मेवारीलाई सचेत रूपमा व्यवस्थित गर्ने क्षमता हो। लक्ष्य निर्धारण, प्राथमिकता, आत्ममूल्याङ्कन र नियमित अभ्यास यसका आधार हुन्। साना र सम्भव चरणमा काम बाँड्दा प्रगति देख्न सजिलो हुन्छ।", "example": "विद्यार्थीले दैनिक पढाइ, आराम र खेलका लागि समय छुट्याएर कामको सूची बनाउँछ र पूरा भएको काममा चिन्ह लगाउँछ।"}, {"title": "समय व्यवस्थापन", "body": "समय व्यवस्थापनले महत्वपूर्ण कामलाई उचित समयमा पूरा गर्न मद्दत गर्छ। कामको प्राथमिकता, समयसीमा, विश्राम र ध्यान केन्द्रित गर्ने वातावरण उपयोगी हुन्छ। एकैपटक धेरै काम गर्न खोज्नुभन्दा एउटा काममा ध्यान दिनु प्रभावकारी हुन सक्छ।", "example": "परीक्षाको तयारीलाई अध्यायअनुसार साना लक्ष्यमा बाँडेर प्रत्येक दिन निश्चित समय अभ्यास गर्नु।"}, {"title": "सञ्चार सीप", "body": "सञ्चार सीपमा स्पष्ट बोल्ने, ध्यान दिएर सुन्ने, उपयुक्त प्रश्न सोध्ने र आफ्नो विचार सम्मानपूर्वक व्यक्त गर्ने क्षमता पर्छ। मौखिक, लिखित र अमौखिक सञ्चार सबै महत्वपूर्ण छन्। राम्रो सञ्चार दुईतर्फी प्रक्रिया हो।", "example": "समूह छलफलमा अरूको कुरा बीचमै नकाटी सुन्ने र त्यसपछि आफ्नो विचार राख्ने।"}, {"title": "आलोचनात्मक सोच", "body": "आलोचनात्मक सोचले कुनै दाबी वा समस्यालाई प्रमाण, तर्क र विभिन्न दृष्टिकोणका आधारमा मूल्याङ्कन गर्न सिकाउँछ। तथ्य र विचार छुट्याउने, स्रोत जाँच्ने, पूर्वाग्रह पहिचान गर्ने र निष्कर्ष पुनर्विचार गर्ने अभ्यास आवश्यक हुन्छ।", "example": "अनलाइनमा देखिएको दाबी साझा गर्नुअघि विश्वसनीय स्रोत र प्रमाणसँग तुलना गर्नु।"}, {"title": "समस्या समाधान र निर्णय", "body": "समस्या समाधानमा समस्या स्पष्ट पार्ने, कारण पत्ता लगाउने, विकल्प खोज्ने, परिणाम अनुमान गर्ने र उपयुक्त विकल्प लागू गरी समीक्षा गर्ने चरण हुन्छ। निर्णय गर्दा उपलब्ध तथ्य, जोखिम, समय र सम्बन्धित व्यक्तिको हित विचार गर्नुपर्छ।", "example": "समूह परियोजनामा काम बाँडफाँट नमिलेमा सबै सदस्यसँग छलफल गरी जिम्मेवारी र समयसीमा स्पष्ट बनाउनु।"}, {"title": "सहकार्य र नेतृत्व", "body": "सहकार्यमा साझा लक्ष्यका लागि भूमिका बाँडेर काम गरिन्छ। नेतृत्व भनेको आदेश दिनु मात्र होइन; अरूलाई सुन्नु, दिशा देखाउनु, जिम्मेवारी लिनु र सबैको योगदानलाई सम्मान गर्नु हो।", "example": "विद्यालयको कार्यक्रम आयोजना गर्दा एक समूहले सामग्री, अर्कोले समयतालिका र अर्कोले स्वागत व्यवस्थापन गर्छ।"}, {"title": "भावनात्मक तथा सामाजिक सीप", "body": "भावनात्मक सीपले आफ्ना भावना चिन्न, व्यक्त गर्न र व्यवस्थित गर्न मद्दत गर्छ। सहानुभूति, धैर्य, आत्मसम्मान र अरूको सीमाको सम्मान सामाजिक सम्बन्धका लागि महत्वपूर्ण छन्। कठिन परिस्थिति आएमा विश्वासिलो व्यक्तिसँग सहयोग माग्नु राम्रो अभ्यास हो।", "example": "साथी निराश देखिएमा उसको कुरा ध्यानपूर्वक सुन्ने र आवश्यक परे शिक्षक वा अभिभावकको सहयोग लिन प्रोत्साहित गर्ने।"}, {"title": "स्वास्थ्य, सुरक्षा र प्राथमिक उपचार", "body": "जीवनोपयोगी स्वास्थ्य सीपमा सरसफाइ, सन्तुलित आहार, पर्याप्त निद्रा, शारीरिक सक्रियता र जोखिम पहिचान पर्छन्। सामान्य दुर्घटनामा सुरक्षित स्थान सुनिश्चित गरी वयस्क वा स्वास्थ्यकर्मीको सहयोग लिनुपर्छ।", "example": "सानो चोट लागेमा सफा पानीले सफा गरी जिम्मेवार वयस्कलाई जानकारी दिनुहोस्। गम्भीर अवस्थामा स्वास्थ्यकर्मीको सहयोग लिनुहोस्।"}], "quiz": [{"q": "समय व्यवस्थापनको उपयोगी उपाय कुन हो?", "answers": ["कामको प्राथमिकता निर्धारण", "सबै काम अन्तिम दिनमा राख्नु", "लक्ष्य नबनाउनु"], "correct": 0}, {"q": "सक्रिय सुनाइमा के गरिन्छ?", "answers": ["बीचमै कुरा काटिन्छ", "ध्यानपूर्वक सुनेर बुझिन्छ", "विषय बदलिन्छ"], "correct": 1}, {"q": "आलोचनात्मक सोचले के गर्न सिकाउँछ?", "answers": ["दाबीलाई प्रमाणका आधारमा जाँच्न", "सबै कुरा तुरुन्त मान्न", "स्रोत नहेर्न"], "correct": 0}]};
-const lessons=document.getElementById('lessons'),nav=document.getElementById('nav');
-function showLessons(items=DATA.topics){
- lessons.innerHTML=items.map(t=>`<article class="lesson"><h2>${t.title}</h2><h3>परिचय तथा विस्तृत व्याख्या</h3><p>${t.body}</p><h3>उदाहरण</h3><div class="example">${t.example}</div><h3>अभ्यासका लागि</h3><p>यस पाठका मुख्य शब्द र अवधारणा आफ्नै शब्दमा लेख्नुहोस्। दैनिक जीवनमा यसको प्रयोग कहाँ हुन्छ भनेर सोच्नुहोस्।</p></article>`).join('')||'<p>मिल्दो पाठ भेटिएन।</p>';
- nav.innerHTML=DATA.topics.map((t,i)=>`<button type="button" data-i="${i}">${i+1}. ${t.title}</button>`).join('');
- nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  const all=document.querySelectorAll('.lesson');all[+b.dataset.i]?.scrollIntoView({behavior:'smooth',block:'start'});
- }));
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="जीवनोपयोगी सीप सम्बन्धी २० विस्तृत नेपाली पाठ, उदाहरण र अभ्यास परीक्षण।">
+<title>जीवनोपयोगी सीप | ज्ञान संसार</title>
+
+<style>
+:root{
+--bg:#f4f7fc;--surface:#fff;--ink:#172b49;
+--muted:#60718a;--line:#dfe7f1;
+--primary:#2059b8;--accent:#13a88a;
+--shadow:0 10px 28px rgba(20,45,82,.08)
 }
+[data-theme=dark]{
+--bg:#101a2b;--surface:#1a2940;--ink:#edf4ff;
+--muted:#b5c4d8;--line:#30435f;
+--primary:#9bb7ff;--accent:#5ad7b6;
+--shadow:0 10px 28px #0004
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font-family:system-ui,'Noto Sans Devanagari',sans-serif;
+line-height:1.85
+}
+header{
+background:linear-gradient(120deg,#071b39,#1557a8 65%,#08a68b);
+color:white;padding:20px max(5vw,18px) 36px
+}
+.top-logo{
+display:flex;justify-content:center;align-items:center;
+padding:12px 12px 0
+}
+.top-logo img{
+display:block;width:clamp(118px,18vw,190px);
+height:auto;aspect-ratio:1/1;object-fit:contain;
+border-radius:50%;border:4px solid #f6c64b;
+box-shadow:0 8px 24px #0005;background:white
+}
+.head{
+max-width:1120px;margin:auto;display:flex;
+align-items:center;justify-content:center;gap:15px
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{
+background:#ffffff20;color:white;border:1px solid #ffffff66;
+border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer
+}
+.hero{max-width:1120px;margin:30px auto 0}
+.hero h1{font-size:clamp(28px,5vw,43px);margin:0;line-height:1.3}
+.hero p{margin:8px 0 0;color:#e2edff}
+main{max-width:1120px;margin:26px auto;padding:0 18px}
+.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.search{
+flex:1;min-width:0;border:1px solid var(--line);
+border-radius:13px;background:var(--surface);
+color:var(--ink);padding:13px 15px;font:inherit
+}
+.count{color:var(--muted);font-size:14px}
+.layout{
+display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px
+}
+.side,.intro,.lesson,.quiz{
+background:var(--surface);border:1px solid var(--line);
+border-radius:16px;box-shadow:var(--shadow)
+}
+.side{padding:17px;height:max-content;position:sticky;top:12px}
+.side h3{margin:0 0 10px}
+.nav{display:grid;gap:5px;max-height:75vh;overflow:auto}
+.nav button{
+border:0;background:transparent;color:var(--ink);
+text-align:left;padding:8px;border-radius:9px;
+font:inherit;cursor:pointer
+}
+.nav button:hover{background:#2059b818;color:var(--primary)}
+.intro{padding:20px;margin-bottom:15px}
+.intro h2{margin:0 0 5px}
+.intro p{margin:0;color:var(--muted)}
+.lesson{padding:21px;margin-bottom:14px;scroll-margin-top:15px}
+.lesson h2{margin:0 0 7px;font-size:22px;color:var(--primary)}
+.lesson h3{margin:15px 0 4px;color:var(--primary);font-size:16px}
+.lesson p{margin:0}
+.example{
+margin-top:6px;padding:12px 14px;
+border-left:4px solid var(--accent);border-radius:8px;
+background:color-mix(in srgb,var(--accent) 10%,var(--surface))
+}
+.quiz{padding:21px;margin-top:18px}
+.quiz h2{margin:0 0 5px}
+.question{padding:13px 0;border-bottom:1px solid var(--line)}
+.question label{display:block;margin:5px 0;cursor:pointer}
+.primary{
+border:0;background:var(--primary);color:white;
+border-radius:10px;padding:10px 16px;
+font:inherit;cursor:pointer;margin-top:14px
+}
+.result{color:var(--accent);font-weight:750;margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:28px 15px}
+@media(max-width:760px){
+.layout{grid-template-columns:1fr}
+.side{position:static}
+.nav{grid-template-columns:repeat(2,minmax(0,1fr));max-height:350px}
+.lesson{padding:17px}
+}
+@media(max-width:600px){
+.top-logo{padding-top:14px}
+.top-logo img{width:132px}
+.toolbar{flex-wrap:wrap}
+}
+@media print{
+.side,.toolbar,.actions,.quiz button{display:none!important}
+.layout{display:block}
+.lesson,.intro{box-shadow:none;break-inside:avoid}
+body{background:white;color:black}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="top-logo">
+<img src="logo.webp" alt="ज्ञान संसार लोगो">
+</div>
+
+<div class="head">
+<div class="actions">
+<button id="theme">🌙 थिम परिवर्तन</button>
+<button onclick="window.print()">🖨️ प्रिन्ट / PDF</button>
+</div>
+</div>
+
+<div class="hero">
+<h1>🌱 जीवनोपयोगी सीप</h1>
+<p>आत्मविश्वास, सम्बन्ध, स्वास्थ्य, आर्थिक ज्ञान र समस्या समाधान — सरल तथा विस्तृत नेपाली भाषामा अध्ययन सामग्री।</p>
+</div>
+</header>
+
+<main>
+<div class="toolbar">
+<input class="search" id="search" type="search"
+placeholder="यस पेजभित्र पाठ खोज्नुहोस्..." aria-label="पाठ खोज्नुहोस्">
+<span class="count" id="count">२० पाठ</span>
+</div>
+
+<div class="layout">
+<aside class="side">
+<h3>📚 पाठ सूची</h3>
+<nav class="nav" id="nav"></nav>
+</aside>
+
+<section>
+<div class="intro">
+<h2>🌍 जीवनोपयोगी सीपमा स्वागत छ</h2>
+<p>
+जीवनोपयोगी सीप भनेको दैनिक जीवनका चुनौती सामना गर्न,
+उचित निर्णय लिन, अरूसँग राम्रो सम्बन्ध कायम गर्न र
+आफ्नो जीवनलाई व्यवस्थित बनाउन आवश्यक पर्ने व्यावहारिक
+ज्ञान तथा क्षमताहरू हुन्। यस पृष्ठमा २० वटा महत्वपूर्ण
+विषयलाई परिचय, विस्तृत व्याख्या, उदाहरण र अभ्याससहित
+प्रस्तुत गरिएको छ।
+</p>
+</div>
+
+<div id="lessons"></div>
+
+<section class="quiz">
+<h2>📝 अभ्यास परीक्षण</h2>
+<p>आफूले अध्ययन गरेका पाठका आधारमा सही उत्तर छान्नुहोस्।</p>
+<div id="questions"></div>
+<button class="primary" id="check">नतिजा हेर्नुहोस्</button>
+<button class="primary" onclick="location.reload()">फेरि अभ्यास गर्नुहोस्</button>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+</section>
+</div>
+</main>
+
+<footer>
+<b>ज्ञान संसार 🌍</b><br>
+Developer &amp; Founder: <b>आयुष जैसी</b><br>
+सही ज्ञान, सही दिशा, उज्ज्वल भविष्य।
+</footer>
+
+<script>
+const DATA = {
+topics:[
+{
+title:"आत्म-व्यवस्थापन",
+body:"आत्म-व्यवस्थापन भनेको आफ्ना विचार, व्यवहार, समय, भावना र जिम्मेवारीलाई उचित तरिकाले व्यवस्थित गर्ने क्षमता हो। सफल जीवनका लागि आत्म-व्यवस्थापन अत्यन्त महत्वपूर्ण हुन्छ। यसले मानिसलाई आफ्नो लक्ष्य पहिचान गर्न, कामको प्राथमिकता निर्धारण गर्न, अनुशासित बन्न र जिम्मेवारी पूरा गर्न सहयोग गर्छ।",
+details:"आत्म-व्यवस्थापनका प्रमुख पक्षहरूमा आत्मअनुशासन, आत्मविश्वास, लक्ष्य निर्धारण, सकारात्मक सोच, जिम्मेवारीबोध र नियमित अभ्यास पर्दछन्। दैनिक कामको योजना बनाउनु र पूरा भएको कामको मूल्याङ्कन गर्नु यसका महत्वपूर्ण अभ्यास हुन्।",
+example:"विद्यार्थीले बिहान उठ्ने समय, विद्यालय जाने समय, गृहकार्य गर्ने समय, खेल्ने समय र आराम गर्ने समय निश्चित गर्छ।",
+use:"विद्यार्थी जीवन, पारिवारिक जिम्मेवारी, सामाजिक व्यवहार र भविष्यको पेसागत जीवनमा आत्म-व्यवस्थापन उपयोगी हुन्छ।",
+practice:"आज तपाईंले पूरा गर्नुपर्ने पाँचवटा कामको सूची बनाउनुहोस्।"
+},
+{
+title:"समय व्यवस्थापन",
+body:"समय व्यवस्थापन भनेको उपलब्ध समयलाई आवश्यकताअनुसार योजनाबद्ध रूपमा प्रयोग गर्ने सीप हो। समय सबै मानिसका लागि समान हुन्छ, तर यसको उपयोग गर्ने तरिका फरक हुन्छ। समयको उचित व्यवस्थापनले काम समयमा पूरा गर्न, तनाव कम गर्न र लक्ष्य प्राप्त गर्न सहयोग पुर्‍याउँछ।",
+details:"समय व्यवस्थापनका लागि दैनिक तालिका बनाउने, महत्वपूर्ण कामलाई प्राथमिकता दिने, कामलाई साना चरणमा विभाजन गर्ने र बीचमा पर्याप्त विश्राम लिने बानी बसाल्नुपर्छ।",
+example:"परीक्षाको तयारी गर्दा विद्यार्थीले प्रत्येक विषयका लागि छुट्टाछुट्टै समय छुट्याउँछ।",
+use:"पढाइ, कार्यालय, घरायसी काम, यात्रा, खेलकुद र व्यक्तिगत लक्ष्य पूरा गर्न समय व्यवस्थापन आवश्यक हुन्छ।",
+practice:"आफ्नो एक दिनको समयतालिका तयार पार्नुहोस्।"
+},
+{
+title:"सञ्चार सीप",
+body:"सञ्चार सीप भनेको आफ्नो विचार, भावना, सूचना र अनुभव अरूसँग स्पष्ट तथा प्रभावकारी रूपमा आदानप्रदान गर्ने क्षमता हो। सञ्चार केवल बोल्नु मात्र होइन, ध्यानपूर्वक सुन्नु, बुझ्नु, प्रश्न गर्नु र प्रतिक्रिया दिनु पनि हो।",
+details:"सञ्चारका मुख्य प्रकार मौखिक, लिखित, अमौखिक र दृश्य सञ्चार हुन्। स्पष्ट भाषा प्रयोग गर्ने, उपयुक्त शब्द छनोट गर्ने र अरूको कुरा ध्यानपूर्वक सुन्ने बानीले सञ्चार प्रभावकारी बनाउँछ।",
+example:"शिक्षकले पढाएको कुरा नबुझेमा विद्यार्थीले नम्रतापूर्वक प्रश्न गरेर आफ्नो जिज्ञासा स्पष्ट पार्छ।",
+use:"विद्यालय, परिवार, साथीभाइ, सामाजिक कार्यक्रम र कार्यस्थलमा सञ्चार सीप आवश्यक हुन्छ।",
+practice:"आफ्नो मनपर्ने विषयमा दुई मिनेटको छोटो भाषण तयार गर्नुहोस्।"
+},
+{
+title:"आलोचनात्मक सोच",
+body:"आलोचनात्मक सोच भनेको कुनै सूचना, विचार वा समस्यालाई प्रमाण, तर्क र तथ्यका आधारमा विश्लेषण गर्ने क्षमता हो। यसले मानिसलाई सही र गलत सूचना छुट्याउन सहयोग गर्छ।",
+details:"यसमा प्रश्न सोध्ने, प्रमाण खोज्ने, स्रोतको विश्वसनीयता जाँच्ने र विभिन्न दृष्टिकोण बुझ्ने प्रक्रिया पर्दछ।",
+example:"सामाजिक सञ्जालमा कुनै समाचार देख्दा त्यसलाई तुरुन्त विश्वास नगरी विश्वसनीय समाचार स्रोतसँग तुलना गर्नु।",
+use:"अध्ययन, अनुसन्धान, समाचार विश्लेषण र दैनिक निर्णयमा यसको प्रयोग हुन्छ।",
+practice:"एउटा समाचार छान्नुहोस् र त्यसको स्रोत तथा प्रमाण पहिचान गर्नुहोस्।"
+},
+{
+title:"समस्या समाधान तथा निर्णय क्षमता",
+body:"समस्या समाधान भनेको कुनै कठिनाइको कारण पहिचान गरी उपयुक्त उपाय खोज्ने प्रक्रिया हो। निर्णय क्षमता भनेको उपलब्ध विकल्पमध्ये सबैभन्दा उपयुक्त विकल्प छनोट गर्ने सीप हो।",
+details:"समस्या पहिचान, कारण विश्लेषण, विकल्प निर्माण, विकल्पको मूल्याङ्कन, निर्णय कार्यान्वयन र परिणाम समीक्षा यसका चरण हुन्।",
+example:"समूह परियोजनामा सदस्यहरूबीच कामको बाँडफाँट नमिलेमा छलफल गरेर सबैलाई उपयुक्त जिम्मेवारी दिनु।",
+use:"पढाइ, पारिवारिक जीवन, सामाजिक सम्बन्ध र भविष्यको पेसामा समस्या समाधान आवश्यक हुन्छ।",
+practice:"विद्यालयमा देखिने एउटा समस्या लेखेर त्यसका तीनवटा समाधान प्रस्तुत गर्नुहोस्।"
+},
+{
+title:"सहकार्य र नेतृत्व",
+body:"सहकार्य भनेको साझा उद्देश्य पूरा गर्न दुई वा दुईभन्दा बढी व्यक्तिले मिलेर काम गर्ने प्रक्रिया हो। नेतृत्व भनेको समूहलाई उचित दिशा प्रदान गर्ने र सबै सदस्यलाई सहभागी गराउने क्षमता हो।",
+details:"राम्रो नेतृत्वका विशेषतामा इमानदारी, जिम्मेवारी, स्पष्ट सञ्चार, धैर्य र निष्पक्षता पर्दछन्।",
+example:"विद्यालयको सरसफाइ कार्यक्रममा विद्यार्थीहरूले समूह बनाएर काम गर्छन्।",
+use:"विद्यालय, समुदाय, खेलकुद, सामाजिक संस्था र कार्यस्थलमा सहकार्य उपयोगी हुन्छ।",
+practice:"पाँच जना साथीको समूह बनाएर एउटा शैक्षिक परियोजना सञ्चालन गर्ने योजना बनाउनुहोस्।"
+},
+{
+title:"भावनात्मक बुद्धिमत्ता",
+body:"भावनात्मक बुद्धिमत्ता भनेको आफ्ना भावना पहिचान गर्ने, बुझ्ने, उचित रूपमा व्यक्त गर्ने र अरूका भावनाप्रति संवेदनशील हुने क्षमता हो।",
+details:"आत्मचेतना, आत्मनियन्त्रण, सहानुभूति, प्रेरणा र सामाजिक सीप यसका महत्वपूर्ण पक्ष हुन्।",
+example:"कुनै साथीले फरक विचार राख्दा उसको विचार ध्यानपूर्वक सुन्नु।",
+use:"मित्रता, पारिवारिक सम्बन्ध, विद्यालय र सामाजिक जीवनमा यो उपयोगी हुन्छ।",
+practice:"आफूले अनुभव गरेका तीनवटा भावना लेख्नुहोस् र तिनका कारण पहिचान गर्नुहोस्।"
+},
+{
+title:"सामाजिक सम्बन्ध र सहानुभूति",
+body:"सामाजिक सम्बन्ध भनेको परिवार, साथीभाइ, छिमेकी र समुदायका मानिससँग कायम हुने सम्बन्ध हो। सहानुभूति भनेको अरूको अवस्था र भावनालाई बुझ्ने क्षमता हो।",
+details:"राम्रो सम्बन्ध बनाउन विश्वास, सहयोग, सम्मान, स्पष्ट सञ्चार र आपसी समझदारी आवश्यक हुन्छ।",
+example:"कुनै साथीलाई पढाइमा कठिनाइ भएमा उसलाई बुझाउन सहयोग गर्नु।",
+use:"परिवार, विद्यालय र समुदायमा सामाजिक सम्बन्ध महत्वपूर्ण हुन्छ।",
+practice:"समाजमा आपसी सहयोग बढाउने पाँचवटा उपाय लेख्नुहोस्।"
+},
+{
+title:"आत्मविश्वास र सकारात्मक सोच",
+body:"आत्मविश्वास भनेको आफ्ना क्षमता, ज्ञान र प्रयासप्रति विश्वास राख्ने गुण हो। सकारात्मक सोच भनेको चुनौतीलाई अवसरका रूपमा हेर्ने र समाधानमुखी दृष्टिकोण अपनाउने बानी हो।",
+details:"नियमित अभ्यास, आफ्नो प्रगतिको मूल्याङ्कन, नयाँ कुरा सिक्ने इच्छा र गल्तीबाट सिक्ने क्षमताले आत्मविश्वास विकास हुन्छ।",
+example:"कक्षामा प्रस्तुति दिन अभ्यास गरेर आत्मविश्वासका साथ बोल्ने प्रयास गर्नु।",
+use:"पढाइ, सार्वजनिक प्रस्तुति, प्रतियोगिता र नयाँ सीप सिक्दा आत्मविश्वास आवश्यक हुन्छ।",
+practice:"आफूले राम्रो गर्न सक्ने पाँचवटा क्षमता लेख्नुहोस्।"
+},
+{
+title:"सिर्जनात्मक सोच",
+body:"सिर्जनात्मक सोच भनेको नयाँ विचार, नयाँ उपाय र फरक तरिकाले समस्या समाधान गर्ने क्षमता हो।",
+details:"कल्पनाशक्ति, जिज्ञासा, प्रयोग गर्ने इच्छा र फरक दृष्टिकोणबाट सोच्ने बानी सिर्जनात्मकताका आधार हुन्।",
+example:"पुराना कागज र प्रयोग नभएका सामग्रीबाट उपयोगी शैक्षिक सामग्री तयार गर्नु।",
+use:"कला, विज्ञान, प्रविधि, व्यवसाय र लेखनमा यसको प्रयोग हुन्छ।",
+practice:"घरमा उपलब्ध सामग्री प्रयोग गरेर नयाँ उपयोगी वस्तुको अवधारणा तयार गर्नुहोस्।"
+},
+{
+title:"आर्थिक साक्षरता",
+body:"आर्थिक साक्षरता भनेको पैसाको सही व्यवस्थापन, बचत, खर्च, आम्दानी र आर्थिक योजनाबारे आधारभूत ज्ञान राख्ने क्षमता हो।",
+details:"बजेट बनाउने, आवश्यक र अनावश्यक खर्च छुट्याउने, बचत गर्ने र वित्तीय जोखिम बुझ्ने सीप यसमा पर्दछन्।",
+example:"विद्यार्थीले आफ्नो पाकेट खर्चको केही भाग बचत गर्छ।",
+use:"व्यक्तिगत जीवन, परिवार, व्यवसाय र भविष्यको आर्थिक योजनामा यो आवश्यक हुन्छ।",
+practice:"काल्पनिक मासिक आम्दानीको बजेट तयार गर्नुहोस्।"
+},
+{
+title:"डिजिटल साक्षरता",
+body:"डिजिटल साक्षरता भनेको कम्प्युटर, मोबाइल, इन्टरनेट र डिजिटल उपकरणहरू सुरक्षित तथा प्रभावकारी रूपमा प्रयोग गर्न सक्ने क्षमता हो।",
+details:"सूचना खोज्ने, अनलाइन स्रोत मूल्याङ्कन गर्ने, इमेल प्रयोग गर्ने, डिजिटल सामग्री बनाउने र व्यक्तिगत जानकारी सुरक्षित राख्ने सीप पर्दछन्।",
+example:"विद्यार्थीले विश्वसनीय शैक्षिक वेबसाइटबाट अध्ययन सामग्री खोज्छ।",
+use:"अनलाइन शिक्षा, अनुसन्धान, सञ्चार र दैनिक सेवामा यो उपयोगी हुन्छ।",
+practice:"पाँचवटा उपयोगी शैक्षिक डिजिटल उपकरणको नाम लेख्नुहोस्।"
+},
+{
+title:"साइबर सुरक्षा तथा अनलाइन जिम्मेवारी",
+body:"साइबर सुरक्षा भनेको डिजिटल उपकरण, खाता र व्यक्तिगत जानकारीलाई अनलाइन जोखिमबाट सुरक्षित राख्ने अभ्यास हो।",
+details:"बलियो तथा फरक पासवर्ड प्रयोग गर्ने, दुई चरण प्रमाणीकरण सक्रिय गर्ने, अपरिचित लिंक नखोल्ने र व्यक्तिगत विवरण सार्वजनिक नगर्ने महत्वपूर्ण अभ्यास हुन्।",
+example:"अपरिचित व्यक्तिले पठाएको शंकास्पद लिंक नखोली त्यसबारे अभिभावक वा शिक्षकलाई जानकारी दिनु।",
+use:"मोबाइल, सामाजिक सञ्जाल, इमेल र अनलाइन कक्षामा साइबर सुरक्षा आवश्यक हुन्छ।",
+practice:"अनलाइन सुरक्षित रहन अपनाउनुपर्ने सातवटा नियम लेख्नुहोस्।"
+},
+{
+title:"स्वास्थ्य तथा सरसफाइ",
+body:"स्वास्थ्य तथा सरसफाइ भनेको शरीर र वरपरको वातावरण सफा, सुरक्षित र स्वस्थ राख्ने दैनिक अभ्यास हो।",
+details:"नियमित हात धुने, सफा पानी पिउने, पौष्टिक खाना खाने, पर्याप्त आराम गर्ने र वातावरण सफा राख्ने यसका आधारभूत पक्ष हुन्।",
+example:"खाना खानुअघि र शौचालय प्रयोग गरेपछि साबुनपानीले हात धुनु।",
+use:"घर, विद्यालय, सार्वजनिक स्थान र समुदायमा स्वास्थ्य तथा सरसफाइ आवश्यक हुन्छ।",
+practice:"व्यक्तिगत सरसफाइका दैनिक दसवटा अभ्यास लेख्नुहोस्।"
+},
+{
+title:"प्राथमिक उपचार तथा आपत्कालीन तयारी",
+body:"प्राथमिक उपचार भनेको दुर्घटना वा अचानक स्वास्थ्य समस्या हुँदा स्वास्थ्यकर्मीको सहयोग प्राप्त नहुँदासम्म दिइने प्रारम्भिक सहायता हो।",
+details:"आपत्कालीन अवस्थामा पहिले आफ्नो र वरपरको सुरक्षा सुनिश्चित गर्नुपर्छ। जिम्मेवार वयस्क वा आपत्कालीन सेवामा खबर गर्नुपर्छ। गम्भीर अवस्थामा तुरुन्त स्वास्थ्यकर्मीको सहायता लिनुपर्छ।",
+example:"विद्यालयमा कसैलाई चोट लागेमा शिक्षकलाई तुरुन्त खबर गर्नु।",
+use:"घर, विद्यालय, यात्रा, खेलमैदान र सार्वजनिक स्थानमा यसको ज्ञान उपयोगी हुन्छ।",
+practice:"आफ्नो विद्यालयको आपत्कालीन सहायता योजना कहाँ उपलब्ध छ भनेर जानकारी लिनुहोस्।"
+},
+{
+title:"वातावरण संरक्षण",
+body:"वातावरण संरक्षण भनेको प्राकृतिक स्रोत, वनजङ्गल, पानी, हावा, माटो र जैविक विविधताको संरक्षण गर्ने प्रक्रिया हो।",
+details:"वृक्षरोपण, फोहोरको उचित व्यवस्थापन, प्लास्टिकको प्रयोग घटाउने, पानी तथा बिजुली बचत गर्ने र प्राकृतिक स्रोतको दिगो उपयोग वातावरण संरक्षणका उपाय हुन्।",
+example:"विद्यालयमा विद्यार्थीहरूले फोहोर छुट्याउने डस्टबिन राखेर सरसफाइ अभियान सञ्चालन गर्छन्।",
+use:"घर, विद्यालय, समुदाय र राष्ट्रिय विकासमा वातावरण संरक्षण महत्वपूर्ण हुन्छ।",
+practice:"आफ्नो समुदायमा वातावरण संरक्षणका लागि गर्न सकिने पाँच काम लेख्नुहोस्।"
+},
+{
+title:"नागरिक जिम्मेवारी र सामाजिक अनुशासन",
+body:"नागरिक जिम्मेवारी भनेको समाज र राष्ट्रप्रति आफ्नो कर्तव्य पूरा गर्नु हो। प्रत्येक नागरिकले नियमको पालना, सार्वजनिक सम्पत्तिको संरक्षण र अरूको अधिकारको सम्मान गर्नुपर्छ।",
+details:"सामाजिक अनुशासनमा कानुनको सम्मान, सार्वजनिक स्थानको सरसफाइ, ट्राफिक नियमको पालना र समान व्यवहार पर्दछन्।",
+example:"सडक पार गर्दा जेब्राक्रसिङ प्रयोग गर्नु र सार्वजनिक सम्पत्तिको संरक्षण गर्नु।",
+use:"समाजमा शान्ति, सुरक्षा र जिम्मेवार नागरिकता विकास गर्न यो आवश्यक हुन्छ।",
+practice:"असल नागरिकका दसवटा गुण लेख्नुहोस्।"
+},
+{
+title:"उद्यमशीलता र व्यवसायिक सोच",
+body:"उद्यमशीलता भनेको नयाँ अवसर पहिचान गरी उपयोगी वस्तु वा सेवा विकास गर्ने सोच र क्षमता हो।",
+details:"बजारको आवश्यकता बुझ्ने, समस्या पहिचान गर्ने, योजना बनाउने, स्रोतको उचित उपयोग गर्ने र ग्राहकको प्रतिक्रिया बुझ्ने सीप यसमा पर्दछन्।",
+example:"विद्यार्थीहरूले विद्यालयको प्रदर्शनीका लागि हस्तनिर्मित शैक्षिक सामग्री तयार गर्छन्।",
+use:"व्यवसाय, स्वरोजगार, सामाजिक उद्यम र रोजगारी सिर्जनामा उद्यमशीलता उपयोगी हुन्छ।",
+practice:"आफ्नो समुदायको एउटा समस्या पहिचान गरी त्यसको समाधान गर्ने सानो उद्यमको विचार लेख्नुहोस्।"
+},
+{
+title:"विवाद व्यवस्थापन र सहमति",
+body:"विवाद व्यवस्थापन भनेको फरक विचार वा असहमति उत्पन्न हुँदा शान्तिपूर्ण र न्यायपूर्ण तरिकाले समाधान खोज्ने प्रक्रिया हो।",
+details:"दुवै पक्षको कुरा सुन्ने, समस्याको कारण बुझ्ने, आरोप लगाउनुभन्दा समाधानमा ध्यान दिने र आवश्यक परे निष्पक्ष व्यक्तिको सहयोग लिने अभ्यास गर्नुपर्छ।",
+example:"खेलकुदमा नियमबारे विवाद भएमा शिक्षक वा निर्णायकको निर्णयलाई सम्मान गर्नु।",
+use:"परिवार, मित्रता, विद्यालय, समुदाय र कार्यस्थलमा विवाद व्यवस्थापन आवश्यक हुन्छ।",
+practice:"दुई साथीबीच हुने सामान्य असहमति समाधान गर्ने उपाय लेख्नुहोस्।"
+},
+{
+title:"जीवन लक्ष्य तथा भविष्य योजना",
+body:"जीवन लक्ष्य भनेको भविष्यमा प्राप्त गर्न चाहेको उद्देश्य हो। भविष्य योजना भनेको लक्ष्यसम्म पुग्न आवश्यक काम, समय, सीप र स्रोतको व्यवस्थित योजना हो।",
+details:"राम्रो लक्ष्य स्पष्ट, सम्भव, मापन गर्न सकिने र समयसीमासहितको हुनुपर्छ। आफ्नो रुचि र क्षमता पहिचान गर्ने, आवश्यक ज्ञान हासिल गर्ने र प्रगति समीक्षा गर्ने बानी आवश्यक हुन्छ।",
+example:"विद्यार्थीले आगामी छ महिनाभित्र अंग्रेजी बोल्ने क्षमता सुधार गर्ने लक्ष्य राखेर दैनिक अभ्यासको योजना बनाउँछ।",
+use:"शिक्षा, करियर, व्यक्तिगत विकास र भविष्यको जीवन व्यवस्थापनमा लक्ष्य निर्धारण उपयोगी हुन्छ।",
+practice:"आफ्नो एउटा छोटो अवधिको र एउटा दीर्घकालीन लक्ष्य लेख्नुहोस्।"
+}
+],
+
+quiz:[
+{q:"आत्म-व्यवस्थापनको मुख्य उद्देश्य के हो?",a:["आफ्नो जिम्मेवारी व्यवस्थित गर्नु","समय खेर फाल्नु","कामबाट टाढा रहनु"],c:0},
+{q:"समय व्यवस्थापनका लागि कुन उपाय उपयुक्त हुन्छ?",a:["काम पछि सार्नु","समयतालिका बनाउनु","प्राथमिकता नदिनु"],c:1},
+{q:"प्रभावकारी सञ्चारमा के आवश्यक हुन्छ?",a:["ध्यानपूर्वक सुन्नु","बीचमै कुरा काट्नु","अरूलाई बेवास्ता गर्नु"],c:0},
+{q:"आलोचनात्मक सोचले के गर्न सिकाउँछ?",a:["सबै सूचना विश्वास गर्न","प्रमाण र तथ्य जाँच्न","स्रोत नहेर्न"],c:1},
+{q:"समस्या समाधानको पहिलो चरण कुन हो?",a:["समस्या पहिचान","तुरुन्त निष्कर्ष","समस्या बेवास्ता"],c:0},
+{q:"राम्रो नेतृत्वको विशेषता कुन हो?",a:["सबैलाई दबाब दिनु","जिम्मेवारी र निष्पक्षता","अरूको कुरा नसुन्नु"],c:1},
+{q:"भावनात्मक बुद्धिमत्तामा के पर्दछ?",a:["आफ्ना भावना बुझ्नु","अरूलाई अपमान गर्नु","भावना नबुझ्नु"],c:0},
+{q:"सहानुभूति भनेको के हो?",a:["अरूको अवस्था बुझ्नु","अरूको कुरा नसुन्नु","आफ्नो मात्र विचार गर्नु"],c:0},
+{q:"आत्मविश्वास कसरी विकास गर्न सकिन्छ?",a:["अभ्यास र सिकाइबाट","प्रयास नगरेर","गल्तीबाट नसिकेर"],c:0},
+{q:"सिर्जनात्मक सोचको उदाहरण कुन हो?",a:["नयाँ उपाय खोज्नु","सधैँ एउटै उपाय अपनाउनु","प्रश्न नगर्नु"],c:0},
+{q:"आर्थिक साक्षरतामा के पर्दछ?",a:["बजेट र बचत","अनावश्यक खर्च","आम्दानी नबुझ्नु"],c:0},
+{q:"डिजिटल साक्षरता भनेको के हो?",a:["डिजिटल उपकरणको उचित प्रयोग","इन्टरनेटबाट टाढा रहनु","कम्प्युटर नबुझ्नु"],c:0},
+{q:"साइबर सुरक्षाका लागि कुन अभ्यास राम्रो हो?",a:["पासवर्ड सार्वजनिक गर्नु","बलियो पासवर्ड राख्नु","अपरिचित लिंक खोल्नु"],c:1},
+{q:"व्यक्तिगत सरसफाइको राम्रो अभ्यास कुन हो?",a:["हात नधुने","नियमित हात धुने","फोहोर जम्मा गर्ने"],c:1},
+{q:"गम्भीर दुर्घटना भएमा के गर्नुपर्छ?",a:["प्रशिक्षित सहयोग बोलाउने","समस्या लुकाउने","जटिल उपचार आफैँ गर्ने"],c:0},
+{q:"वातावरण संरक्षणको उपाय कुन हो?",a:["वृक्षरोपण","फोहोर जथाभावी फाल्नु","पानी खेर फाल्नु"],c:0},
+{q:"असल नागरिकले के गर्नुपर्छ?",a:["कानुनको सम्मान","सार्वजनिक सम्पत्ति नष्ट","नियम उल्लङ्घन"],c:0},
+{q:"उद्यमशीलताको मुख्य आधार के हो?",a:["नयाँ अवसर र विचार","प्रयास नगर्नु","योजना नबनाउनु"],c:0},
+{q:"विवाद समाधानमा के महत्वपूर्ण हुन्छ?",a:["शान्तिपूर्ण छलफल","आरोप लगाउनु","कुरा नसुन्नु"],c:0},
+{q:"जीवन लक्ष्यले के प्रदान गर्छ?",a:["जीवनलाई दिशा","अनावश्यक अन्योल","योजना बनाउन बाधा"],c:0}
+]
+};
+
+const lessons=document.getElementById('lessons');
+const nav=document.getElementById('nav');
+
+function showLessons(items=DATA.topics){
+document.getElementById('count').textContent=items.length+' पाठ';
+
+lessons.innerHTML=items.map(t=>`
+<article class="lesson" id="lesson-${DATA.topics.indexOf(t)}">
+<h2>📘 ${t.title}</h2>
+<h3>📖 परिचय तथा विस्तृत व्याख्या</h3>
+<p>${t.body}</p>
+<h3>🔍 थप विस्तृत जानकारी</h3>
+<p>${t.details}</p>
+<h3>🌍 दैनिक जीवनमा प्रयोग</h3>
+<p>${t.use}</p>
+<h3>💡 व्यावहारिक उदाहरण</h3>
+<div class="example">${t.example}</div>
+<h3>✍️ अभ्यासका लागि</h3>
+<p>${t.practice}</p>
+</article>
+`).join('')||'<p>मिल्दो पाठ भेटिएन।</p>';
+
+nav.innerHTML=DATA.topics.map((t,i)=>
+`<button type="button" data-i="${i}">${i+1}. ${t.title}</button>`
+).join('');
+
+nav.querySelectorAll('button').forEach(b=>{
+b.addEventListener('click',()=>{
+document.getElementById('lesson-'+b.dataset.i)
+?.scrollIntoView({behavior:'smooth',block:'start'});
+});
+});
+}
+
 showLessons();
+
 document.getElementById('search').addEventListener('input',e=>{
- const q=e.target.value.trim().toLocaleLowerCase('ne');
- showLessons(DATA.topics.filter(t=>(t.title+t.body+t.example).toLocaleLowerCase('ne').includes(q)));
+const q=e.target.value.trim().toLocaleLowerCase('ne');
+showLessons(DATA.topics.filter(t=>
+(t.title+t.body+t.details+t.use+t.example+t.practice)
+.toLocaleLowerCase('ne').includes(q)
+));
 });
-const root=document.documentElement,theme=document.getElementById('theme');
+
+const root=document.documentElement;
+const theme=document.getElementById('theme');
+
 root.dataset.theme=localStorage.getItem('gyan-theme')||'light';
-theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('gyan-theme',root.dataset.theme);});
-document.getElementById('questions').innerHTML=DATA.quiz.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.answers.map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join('')}</div>`).join('');
-document.getElementById('check').addEventListener('click',()=>{
- let score=0,answered=0;
- DATA.quiz.forEach((q,i)=>{const chosen=document.querySelector(`input[name="q${i}"]:checked`);if(chosen){answered++;if(+chosen.value===q.correct)score++;}});
- document.getElementById('result').textContent=`तपाईंको नतिजा: ${score} / ${DATA.quiz.length} सही। ${answered<DATA.quiz.length?'सबै प्रश्नको उत्तर दिनुहोस्।':score===DATA.quiz.length?'उत्कृष्ट! सबै उत्तर सही छन्।':'पाठ फेरि अध्ययन गरेर प्रयास गर्नुहोस्।'}`;
+
+function updateThemeButton(){
+theme.textContent=root.dataset.theme==='dark'?'☀️ लाइट थिम':'🌙 डार्क थिम';
+}
+updateThemeButton();
+
+theme.addEventListener('click',()=>{
+root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+localStorage.setItem('gyan-theme',root.dataset.theme);
+updateThemeButton();
 });
-</script></body></html>
+
+document.getElementById('questions').innerHTML=DATA.quiz.map((q,i)=>`
+<div class="question">
+<b>${i+1}. ${q.q}</b>
+${q.a.map((a,j)=>`
+<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>
+`).join('')}
+</div>
+`).join('');
+
+document.getElementById('check').addEventListener('click',()=>{
+let score=0,answered=0;
+
+DATA.quiz.forEach((q,i)=>{
+const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+if(chosen){
+answered++;
+if(+chosen.value===q.c)score++;
+}
+});
+
+document.getElementById('result').textContent=
+`तपाईंको नतिजा: ${score}/${DATA.quiz.length} सही। `+
+`${answered<DATA.quiz.length?'बाँकी प्रश्नको उत्तर पनि दिनुहोस्।':
+score===DATA.quiz.length?'उत्कृष्ट! सबै उत्तर सही छन्।':
+'पाठ पुनः अध्ययन गरी फेरि प्रयास गर्नुहोस्।'}`;
+});
+</script>
+</body>
+</html>
