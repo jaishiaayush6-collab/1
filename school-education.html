@@ -4,828 +4,275 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>विद्यालय तथा आधारभूत शिक्षा | ज्ञान संसार</title>
+<title>ज्ञान संसार | शैक्षिक डिजिटल संसार</title>
+<meta name="description" content="ज्ञान संसार - विद्यालय शिक्षा, विषयगत पाठ्यक्रम र शैक्षिक सामग्रीको डिजिटल संसार।">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{
-font-family:"Noto Sans Devanagari",Arial,sans-serif;
-background:#edf3fa;color:#172b46;line-height:1.85
+ font-family:"Noto Sans Devanagari",Arial,sans-serif;
+ background:#edf6ff;color:#102c61;
 }
+a{text-decoration:none;color:inherit}
 header{
-background:linear-gradient(135deg,#061c45,#075b9a,#078ab5);
-color:white;text-align:center;padding:25px 15px 35px
+ background:linear-gradient(110deg,#001b69,#0646c5,#008be8);
+ color:white;padding:14px 3%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:20px;flex-wrap:wrap;
 }
+.brand{display:flex;align-items:center;gap:15px}
 .logo{
-width:175px;height:175px;object-fit:contain;
-border:5px solid #ffc928;border-radius:50%;
-background:white;margin-bottom:12px
+ width:125px;height:125px;border-radius:50%;
+ border:5px solid white;object-fit:cover;
+ box-shadow:0 0 18px #00d9ff;
 }
-header h1{font-size:32px}
-header p{color:#ffe18b}
-nav{
-background:#061c45;padding:13px;
-display:flex;justify-content:center;flex-wrap:wrap;gap:8px
+.brand h1{font-size:clamp(28px,4vw,55px);font-weight:900}
+.brand h1 span{color:#ffdf24}
+.brand p{color:#ffe54b;font-size:14px;margin-top:5px}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav a{font-weight:bold;font-size:16px}
+nav a:hover{color:#ffe52b}
+.menu-btn{
+ border:0;background:#ffffff22;color:white;
+ padding:10px 15px;border-radius:25px;cursor:pointer;
 }
-nav a{color:white;text-decoration:none;padding:7px 12px;border-radius:7px}
-nav a:hover{background:#087eaa}
 .hero{
-max-width:1150px;margin:25px auto;padding:35px 20px;
-text-align:center;border-radius:18px;
-background:linear-gradient(120deg,#d7eaff,#fff3d0)
+ margin:14px;border:3px solid white;border-radius:24px;
+ min-height:200px;padding:35px 20px;text-align:center;
+ background:
+ linear-gradient(90deg,#b9edffdd,#ffffffbb,#b5eaffdd),
+ linear-gradient(120deg,#0875d9,#d4f5ff,#0875d9);
+ box-shadow:0 5px 15px #1678c555;
 }
-.hero h2{color:#07518a;font-size:27px}
-.container{max-width:1150px;margin:auto;padding:20px}
-.heading{text-align:center;color:#07518a;margin:25px 0}
-.search{
-width:100%;max-width:550px;display:block;margin:20px auto;
-padding:13px;border:1px solid #abc;border-radius:10px;font-size:16px
+.hero h2{font-size:clamp(27px,4vw,48px);color:#063a9b}
+.hero h3{font-size:clamp(18px,2vw,26px);margin:8px}
+.hero p{background:#052e8d;color:white;
+ display:inline-block;padding:10px 22px;border-radius:30px;
+ margin-top:12px;font-weight:bold}
+.section{
+ margin:24px 14px;padding:18px;
+ background:white;border:2px solid #c4e6ff;
+ border-radius:24px;box-shadow:0 5px 14px #1762a522;
+}
+.section-title{
+ text-align:center;margin:-35px auto 22px;
+ width:max-content;max-width:100%;
+ background:linear-gradient(100deg,#0045bb,#087fff);
+ color:white;padding:10px 35px;border-radius:40px;
+ font-size:clamp(20px,3vw,30px);
+ border:3px solid white;
 }
 .subjects{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px
+ display:grid;grid-template-columns:repeat(8,1fr);
+ gap:12px;
 }
-.card{
-background:white;padding:22px;border-radius:15px;
-box-shadow:0 4px 15px #0001;border-bottom:5px solid #1388ba
+.subject{
+ min-height:175px;border-radius:19px;color:white;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;
+ padding:12px 5px;border:3px solid #ffffff77;
+ box-shadow:0 5px 9px #001e5540;
+ transition:.25s;
 }
-.card:hover{transform:translateY(-4px)}
-.emoji{font-size:42px}
-.card h3{color:#07518a;margin:10px 0}
-button{
-border:0;padding:11px 17px;border-radius:8px;
-background:#0874ae;color:white;cursor:pointer;margin:5px
+.subject:hover,.class-card:hover{
+ transform:translateY(-6px) scale(1.02);
 }
-button:hover{background:#063d70}
-.lesson{
-display:none;background:white;padding:25px;border-radius:15px;
-margin-top:30px;box-shadow:0 4px 20px #0001
+.subject .emoji{font-size:43px;margin-bottom:9px}
+.subject h3{font-size:18px}
+.subject small{font-size:14px;margin-top:4px}
+.blue{background:linear-gradient(145deg,#00aaff,#0039c7)}
+.green{background:linear-gradient(145deg,#18db55,#006a25)}
+.red{background:linear-gradient(145deg,#ff445c,#bd002c)}
+.purple{background:linear-gradient(145deg,#d500ff,#6100b9)}
+.teal{background:linear-gradient(145deg,#00cbbd,#006c78)}
+.orange{background:linear-gradient(145deg,#ffb000,#ef5100)}
+.pink{background:linear-gradient(145deg,#ff39b8,#a40080)}
+.classes{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;
 }
-.lesson h2{color:#07518a;border-bottom:2px solid #dce9f5;padding-bottom:10px;margin:15px 0}
-.lesson h3{color:#087eaa;margin:20px 0 8px}
-.lesson p{margin:8px 0}
-.lesson ul,.lesson ol{padding-left:25px}
-.topic{
-background:#f0f7ff;border-left:4px solid #1388ba;
-padding:17px;border-radius:8px;margin:18px 0
+.class-card{
+ min-height:155px;border-radius:23px;color:white;
+ display:flex;align-items:center;justify-content:space-around;
+ padding:15px;border:3px solid #ffffffaa;
+ box-shadow:0 6px 12px #002a6644;transition:.25s;
 }
-.example{
-background:#fff8e6;padding:15px;border-radius:9px;margin:12px 0
+.class-card h3{font-size:23px}
+.class-card strong{font-size:39px}
+.class-card .emoji{font-size:55px}
+.class-card .arrow{
+ width:45px;height:45px;border-radius:50%;
+ background:white;color:#0750b8;
+ display:grid;place-items:center;font-size:30px;
 }
-.table{width:100%;border-collapse:collapse;margin:12px 0}
-.table th,.table td{border:1px solid #c8d8e8;padding:10px;text-align:left}
-.table th{background:#dceeff}
-.quiz{
-background:#eaf6ff;padding:20px;border-radius:12px;margin:20px 0
-}
-.question{
-background:white;padding:15px;margin:12px 0;border-radius:9px
-}
-.question label{display:block;padding:5px;cursor:pointer}
-.question input{margin-right:7px}
-.result{
-padding:15px;border-radius:10px;margin-top:15px;
-background:#e0f5e8;color:#075c30
-}
-.progress{
-height:12px;background:#ddd;border-radius:20px;overflow:hidden;margin:10px 0
-}
-.progress div{height:100%;background:#0a9b66;width:0}
-.back{background:#555}
 footer{
-background:#061c45;color:white;text-align:center;
-padding:30px;margin-top:40px
+ margin-top:25px;background:#001b69;color:white;
+ padding:24px;text-align:center;font-size:16px;
+}
+footer strong{color:#ffdc23}
+@media(max-width:950px){
+ .subjects{grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:600px){
-.logo{width:140px;height:140px}
-header h1{font-size:25px}
-.container{padding:12px}
-.lesson{padding:14px}
-.table{font-size:13px}
+ header{justify-content:center;text-align:center}
+ .brand{flex-direction:column}
+ .logo{width:95px;height:95px}
+ nav{justify-content:center;gap:13px}
+ .subjects{grid-template-columns:repeat(2,1fr)}
+ .classes{grid-template-columns:1fr}
+ .class-card{min-height:125px}
+ .section{margin:20px 8px;padding:12px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- WEBSITE HEADER -->
 <header>
-<img src="logo.png" class="logo" alt="ज्ञान संसार लोगो">
-<h1>ज्ञान संसार</h1>
-<p>ज्ञान • शिक्षा • ज्ञान • सफलता</p>
-<p>सिकौँ • बुझौँ • अघि बढौँ</p>
+ <div class="brand">
+  <img src="assets/logo.png" class="logo"
+       alt="ज्ञान संसार वेबसाइट लोगो">
+  <div>
+   <h1><span>ज्ञान</span> संसार</h1>
+   <p>ज्ञान, शिक्षा र प्रविधिको डिजिटल संसार</p>
+  </div>
+ </div>
+
+ <nav>
+  <a href="index.html">⌂ गृहपृष्ठ</a>
+  <a href="#subjects">📚 विषयहरू</a>
+  <a href="#classes">🎓 शिक्षा</a>
+  <a href="#footer">⚙ सेटिङ</a>
+  <button class="menu-btn" onclick="toggleTheme()">🌙</button>
+ </nav>
 </header>
 
-<nav>
-<a href="index.html">🏠 गृहपृष्ठ</a>
-<a href="#subjects">📚 विषयहरू</a>
-<a href="#lessons">📖 अध्ययन</a>
-<a href="#practice">📝 अभ्यास</a>
-</nav>
-
-<div class="hero">
-<h2>🎓 विद्यालय तथा आधारभूत शिक्षा</h2>
-<p>ज्ञान प्राप्त गरौँ, सीप विकास गरौँ र सफल भविष्य निर्माण गरौँ।</p>
-<p>पढाइ • अभ्यास • परीक्षा • मूल्याङ्कन</p>
-</div>
-
-<div class="container" id="subjects">
-
-<h2 class="heading">📚 शैक्षिक विषयहरूको पुस्तकालय</h2>
-
-<input class="search" id="search"
-placeholder="🔍 आफ्नो विषय खोज्नुहोस्..."
-oninput="searchSubjects()">
-
-<div class="subjects" id="subjectList">
-
-<div class="card">
-<div class="emoji">🇳🇵</div>
-<h3>नेपाली भाषा तथा व्याकरण</h3>
-<p>भाषा, वर्णमाला, शब्द, वाक्य, व्याकरण, साहित्य र लेखन सीप।</p>
-<button onclick="showLesson('nepali')">पढाइ सुरु गर्नुहोस् →</button>
-</div>
-
-<div class="card">
-<div class="emoji">🇬🇧</div>
-<h3>अंग्रेजी भाषा तथा व्याकरण</h3>
-<p>Alphabet, Grammar, Tense, Vocabulary, Reading र Writing।</p>
-<button onclick="showLesson('english')">पढाइ सुरु गर्नुहोस् →</button>
-</div>
-
-<div class="card">
-<div class="emoji">➗</div>
-<h3>गणित (Mathematics)</h3>
-<p>संख्या, जोड, घटाउ, भिन्न, बीजगणित, ज्यामिति र सूत्रहरू।</p>
-<button onclick="showLesson('math')">पढाइ सुरु गर्नुहोस् →</button>
-</div>
-
-<div class="card">
-<div class="emoji">🔬</div>
-<h3>विज्ञान (Science)</h3>
-<p>भौतिक विज्ञान, रसायन विज्ञान, जीव विज्ञान, वातावरण र प्रविधि।</p>
-<button onclick="showLesson('science')">पढाइ सुरु गर्नुहोस् →</button>
-</div>
-
-<div class="card">
-<div class="emoji">🌍</div>
-<h3>सामाजिक शिक्षा</h3>
-<p>नेपालको इतिहास, भूगोल, संस्कृति, संविधान र नागरिक शिक्षा।</p>
-<button onclick="showLesson('social')">पढाइ सुरु गर्नुहोस् →</button>
-</div>
-
-</div>
-
-<div class="lesson" id="lessons">
-<button class="back" onclick="closeLesson()">⬅ विषय सूचीमा फर्कनुहोस्</button>
-<div id="lessonContent"></div>
-</div>
-
-<section id="practice" class="quiz">
-<h2>📝 सामान्य ज्ञान अभ्यास</h2>
-<p>तलका प्रश्नहरूको सही उत्तर छान्नुहोस्।</p>
-
-<div id="generalQuiz"></div>
-
-<button onclick="checkGeneral()">उत्तर जाँच गर्नुहोस्</button>
-<button onclick="resetGeneral()" style="background:#555">पुनः अभ्यास</button>
-<div id="generalResult"></div>
+<!-- HERO SECTION -->
+<section class="hero">
+ <h2>विद्यालय तथा आधारभूत शिक्षा</h2>
+ <h3>“शिक्षा नै विकासको आधार हो ।”</h3>
+ <p>विषयगत स्तरका पाठ्यक्रम, आधारभूत ज्ञान, पाठ्यसामग्री र शैक्षिक सहयोग ।</p>
 </section>
 
-</div>
+<!-- SUBJECTS -->
+<section class="section" id="subjects">
+ <h2 class="section-title">📖 विषयहरू (Subjects)</h2>
 
-<footer>
-<h2>🎓 ज्ञान संसार</h2>
-<p>सिकौँ • बुझौँ • अघि बढौँ</p>
-<p>Developer by Aayush Jaishi</p>
-<p>© 2026 ज्ञान संसार | सर्वाधिकार सुरक्षित</p>
+ <div class="subjects">
+
+  <a href="subjects/maths.html" class="subject blue">
+   <span class="emoji">🧮</span>
+   <h3>गणित</h3><small>Maths</small>
+  </a>
+
+  <a href="subjects/english.html" class="subject green">
+   <span class="emoji">📚</span>
+   <h3>अंग्रेजी</h3><small>English</small>
+  </a>
+
+  <a href="subjects/nepali.html" class="subject red">
+   <span class="emoji">🇳🇵</span>
+   <h3>नेपाली</h3><small>Nepali</small>
+  </a>
+
+  <a href="subjects/social.html" class="subject purple">
+   <span class="emoji">🌍</span>
+   <h3>सामाजिक</h3><small>Social</small>
+  </a>
+
+  <a href="subjects/science.html" class="subject teal">
+   <span class="emoji">🧪</span>
+   <h3>विज्ञान</h3><small>Science</small>
+  </a>
+
+  <a href="subjects/economics.html" class="subject orange">
+   <span class="emoji">📈</span>
+   <h3>अर्थशास्त्र</h3><small>Economics</small>
+  </a>
+
+  <a href="subjects/education.html" class="subject blue">
+   <span class="emoji">🎓</span>
+   <h3>शिक्षा</h3><small>Education</small>
+  </a>
+
+  <a href="subjects/account.html" class="subject pink">
+   <span class="emoji">🧾</span>
+   <h3>लेखा</h3><small>Account</small>
+  </a>
+
+ </div>
+</section>
+
+<!-- CLASS SECTION -->
+<section class="section" id="classes">
+ <h2 class="section-title">🎓 कक्षा (Class)</h2>
+
+ <div class="classes">
+
+  <a href="classes/class-1-5.html"
+     class="class-card green">
+   <span class="emoji">👧🏻👦🏻</span>
+   <div>
+    <h3>कक्षा</h3>
+    <strong>१ - ५</strong>
+   </div>
+   <span class="arrow">›</span>
+  </a>
+
+  <a href="classes/class-6-10.html"
+     class="class-card purple">
+   <span class="emoji">👩🏻‍🎓👨🏻‍🎓</span>
+   <div>
+    <h3>कक्षा</h3>
+    <strong>६ - १०</strong>
+   </div>
+   <span class="arrow">›</span>
+  </a>
+
+  <a href="classes/class-11-12.html"
+     class="class-card orange">
+   <span class="emoji">🎓👨🏻‍🎓</span>
+   <div>
+    <h3>कक्षा</h3>
+    <strong>११ / १२</strong>
+   </div>
+   <span class="arrow">›</span>
+  </a>
+
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+ <h2>🇳🇵 <strong>ज्ञान संसार</strong></h2>
+ <p>ज्ञानको खोजी, शिक्षाको विकास र सफलताको यात्रा ।</p>
+ <p>Made in Nepal ❤️</p>
+ <p>© 2026 ज्ञान संसार | सर्वाधिकार सुरक्षित</p>
 </footer>
 
 <script>
-
-/* सबै विषयको पाठ्यसामग्री */
-
-const subjects={
-
-nepali:{
-title:"🇳🇵 नेपाली भाषा तथा व्याकरण",
-intro:"नेपाली भाषा हाम्रो विचार, भावना, ज्ञान र अनुभव आदानप्रदान गर्ने महत्वपूर्ण माध्यम हो। नेपाली भाषा तथा व्याकरणको अध्ययनले शुद्ध रूपमा बोल्न, लेख्न, पढ्न र बुझ्न सहयोग गर्छ।",
-objectives:[
-"नेपाली भाषाको शुद्ध प्रयोग गर्न सक्ने।",
-"वर्ण, शब्द र वाक्यको पहिचान गर्न सक्ने।",
-"व्याकरणका नियम बुझ्न सक्ने।",
-"निबन्ध, पत्र, कथा र अनुच्छेद लेख्न सक्ने।",
-"नेपाली साहित्यको महत्व बुझ्न सक्ने।"
-],
-lessons:[
-{
-name:"१. नेपाली वर्णमाला",
-definition:"भाषाका ध्वनिलाई लिखित रूपमा व्यक्त गर्न प्रयोग गरिने वर्णहरूको व्यवस्थित समूहलाई वर्णमाला भनिन्छ।",
-explain:"नेपाली वर्णमालामा स्वर र व्यञ्जन वर्णको अध्ययन गरिन्छ। स्वर वर्ण स्वतन्त्र रूपमा उच्चारण गर्न सकिन्छ भने व्यञ्जन वर्णको उच्चारणमा स्वरको सहयोग आवश्यक हुन्छ।",
-example:"स्वर: अ, आ, इ, ई, उ, ऊ, ऋ, ए, ऐ, ओ, औ। व्यञ्जन: क, ख, ग, घ, च, छ, ज, झ, ट, ठ, त, थ, प, फ, ब, भ, म, य, र, ल, व, श, स, ह आदि।",
-use:"वर्णमालाको ज्ञानले पढ्न, लेख्न र शब्द निर्माण गर्न सहयोग गर्छ।"
-},
-{
-name:"२. शब्द र शब्दका भेद",
-definition:"अर्थ दिने वर्ण वा वर्णहरूको समूहलाई शब्द भनिन्छ।",
-explain:"शब्दहरूलाई अर्थ र व्याकरणिक कार्यका आधारमा विभिन्न वर्गमा विभाजन गरिन्छ।",
-example:"नाम: राम, घर। सर्वनाम: म, तिमी। विशेषण: राम्रो, सुन्दर। क्रिया: पढ्नु, खेल्नु। क्रियाविशेषण: छिटो, बिस्तारै।",
-use:"शब्दको सही प्रयोगले वाक्यलाई स्पष्ट र अर्थपूर्ण बनाउँछ।"
-},
-{
-name:"३. वाक्य र वाक्यका प्रकार",
-definition:"पूर्ण अर्थ दिने शब्दहरूको व्यवस्थित समूहलाई वाक्य भनिन्छ।",
-explain:"वाक्यले विचार, प्रश्न, आदेश वा भावना व्यक्त गर्छ।",
-example:"विधानवाचक: म विद्यालय जान्छु। प्रश्नवाचक: तिमी कहाँ जान्छौ? आज्ञार्थक: किताब पढ। विस्मयादिबोधक: वाह! कति राम्रो!",
-use:"दैनिक कुराकानी, पत्र लेखन र निबन्धमा वाक्यको प्रयोग गरिन्छ।"
-},
-{
-name:"४. काल",
-definition:"क्रियाले काम भएको, भइरहेको वा हुने समय जनाउने व्याकरणिक रूपलाई काल भनिन्छ।",
-explain:"काल मुख्यतः वर्तमान, भूत र भविष्यत् गरी तीन प्रकारका हुन्छन्।",
-example:"वर्तमान: म पढ्छु। भूत: म पढेँ। भविष्यत्: म पढ्नेछु।",
-use:"घटना कुन समयमा भएको हो भन्ने बुझाउन काल प्रयोग हुन्छ।"
-},
-{
-name:"५. लिङ्ग, वचन र पुरुष",
-definition:"लिङ्गले स्त्री वा पुरुष जनाउँछ, वचनले संख्या र पुरुषले बोल्ने व्यक्ति वा सम्बोधित व्यक्तिको सम्बन्ध जनाउँछ।",
-explain:"लिङ्गका पुलिङ्ग र स्त्रीलिङ्ग, वचनका एकवचन र बहुवचन तथा पुरुषका प्रथम, मध्यम र अन्य पुरुष गरी भेदहरू अध्ययन गरिन्छ।",
-example:"छोरा–छोरी, विद्यार्थी–विद्यार्थीहरू, म–तिमी–उनी।",
-use:"वाक्यलाई व्याकरणअनुसार मिलाउन यी विषय आवश्यक हुन्छन्।"
-},
-{
-name:"६. उपसर्ग र प्रत्यय",
-definition:"शब्दको अगाडि जोडिने अंशलाई उपसर्ग र पछाडि जोडिने अंशलाई प्रत्यय भनिन्छ।",
-explain:"यी अंशले मूल शब्दको अर्थ वा रूप परिवर्तन गर्न सक्छन्।",
-example:"अ + सफल = असफल। पढ् + आइ = पढाइ।",
-use:"नयाँ शब्द निर्माण गर्न सहयोग गर्छ।"
-},
-{
-name:"७. पर्यायवाची र विपरीतार्थक शब्द",
-definition:"समान वा मिल्दोजुल्दो अर्थ दिने शब्द पर्यायवाची र विपरीत अर्थ दिने शब्द विपरीतार्थक हुन्।",
-explain:"शब्दभण्डार समृद्ध बनाउन यी शब्दको अध्ययन उपयोगी हुन्छ।",
-example:"सूर्य–रवि, पृथ्वी–धरा। दिन–रात, उज्यालो–अँध्यारो।",
-use:"साहित्य र सिर्जनात्मक लेखनलाई प्रभावकारी बनाउँछ।"
-},
-{
-name:"८. निबन्ध लेखन",
-definition:"कुनै विषयबारे क्रमबद्ध रूपमा विचार प्रस्तुत गरिएको गद्य रचनालाई निबन्ध भनिन्छ।",
-explain:"निबन्धमा भूमिका, विषयविस्तार र निष्कर्ष हुन्छ। विचारलाई स्पष्ट, सान्दर्भिक र क्रमबद्ध बनाउनुपर्छ।",
-example:"मेरो विद्यालय, नेपालको प्राकृतिक सौन्दर्य, शिक्षाको महत्व, वातावरण संरक्षण।",
-use:"विचार व्यक्त गर्ने, ज्ञान बढाउने र लेखन सीप विकास गर्ने माध्यम हो।"
-},
-{
-name:"९. पत्र लेखन",
-definition:"आफ्नो विचार, सूचना वा भावना अर्को व्यक्तिसम्म लिखित रूपमा पुर्‍याउने माध्यम पत्र हो।",
-explain:"पत्रमा मिति, सम्बोधन, विषयवस्तु, अन्त्य र प्रेषकको विवरण हुन्छ।",
-example:"मित्रलाई पत्र, प्रधानाध्यापकलाई निवेदन, औपचारिक अनुरोधपत्र।",
-use:"व्यक्तिगत र औपचारिक सञ्चारमा प्रयोग हुन्छ।"
-},
-{
-name:"१०. नेपाली साहित्य",
-definition:"मानव जीवन, समाज, प्रकृति र भावनालाई कलात्मक भाषामा व्यक्त गरिएको सिर्जना साहित्य हो।",
-explain:"नेपाली साहित्यका प्रमुख विधामा कविता, कथा, उपन्यास, नाटक, निबन्ध र जीवनी पर्दछन्।",
-example:"बालकथा, देशभक्तिपूर्ण कविता, सामाजिक उपन्यास र प्रेरणादायी जीवनी।",
-use:"साहित्यले भाषा, संस्कृति, कल्पनाशक्ति र सामाजिक चेतना विकास गर्छ।"
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ if(document.body.classList.contains("dark")){
+  document.body.style.background="#101827";
+  document.body.style.color="white";
+  document.querySelectorAll(".section").forEach(el=>{
+   el.style.background="#1c2b40";
+   el.style.color="white";
+  });
+  document.querySelector(".menu-btn").innerText="☀️";
+ }else{
+  document.body.style.background="#edf6ff";
+  document.body.style.color="#102c61";
+  document.querySelectorAll(".section").forEach(el=>{
+   el.style.background="white";
+   el.style.color="#102c61";
+  });
+  document.querySelector(".menu-btn").innerText="🌙";
+ }
 }
-],
-questions:[
-["नेपाली वर्णमाला कस्ता वर्णमा विभाजित हुन्छ?",["स्वर र व्यञ्जन","नाम र सर्वनाम","वर्तमान र भूत","लिङ्ग र वचन"],0],
-["पूर्ण अर्थ दिने शब्दसमूहलाई के भनिन्छ?",["शब्द","वर्ण","वाक्य","ध्वनि"],2],
-["'म पढ्नेछु' कुन काल हो?",["भूत","वर्तमान","भविष्यत्","कुनै होइन"],2],
-["'राम्रो' कुन शब्द भेदको उदाहरण हो?",["विशेषण","क्रिया","सर्वनाम","नाम"],0],
-["निबन्धका मुख्य भाग कुन हुन्?",["भूमिका, विषयविस्तार, निष्कर्ष","नाम, क्रिया, सर्वनाम","अक्षर, ध्वनि, वर्ण","प्रश्न, उत्तर, तालिका"],0]
-]
-},
-
-english:{
-title:"🇬🇧 English Language and Grammar",
-intro:"English is an important international language. It is used in education, science, technology, communication and business. Learning English helps students communicate with people from different parts of the world.",
-objectives:[
-"Understand English words and sentences.",
-"Use grammar correctly.",
-"Develop speaking and listening skills.",
-"Improve reading and writing.",
-"Write paragraphs, essays and letters."
-],
-lessons:[
-{
-name:"1. English Alphabet",
-definition:"The English alphabet is a set of 26 letters used to write the English language.",
-explain:"The alphabet contains vowels and consonants. Vowels are pronounced with an open vocal tract, while consonants involve some restriction of airflow.",
-example:"Vowels: A, E, I, O, U. Consonants: B, C, D, F, G, H, J, K, L, M, N and others.",
-use:"Letters are combined to make words and sentences."
-},
-{
-name:"2. Parts of Speech",
-definition:"Parts of speech are categories of words based on their grammatical functions.",
-explain:"English has eight commonly taught parts of speech.",
-example:"Noun: Ram. Pronoun: He. Verb: Runs. Adjective: Beautiful. Adverb: Quickly. Preposition: In. Conjunction: And. Interjection: Wow!",
-use:"Parts of speech help us construct grammatically correct sentences."
-},
-{
-name:"3. Tenses",
-definition:"Tense shows the time of an action or state.",
-explain:"There are three main time categories: Present, Past and Future. Each has simple, continuous, perfect and perfect continuous forms.",
-example:"Present: I play. Past: I played. Future: I will play.",
-use:"Tenses help us describe when an action happens."
-},
-{
-name:"4. Articles",
-definition:"Articles are words used before nouns to indicate whether something is general or specific.",
-explain:"A and An are indefinite articles. The is the definite article.",
-example:"A book. An apple. The sun.",
-use:"Articles make noun phrases clear and grammatically correct."
-},
-{
-name:"5. Singular and Plural",
-definition:"Singular refers to one person or thing; plural refers to more than one.",
-explain:"Most nouns form plurals by adding -s or -es, but some have irregular forms.",
-example:"Book–Books. Box–Boxes. Child–Children. Man–Men.",
-use:"Plural forms help express quantity."
-},
-{
-name:"6. Active and Passive Voice",
-definition:"Voice shows the relationship between the subject and the action of a verb.",
-explain:"In active voice, the subject performs the action. In passive voice, the subject receives the action.",
-example:"Active: Ram writes a letter. Passive: A letter is written by Ram.",
-use:"Passive voice is often used when the action or result is more important than the doer."
-},
-{
-name:"7. Direct and Indirect Speech",
-definition:"Direct speech reports the exact words of a speaker. Indirect speech reports the meaning of what someone said.",
-explain:"Pronouns, tense and time expressions may change when converting direct speech into indirect speech.",
-example:"Direct: He said, 'I am happy.' Indirect: He said that he was happy.",
-use:"It is useful in storytelling, reporting and communication."
-},
-{
-name:"8. Vocabulary",
-definition:"Vocabulary is the collection of words known and used by a person.",
-explain:"Learning synonyms, antonyms and word meanings improves communication.",
-example:"Knowledge = ज्ञान. Education = शिक्षा. Success = सफलता. Honest = इमानदार.",
-use:"Vocabulary helps improve reading, writing, listening and speaking."
-},
-{
-name:"9. Writing Skills",
-definition:"Writing skills are the abilities required to express ideas clearly in written form.",
-explain:"Important forms include essays, letters, paragraphs, stories and applications.",
-example:"Essay: My School. Letter: A Letter to My Friend. Paragraph: My Country.",
-use:"Writing skills are important in education and professional communication."
-},
-{
-name:"10. Sentence Structure",
-definition:"A sentence is a group of words that expresses a complete thought.",
-explain:"A common basic English sentence pattern is Subject + Verb + Object.",
-example:"Ram reads a book. She drinks water. They play football.",
-use:"Sentence structure helps communicate ideas clearly."
-}
-],
-questions:[
-["How many letters are there in the English alphabet?",["24","25","26","27"],2],
-["Which one is a vowel?",["B","C","A","D"],2],
-["What is the past form of 'play'?",["Playing","Played","Plays","Play"],1],
-["Which is an article?",["Quickly","Beautiful","The","Run"],2],
-["What is the plural of 'child'?",["Childs","Children","Childes","Childrens"],1]
-]
-},
-
-math:{
-title:"➗ गणित (Mathematics)",
-intro:"गणित संख्या, परिमाण, आकार, मापन, संरचना र तर्कको व्यवस्थित अध्ययन गर्ने विषय हो। दैनिक जीवनमा पैसा गन्न, समय मापन गर्न, दूरी पत्ता लगाउन र समस्या समाधान गर्न गणित आवश्यक हुन्छ।",
-objectives:[
-"संख्याका प्रकार पहिचान गर्न सक्ने।",
-"चार आधारभूत गणितीय क्रिया गर्न सक्ने।",
-"भिन्न, प्रतिशत र अनुपात बुझ्न सक्ने।",
-"बीजगणितीय समस्या समाधान गर्न सक्ने।",
-"ज्यामितीय आकृति र सूत्र प्रयोग गर्न सक्ने।"
-],
-lessons:[
-{
-name:"१. संख्याका प्रकार",
-definition:"गणना, मापन र परिमाण व्यक्त गर्न प्रयोग गरिने चिन्ह वा मानलाई संख्या भनिन्छ।",
-explain:"संख्यालाई प्राकृतिक संख्या, पूर्ण संख्या, पूर्णाङ्क, परिमेय संख्या, अपरिमेय संख्या र वास्तविक संख्यामा वर्गीकरण गर्न सकिन्छ।",
-example:"प्राकृतिक: १,२,३। पूर्ण: ०,१,२। पूर्णाङ्क: -२,-१,०,१,२। परिमेय: १/२।",
-use:"गणना, हिसाबकिताब र मापनमा प्रयोग हुन्छ।"
-},
-{
-name:"२. चार आधारभूत क्रिया",
-definition:"जोड, घटाउ, गुणन र भागलाई आधारभूत गणितीय क्रिया भनिन्छ।",
-explain:"यी क्रियाले संख्या जोड्न, फरक निकाल्न, समान समूह बनाउन र बराबर भाग लगाउन सहयोग गर्छन्।",
-example:"२५ + १५ = ४०। ५० - २० = ३०। ५ × ६ = ३०। ४० ÷ ८ = ५।",
-use:"किनमेल, बजेट, समय र दैनिक हिसाबमा प्रयोग हुन्छ।"
-},
-{
-name:"३. भिन्न (Fraction)",
-definition:"कुनै पूर्ण वस्तु वा एकाइलाई बराबर भागमा विभाजन गर्दा प्राप्त हुने भागलाई भिन्नले जनाउँछ।",
-explain:"भिन्नमा माथिको संख्यालाई अंश र तलको संख्यालाई हर भनिन्छ। हर शून्य हुन सक्दैन।",
-example:"१/२ भनेको दुई बराबर भागमध्ये एक भाग हो। ३/४ भनेको चार बराबर भागमध्ये तीन भाग हो।",
-use:"खाना बाँड्दा, मापन गर्दा र अनुपात बुझ्दा उपयोगी हुन्छ।"
-},
-{
-name:"४. प्रतिशत (Percentage)",
-definition:"प्रति सयको आधारमा व्यक्त गरिएको अनुपातलाई प्रतिशत भनिन्छ।",
-explain:"प्रतिशत निकाल्न प्राप्त मानलाई कुल मानले भाग गरी १०० ले गुणन गरिन्छ।",
-example:"५० मध्ये ४० प्राप्त भएमा (४०÷५०)×१०० = ८० प्रतिशत।",
-use:"परीक्षाको नतिजा, छुट, ब्याज र तथ्याङ्कमा प्रयोग हुन्छ।"
-},
-{
-name:"५. अनुपात र समानुपात",
-definition:"दुई परिमाणको तुलनालाई अनुपात भनिन्छ। दुई अनुपात बराबर भए समानुपात हुन्छ।",
-explain:"अनुपातलाई सामान्यतः a:b लेखिन्छ। समानुपातमा a:b = c:d हुन्छ।",
-example:"२:४ = १:२। २:३ = ४:६।",
-use:"नक्सा, नाप, मिश्रण र तुलना गर्न प्रयोग हुन्छ।"
-},
-{
-name:"६. बीजगणित (Algebra)",
-definition:"संख्या र अज्ञात परिमाणलाई अक्षर तथा चिन्ह प्रयोग गरी अध्ययन गर्ने गणितको शाखा बीजगणित हो।",
-explain:"x, y र z जस्ता अक्षरले अज्ञात वा परिवर्तनशील मान जनाउँछन्।",
-example:"x + ५ = १०। x = १० - ५। त्यसैले x = ५।",
-use:"अज्ञात मान पत्ता लगाउन र जटिल समस्या समाधान गर्न प्रयोग हुन्छ।"
-},
-{
-name:"७. ज्यामिति (Geometry)",
-definition:"आकार, आकृति, कोण, रेखा, क्षेत्रफल र स्थानसम्बन्धी अध्ययनलाई ज्यामिति भनिन्छ।",
-explain:"त्रिभुज, वर्ग, आयत, वृत्त र बहुभुज ज्यामितीय आकृतिका उदाहरण हुन्।",
-example:"वर्गमा चार बराबर भुजा हुन्छन्। त्रिभुजमा तीन भुजा हुन्छन्।",
-use:"घर निर्माण, नक्सा, डिजाइन र मापनमा प्रयोग हुन्छ।"
-},
-{
-name:"८. क्षेत्रफल र परिमिति",
-definition:"कुनै समतलीय आकृतिले ओगटेको क्षेत्रफललाई क्षेत्रफल र बाहिरी किनाराको कुल लम्बाइलाई परिमिति भनिन्छ।",
-explain:"आकृतिअनुसार क्षेत्रफल र परिमितिका सूत्र फरक हुन्छन्।",
-example:"वर्गको क्षेत्रफल = भुजा × भुजा। आयत = लम्बाइ × चौडाइ। वर्गको परिमिति = ४ × भुजा।",
-use:"जग्गा नाप्ने, कोठा बनाउने र सामग्रीको मात्रा अनुमान गर्न प्रयोग हुन्छ।"
-},
-{
-name:"९. औसत",
-definition:"दिइएका संख्याहरूको योगफललाई ती संख्याको कुल संख्याले भाग गर्दा प्राप्त मान औसत हो।",
-explain:"औसतले समूहको सामान्य प्रतिनिधि मान देखाउँछ।",
-example:"१०,२०,३० को औसत = (१०+२०+३०)÷३ = २०।",
-use:"परीक्षा नतिजा, खर्च र तथ्याङ्क विश्लेषणमा प्रयोग हुन्छ।"
-},
-{
-name:"१०. त्रिकोणमिति",
-definition:"त्रिभुजका कोण र भुजाहरूबीचको सम्बन्ध अध्ययन गर्ने गणितको शाखा त्रिकोणमिति हो।",
-explain:"समकोण त्रिभुजमा sine, cosine र tangent अनुपात प्रयोग गरिन्छ।",
-example:"sin θ = लम्ब/कर्ण। cos θ = आधार/कर्ण। tan θ = लम्ब/आधार।",
-use:"इन्जिनियरिङ, उचाइ र दूरीको गणना तथा भौतिक विज्ञानमा प्रयोग हुन्छ।"
-}
-],
-questions:[
-["२५ + १५ कति हुन्छ?",["३०","४०","५०","६०"],1],
-["५ × ६ को उत्तर कति हो?",["११","२५","३०","३५"],2],
-["५० को २० प्रतिशत कति हुन्छ?",["५","१०","१५","२०"],1],
-["वर्गको क्षेत्रफलको सूत्र कुन हो?",["लम्बाइ × चौडाइ","भुजा × भुजा","२ × भुजा","लम्ब × आधार"],1],
-["x + ५ = १० भए x कति हुन्छ?",["३","४","५","६"],2]
-]
-},
-
-science:{
-title:"🔬 विज्ञान (Science)",
-intro:"विज्ञान भनेको अवलोकन, प्रयोग, परीक्षण र प्रमाणका आधारमा प्राकृतिक तथा भौतिक संसारको अध्ययन गर्ने विषय हो। विज्ञानले प्रकृतिमा हुने घटना किन र कसरी हुन्छन् भन्ने कुरा बुझ्न मद्दत गर्छ।",
-objectives:[
-"वैज्ञानिक सोच र जिज्ञासा विकास गर्ने।",
-"जीवित तथा निर्जीव वस्तु छुट्याउन सक्ने।",
-"पदार्थ, ऊर्जा र बलबारे बुझ्ने।",
-"मानव शरीर तथा वातावरणको महत्व बुझ्ने।",
-"प्रयोग र अवलोकनबाट निष्कर्ष निकाल्न सक्ने।"
-],
-lessons:[
-{
-name:"१. विज्ञानको परिचय र शाखाहरू",
-definition:"प्रमाण, अवलोकन र परीक्षणका आधारमा ज्ञान प्राप्त गर्ने व्यवस्थित अध्ययनलाई विज्ञान भनिन्छ।",
-explain:"विज्ञानका प्रमुख शाखामा भौतिक विज्ञान, रसायन विज्ञान र जीव विज्ञान पर्दछन्।",
-example:"भौतिक विज्ञानले गति र ऊर्जाको अध्ययन गर्छ। रसायन विज्ञानले पदार्थको संरचना अध्ययन गर्छ। जीव विज्ञानले जीवित वस्तुको अध्ययन गर्छ।",
-use:"स्वास्थ्य, कृषि, यातायात, सञ्चार र प्रविधिको विकासमा विज्ञान उपयोगी छ।"
-},
-{
-name:"२. पदार्थ (Matter)",
-definition:"स्थान ओगट्ने र द्रव्यमान हुने वस्तुलाई पदार्थ भनिन्छ।",
-explain:"पदार्थका सामान्य तीन अवस्था ठोस, तरल र ग्यास हुन्।",
-example:"ठोस: ढुङ्गा। तरल: पानी। ग्यास: हावा।",
-use:"पदार्थको अध्ययनले खाना पकाउने, औषधि बनाउने र उद्योग बुझ्न मद्दत गर्छ।"
-},
-{
-name:"३. बल र गति",
-definition:"वस्तुलाई धकेल्ने वा तान्ने प्रभावलाई बल भनिन्छ। समयसँगै वस्तुको स्थान परिवर्तन हुनु गति हो।",
-explain:"बलले वस्तुको गति, दिशा वा आकार परिवर्तन गर्न सक्छ।",
-example:"बल लगाएर फुटबल हान्दा यसको गति र दिशा परिवर्तन हुन्छ।",
-use:"सवारीसाधन, खेलकुद र मेसिन सञ्चालनमा बल तथा गति महत्वपूर्ण हुन्छन्।"
-},
-{
-name:"४. ऊर्जा",
-definition:"काम गर्ने क्षमतालाई ऊर्जा भनिन्छ।",
-explain:"ऊर्जाका विभिन्न रूप हुन्छन्। ऊर्जा एक रूपबाट अर्को रूपमा परिवर्तन हुन सक्छ।",
-example:"सौर्य ऊर्जा, विद्युत् ऊर्जा, ताप ऊर्जा, ध्वनि ऊर्जा र रासायनिक ऊर्जा।",
-use:"बत्ती बाल्न, खाना पकाउन, यातायात र उद्योगमा ऊर्जा चाहिन्छ।"
-},
-{
-name:"५. मानव शरीर",
-definition:"मानव शरीर विभिन्न अङ्ग र अङ्ग प्रणाली मिलेर बनेको जटिल जीवित संरचना हो।",
-explain:"मस्तिष्कले शरीरका क्रियाकलाप नियन्त्रण गर्छ। मुटुले रगत पम्प गर्छ। फोक्सोले श्वासप्रश्वासमा सहयोग गर्छ।",
-example:"पाचन प्रणालीले खाना पचाउँछ। श्वासप्रश्वास प्रणालीले ग्यासको आदानप्रदान गर्छ।",
-use:"शरीरको संरचना बुझ्दा स्वास्थ्य र सरसफाइको महत्व बुझ्न सकिन्छ।"
-},
-{
-name:"६. कोष (Cell)",
-definition:"कोष जीवहरूको आधारभूत संरचनात्मक तथा कार्यात्मक एकाइ हो।",
-explain:"कोषमा कोष झिल्ली, कोषद्रव्य र केन्द्रकजस्ता संरचना हुन्छन्। सबै कोषमा केन्द्रक हुँदैन।",
-example:"वनस्पति कोष र जनावरको कोष।",
-use:"जीवको वृद्धि, विकास र जीवन प्रक्रिया बुझ्न कोषको अध्ययन आवश्यक छ।"
-},
-{
-name:"७. वनस्पति र प्रकाश संश्लेषण",
-definition:"हरिया वनस्पतिले प्रकाशको ऊर्जा प्रयोग गरेर खाना बनाउने प्रक्रियालाई प्रकाश संश्लेषण भनिन्छ।",
-explain:"यस प्रक्रियामा पानी र कार्बन डाइअक्साइड प्रयोग हुन्छन् र अक्सिजन निस्कन्छ।",
-example:"हरियो पातले सूर्यको प्रकाशको उपस्थितिमा खाना बनाउँछ।",
-use:"वनस्पति र वातावरणबीचको सम्बन्ध बुझ्न मद्दत गर्छ।"
-},
-{
-name:"८. रासायनिक तत्व",
-definition:"एउटै प्रकारका परमाणुबाट बनेको शुद्ध पदार्थलाई तत्व भनिन्छ।",
-explain:"प्रत्येक तत्वको निश्चित रासायनिक संकेत हुन्छ।",
-example:"हाइड्रोजन H, अक्सिजन O, कार्बन C, फलाम Fe र सुन Au।",
-use:"रसायन विज्ञान, उद्योग र दैनिक सामग्रीको अध्ययनमा प्रयोग हुन्छ।"
-},
-{
-name:"९. वातावरण र प्रदूषण",
-definition:"हामी वरिपरि रहेका जीवित र निर्जीव वस्तुहरूको समष्टिलाई वातावरण भनिन्छ।",
-explain:"हानिकारक पदार्थ वा गतिविधिका कारण वातावरणको गुणस्तर बिग्रनुलाई प्रदूषण भनिन्छ।",
-example:"वायु, जल, ध्वनि र भूमि प्रदूषण।",
-use:"वातावरण संरक्षणले मानव स्वास्थ्य र जैविक विविधता जोगाउँछ।"
-},
-{
-name:"१०. सौर्यमण्डल",
-definition:"सूर्य र त्यसको गुरुत्वाकर्षण प्रभावमा रहेका ग्रह तथा अन्य खगोलीय वस्तुहरूको समूहलाई सौर्यमण्डल भनिन्छ।",
-explain:"सौर्यमण्डलमा आठ ग्रह छन्। पृथ्वी सूर्यबाट तेस्रो ग्रह हो।",
-example:"बुध, शुक्र, पृथ्वी, मङ्गल, बृहस्पति, शनि, अरुण र वरुण।",
-use:"खगोल विज्ञान र पृथ्वीको स्थान बुझ्न मद्दत गर्छ।"
-}
-],
-questions:[
-["पदार्थका सामान्य अवस्था कति छन्?",["२","३","४","५"],1],
-["बलको SI एकाइ कुन हो?",["मिटर","जुल","न्युटन","वाट"],2],
-["मानव शरीरमा रगत पम्प गर्ने अङ्ग कुन हो?",["मस्तिष्क","मुटु","फोक्सो","मिर्गौला"],1],
-["वनस्पतिले खाना बनाउने प्रक्रियालाई के भनिन्छ?",["श्वासप्रश्वास","पाचन","प्रकाश संश्लेषण","वाष्पीकरण"],2],
-["सौर्यमण्डलमा कति ग्रह छन्?",["६","७","८","९"],2]
-]
-},
-
-social:{
-title:"🌍 सामाजिक शिक्षा",
-intro:"सामाजिक शिक्षा मानिस, समाज, इतिहास, भूगोल, संस्कृति, अर्थतन्त्र, शासन व्यवस्था र नागरिक जिम्मेवारीको अध्ययन गर्ने विषय हो। यसले असल, जिम्मेवार र सचेत नागरिक बन्न सहयोग गर्छ।",
-objectives:[
-"नेपालको इतिहास र भूगोल बुझ्ने।",
-"नेपालको संस्कृति र परम्पराको सम्मान गर्ने।",
-"नागरिक अधिकार तथा कर्तव्य बुझ्ने।",
-"समाजका समस्या पहिचान गर्न सक्ने।",
-"राष्ट्रिय तथा अन्तर्राष्ट्रिय विषयबारे ज्ञान प्राप्त गर्ने।"
-],
-lessons:[
-{
-name:"१. नेपालको परिचय",
-definition:"नेपाल दक्षिण एसियामा अवस्थित एक भूपरिवेष्ठित देश हो।",
-explain:"नेपालको उत्तरमा चीन र पूर्व, पश्चिम तथा दक्षिणमा भारत पर्दछन्। नेपालको राजधानी काठमाडौं हो।",
-example:"नेपालमा ७ प्रदेश, ७७ जिल्ला र ७५३ स्थानीय तह छन्।",
-use:"देशको भौगोलिक र प्रशासनिक संरचना बुझ्न मद्दत गर्छ।"
-},
-{
-name:"२. नेपालको भौगोलिक अवस्था",
-definition:"पृथ्वीको सतहमा रहेको स्थान, बनावट र प्राकृतिक अवस्थाको अध्ययन भूगोल हो।",
-explain:"नेपालको भूभागलाई हिमाल, पहाड र तराई गरी तीन मुख्य क्षेत्रमा विभाजन गरिन्छ।",
-example:"हिमालमा उच्च पर्वत, पहाडमा डाँडाकाँडा र तराईमा समथर भूमि पाइन्छ।",
-use:"कृषि, पर्यटन, यातायात र बस्ती विकासमा भूगोलको ज्ञान उपयोगी हुन्छ।"
-},
-{
-name:"३. नेपालको इतिहास",
-definition:"विगतका घटना, समाज र मानव गतिविधिको क्रमबद्ध अध्ययनलाई इतिहास भनिन्छ।",
-explain:"नेपालको इतिहासमा प्राचीन, मध्यकालीन र आधुनिक कालका राजनीतिक, सामाजिक तथा सांस्कृतिक घटनाहरू समावेश छन्।",
-example:"नेपालको एकीकरण अभियान, राणा शासन, प्रजातान्त्रिक आन्दोलन र गणतन्त्र स्थापना।",
-use:"इतिहासले विगतबाट सिकेर वर्तमान बुझ्न र भविष्यको योजना बनाउन सहयोग गर्छ।"
-},
-{
-name:"४. नेपालको संस्कृति",
-definition:"कुनै समाजका भाषा, धर्म, कला, रीतिरिवाज, चाडपर्व र जीवनशैलीको समष्टि संस्कृति हो।",
-explain:"नेपाल विविध जातजाति, भाषा, धर्म र परम्पराले सम्पन्न देश हो।",
-example:"दशैँ, तिहार, छठ, माघी, ल्होसार, इन्द्रजात्रा र उभौली।",
-use:"सांस्कृतिक विविधताको सम्मान र संरक्षण गर्न मद्दत गर्छ।"
-},
-{
-name:"५. नागरिक शिक्षा",
-definition:"नागरिकका अधिकार, कर्तव्य, जिम्मेवारी र राज्यसँगको सम्बन्धबारे दिइने शिक्षालाई नागरिक शिक्षा भनिन्छ।",
-explain:"असल नागरिकले कानुनको पालना, अरूको अधिकारको सम्मान र सामाजिक जिम्मेवारी पूरा गर्छ।",
-example:"मतदान गर्नु, सार्वजनिक सम्पत्तिको संरक्षण गर्नु र नियम पालना गर्नु।",
-use:"जिम्मेवार समाज र लोकतान्त्रिक व्यवस्था निर्माणमा सहयोग गर्छ।"
-},
-{
-name:"६. नेपालको संविधान",
-definition:"संविधान देशको मूल कानुन हो।",
-explain:"नेपालको संविधान २०७२ असोज ३ गते जारी भएको हो। यसले राज्यको संरचना, शासन व्यवस्था, नागरिक अधिकार र कर्तव्यको व्यवस्था गर्छ।",
-example:"मौलिक हक, संघीय संरचना, सरकारका अङ्ग र संवैधानिक निकाय।",
-use:"राज्य सञ्चालन र नागरिक अधिकारको संरक्षणका लागि आवश्यक हुन्छ।"
-},
-{
-name:"७. लोकतन्त्र",
-definition:"जनताको सहभागिता र जनताको प्रतिनिधित्वमा सञ्चालन हुने शासन व्यवस्थालाई लोकतन्त्र भनिन्छ।",
-explain:"लोकतन्त्रमा नागरिकले आफ्नो प्रतिनिधि चयन गर्न र सार्वजनिक विषयमा सहभागिता जनाउन पाउँछन्।",
-example:"निर्वाचन, जनप्रतिनिधि, अभिव्यक्ति स्वतन्त्रता र कानुनी शासन।",
-use:"जनताको सहभागिता र उत्तरदायी शासन विकास गर्न सहयोग गर्छ।"
-},
-{
-name:"८. विश्व भूगोल",
-definition:"पृथ्वीका महादेश, महासागर, देश, प्राकृतिक बनावट र मानव बस्तीको अध्ययन विश्व भूगोल हो।",
-explain:"पृथ्वीमा सात महादेश र पाँच महासागर छन्।",
-example:"महादेश: एसिया, अफ्रिका, युरोप, उत्तर अमेरिका, दक्षिण अमेरिका, अस्ट्रेलिया र अन्टार्कटिका।",
-use:"विश्वका देश, स्थान र वातावरणबारे ज्ञान प्राप्त गर्न सहयोग गर्छ।"
-},
-{
-name:"९. प्राकृतिक स्रोत",
-definition:"प्रकृतिबाट प्राप्त हुने उपयोगी वस्तु तथा साधनलाई प्राकृतिक स्रोत भनिन्छ।",
-explain:"जल, वन, जमिन, खनिज र वन्यजन्तु प्राकृतिक स्रोतका उदाहरण हुन्।",
-example:"नदीबाट जलविद्युत्, वनबाट काठ र जमिनबाट कृषि उत्पादन।",
-use:"सन्तुलित उपयोगले देशको आर्थिक तथा सामाजिक विकासमा सहयोग गर्छ।"
-},
-{
-name:"१०. सामाजिक समस्या र समाधान",
-definition:"समाजको विकास, शान्ति र समानतामा बाधा पुर्‍याउने अवस्थालाई सामाजिक समस्या भनिन्छ।",
-explain:"अशिक्षा, गरिबी, भेदभाव, बेरोजगारी र वातावरणीय समस्या समाजका चुनौती हुन्।",
-example:"शिक्षाको पहुँच विस्तार, समान अवसर, जनचेतना र कानुनको प्रभावकारी कार्यान्वयन।",
-use:"सामाजिक समस्या समाधानले न्यायपूर्ण र समावेशी समाज निर्माण गर्छ।"
-}
-],
-questions:[
-["नेपालमा कति प्रदेश छन्?",["५","६","७","८"],2],
-["नेपालको राजधानी कुन हो?",["पोखरा","काठमाडौं","विराटनगर","धनगढी"],1],
-["नेपालको संविधान कहिले जारी भएको हो?",["२०७२ असोज ३","२०७० वैशाख १","२०६३ माघ १","२०७४ जेठ १५"],0],
-["नेपालमा कति जिल्ला छन्?",["७५","७६","७७","७८"],2],
-["नेपालको भूभागलाई मुख्यतः कति क्षेत्रमा विभाजन गरिन्छ?",["२","३","४","५"],1]
-]
-}
-
-};
-
-/* विषय खोल्ने */
-
-function showLesson(key){
-const s=subjects[key];
-let html=`
-<h2>${s.title}</h2>
-
-<div class="topic">
-<h3>📖 विषयको परिचय</h3>
-<p>${s.intro}</p>
-</div>
-
-<div class="topic">
-<h3>🎯 अध्ययनका उद्देश्य</h3>
-<ul>${s.objectives.map(x=>`<li>${x}</li>`).join("")}</ul>
-</div>
-
-<h2>📚 विस्तृत पाठ्यक्रम</h2>
-`;
-
-s.lessons.forEach((l,i)=>{
-html+=`
-<div class="topic">
-<h3>📘 ${l.name}</h3>
-<h4>परिभाषा</h4>
-<p>${l.definition}</p>
-<h4>विस्तृत व्याख्या</h4>
-<p>${l.explain}</p>
-<div class="example">
-<b>📝 उदाहरण:</b>
-<p>${l.example}</p>
-</div>
-<h4>🌱 दैनिक जीवनमा प्रयोग</h4>
-<p>${l.use}</p>
-</div>`;
-});
-
-html+=`
-<h2>📋 मुख्य पाठहरूको सारांश</h2>
-<table class="table">
-<tr><th>क्र.सं.</th><th>पाठ</th><th>अध्ययनको क्षेत्र</th></tr>
-${s.lessons.map((l,i)=>`<tr><td>${i+1}</td><td>${l.name}</td><td>परिचय, व्याख्या, उदाहरण र प्रयोग</td></tr>`).join("")}
-</table>
-
-<h2>📝 अभ्यास तथा परीक्षा</h2>
-<p>तलका प्रश्नहरूको सही उत्तर छान्नुहोस्। सबै प्रश्नको उत्तर दिएपछि नतिजा जाँच गर्न सक्नुहुन्छ।</p>
-
-<div class="quiz" id="quizArea">
-${s.questions.map((q,i)=>`
-<div class="question">
-<p><b>${i+1}. ${q[0]}</b></p>
-${q[1].map((option,j)=>`
-<label>
-<input type="radio" name="lessonq${i}" value="${j}">
-${String.fromCharCode(65+j)}. ${option}
-</label>`).join("")}
-</div>`).join("")}
-<button onclick="checkLessonQuiz('${key}')">परीक्षाको नतिजा हेर्नुहोस्</button>
-<button onclick="resetLessonQuiz('${key}')" style="background:#555">पुनः परीक्षा दिनुहोस्</button>
-<div id="lessonResult"></div>
-</div>
-
-<div class="topic">
-<h3>🌟 अध्ययन सुझाव</h3>
-<ul>
-<li>हरेक पाठ ध्यान दिएर पढ्नुहोस्।</li>
-<li>महत्वपूर्ण परिभाषा र सूत्र टिपोट गर्नुहोस्।</li>
-<li>आफ्नै शब्दमा उदाहरण लेख्ने अभ्यास गर्नुहोस्।</li>
-<li>पाठ पढेपछि टेस्ट दिनुहोस्।</li>
-<li>गलत भएका उत्तर पुनः अध्ययन गर्नुहोस्।</li>
-</ul>
-</div>
-`;
-
-document.getElementById("lessonContent").innerHTML=html;
-document.getElementById("lessons").style.display="block";
-document.getElementById("lessons").scrollIntoView({behavior:"smooth"});
-}
-
-function closeLesson(){
-document.getElementById("lessons").style.display="none";
-document.getElementById("subjects").scrollIntoView({behavior:"smooth"});
-}
-
-/* विषय खोज */
-
-function searchSubjects(){
-let v=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".card").forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(v)?"block":"none";
-});
-}
-
-/* विषयअनुसार टेस्ट */
-
-function checkLessonQuiz(key){
-const qs=subjects[key].questions;
-let score=0,answered=0,details="";
-
-qs.forEach((q,i)=>{
-let selected=document.querySelector('input[name="lessonq'+i+'"]:checked');
-if(selected){
-answered++;
-if(Number(selected.value)===q[2])score++;
-details+=`<p>प्रश्न ${i+1}: ${Number(selected.value)===q[2]?"✅ सही":"❌ गलत"} — सही उत्तर: ${q[1][q[2]]}</p>`;
-}else{
-details+=`<p>प्रश्न ${i+1}: ⚠ उत्तर नदिएको — सही उत्तर: ${q[1][q[2]]}</p>`;
-}
-});
-
-let percent=Math.round(score/qs.length*100);
-
-document.getElementById("lessonResult").innerHTML=`
-<div class="result">
-<h3>🎉 तपाईंको परीक्षा नतिजा</h3>
-<h2>${score} / ${qs.length}</h2>
-<p>प्राप्त प्रतिशत: ${percent}%</p>
-<p>उत्तर दिएका प्रश्न: ${answered}/${qs.length}</p>
-<div class="progress"><div style="width:${percent}%"></div></div>
-${details}
-<p><b>${percent>=80?"उत्कृष्ट! धेरै राम्रो।":percent>=50?"राम्रो प्रयास! अझ अभ्यास गर्नुहोस्।":"पुनः अध्ययन गरेर प्रयास गर्नुहोस्।"}</b></p>
-</div>`;
-}
-
-function resetLessonQuiz(key){
-subjects[key].questions.forEach((q,i)=>{
-document.querySelectorAll('input[name="lessonq'+i+'"]').forEach(x=>x.checked=false);
-});
-document.getElementById("lessonResult").innerHTML="";
-}
-
-/* सामान्य ज्ञान टेस्ट */
-
-const generalQuestions=[
-["नेपालको राजधानी कुन हो?",["पोखरा","काठमाडौं","धनगढी","जनकपुर"],1],
-["एक दर्जनमा कति वटा हुन्छन्?",["१०","१२","१५","२०"],1],
-["सौर्य ऊर्जा कहाँबाट प्राप्त हुन्छ?",["चन्द्रमा","सूर्य","पृथ्वी","समुद्र"],1]
-];
-
-function loadGeneral(){
-document.getElementById("generalQuiz").innerHTML=generalQuestions.map((q,i)=>`
-<div class="question">
-<p><b>${i+1}. ${q[0]}</b></p>
-${q[1].map((a,j)=>`<label><input type="radio" name="g${i}" value="${j}">${a}</label>`).join("")}
-</div>`).join("");
-}
-
-function checkGeneral(){
-let score=0;
-generalQuestions.forEach((q,i)=>{
-let a=document.querySelector('input[name="g'+i+'"]:checked');
-if(a && Number(a.value)===q[2])score++;
-});
-document.getElementById("generalResult").innerHTML=
-`<div class="result"><h3>तपाईंको नतिजा</h3><h2>${score}/${generalQuestions.length}</h2><p>प्राप्ताङ्क: ${Math.round(score/generalQuestions.length*100)}%</p></div>`;
-}
-
-function resetGeneral(){
-loadGeneral();
-document.getElementById("generalResult").innerHTML="";
-}
-
-loadGeneral();
-
 </script>
+
 </body>
 </html>
